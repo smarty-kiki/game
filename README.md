@@ -122,6 +122,57 @@ game/
         │   ├── site.json
         │   ├── LICENSES/       # 第三方许可证（three.js MIT、Rapier Apache-2.0）
         │   └── …
+        ├── little-city/        # 纸上小城 汉化静态镜像（ES modules + three.js）
+        │   ├── index.html
+        │   ├── assets/         # 构建产物（JS / CSS / 九种语言包）
+        │   ├── music/          # 三首钢琴曲
+        │   ├── guide/          # 游戏内图鉴配图（WebP）
+        │   ├── LICENSE         # 原项目 MIT 许可
+        │   ├── CREDITS.md      # 原作信息、汉化与镜像说明
+        │   ├── site.json
+        │   └── licenses/       # 第三方许可证（three.js MIT）
+        ├── uno-com-escada/     # 梯顶乌诺 汉化静态镜像（单文件 WebGPU）
+        │   ├── index.html      # 游戏本体（内联 WGSL 与合成音频）
+        │   ├── LICENSE.md      # PolyForm Noncommercial 1.0.0
+        │   ├── CREDITS.md      # 原作信息、汉化与镜像说明
+        │   └── site.json
+        ├── gta-shenzhen/       # GTA 深圳 原创中文静态镜像（单文件 WebGL）
+        │   ├── index.html
+        │   ├── assets/         # 构建产物（JS）
+        │   ├── city.json       # 深圳 OSM 路网与楼块数据（约 30 MB）
+        │   ├── models/         # 宇航员、行人、车辆与近景树模型（GLB）
+        │   ├── CREDITS.md      # 原作信息、OSM 署名与镜像说明
+        │   └── site.json
+        ├── animals-planner-2027/  # 动物也上班 原创中文静态镜像（three.js）
+        │   ├── index.html
+        │   ├── cover-lineart.png
+        │   ├── illustrations/  # 12 个月插画
+        │   ├── stickers/       # 54 枚猫猫贴纸
+        │   ├── stickers-ins/   # 36 枚 ins 桌面贴纸
+        │   ├── tape/           # 和纸胶带贴图
+        │   ├── vendor/         # three.js r160 与本地化的 addons
+        │   ├── CREDITS.md      # 原作信息与镜像说明
+        │   ├── site.json
+        │   └── licenses/       # 第三方许可证（three.js MIT）
+        ├── brushwild/          # 笔绘荒野 完整汉化静态镜像（源码重建）
+        │   ├── index.html
+        │   ├── assets/         # 构建产物（JS / CSS / 字体）
+        │   ├── static/         # 图标、清单与分享图
+        │   ├── LICENSE         # 原项目 MIT 许可
+        │   ├── CREDITS.md      # 原作信息、汉化与镜像说明
+        │   ├── site.json
+        │   └── licenses/       # 字体 OFL 许可
+        ├── small-magic/        # 小魔法 汉化静态镜像（three.js + three-avbd）
+        │   ├── index.html
+        │   ├── assets/         # 构建产物（JS，含按需加载的 SDF 模块）
+        │   ├── audio/          # 105 个音效与音效清单
+        │   ├── music/          # 三首 CC BY 音乐
+        │   ├── sfx/            # 脚步等音效
+        │   ├── ui/             # 标题、法术徽章与生命框贴图
+        │   ├── people/         # 巫师模型与头像
+        │   ├── CREDITS.md      # 原作信息、汉化与镜像说明
+        │   ├── site.json
+        │   └── licenses/       # 第三方许可证（three.js MIT）
         └── xingyun-moba/       # 星陨战纪 原创中文静态镜像（单文件 WebGL）
             ├── index.html
             ├── CREDITS.md       # 原作信息与镜像说明
@@ -163,6 +214,18 @@ game/
 `moth-and-lantern/` 是 [Moth & Lantern](https://games.jimmychandra.com/games/moth_and_lantern/)（制作人兼导演 Jimmy Chandra，程序与美术 Fable 5.2）的非商业汉化静态镜像：标题、界面、首次游玩提示、帮助与鸣谢、庭园选择器、十个路径分段名称、胜利提示与可访问标签均已本地化；一百五十五个关卡来自 David W. Skinner 的 Microban 谜题集（2000），关卡布局原样保留，仅少量关卡标题随界面汉化。游戏为未打包的 ES modules + three.js r187，全部画面、模型、动画与声音均由代码在运行时生成，完整约 2.7 MB，不向任何外部地址发送请求；原站的宿主导航脚本与 Cloudflare Pages Analytics 已移除。支持键鼠与触屏。随附 `CREDITS.md` 与 `licenses/`（three.js MIT）。
 
 `painted-valley/` 是 [Painted valley](https://git.patch.gg/blendi/painted-valley)（Patch，版本 1.1.1）的非商业汉化静态镜像：标题、载入进度、开始与操作提示、四个时刻名称及画面顶部的短暂提示均已本地化；玩法、地形、美术、代码与音效保持不变。原作是 Vite + three.js 0.186 + Rapier 0.21 的夏日山谷漫步，世界与天空全部由代码生成，没有目标与失败条件。镜像为 Vite 构建后的静态包，完整约 10.3 MB，不向任何外部地址发送请求；原演示中的五段 Sonniss 环境录音因授权不允许转发声音文件而不在公开源工程中，本镜像也只有脚步声，`MISSING_ASSETS.md` 记录了出处与补回方法。代码 MIT、画面 CC0，随附 `LICENSE.txt`、`LICENCE-NOTES.md`、`CREDITS.md`、`RAPIER-LICENSE.txt`、`THIRD-PARTY-NOTICES.md` 与 `LICENSES/`。仅支持键鼠（指针锁定）与手柄，不支持触屏。
+
+`little-city/` 是 [Little City](https://littlecity.io/)（作者 Derek Yao，源码 [yaoderek/littlecity.io](https://github.com/yaoderek/littlecity.io)，MIT）的非商业汉化静态镜像：游戏内建官方简体中文，镜像入口默认中文并可在菜单切换九种语言；标题、载入提示、分享卡片与页面说明按镜像重写。原站的 PostHog 访问分析及其 SDK 已移除，页面不向任何外部地址发送请求；存档、图鉴与「我的小镇」都只留在浏览器本地。只收录游戏运行所需文件与图鉴配图，不含原站的 SEO 静态页与宣传视频。完整约 10 MB，支持键鼠与触屏。随附 `LICENSE`、`CREDITS.md` 与 `licenses/`（three.js MIT）。
+
+`uno-com-escada/` 是 [Uno com escada](https://viktorkav.com.br/apoio/uno-com-escada/fable/)（Fable 5.2 版本，作者 ViktorKav，源码 [viktorkav/uno-com-escada](https://github.com/viktorkav/uno-com-escada)）的非商业汉化静态镜像：开始与暂停菜单、按键说明、载入提示、HUD、机位标签、性能测试与错误提示均已汉化；赛道门架与路边招牌的葡语场景文字保留原样。游戏为单文件 WebGPU 竞速，车辆、赛道、植被、天空与引擎声全部由代码实时生成，不需要任何外部素材；完整约 0.6 MB，需要支持 WebGPU 的浏览器，支持键鼠与手柄。原作以 PolyForm Noncommercial License 1.0.0 授权，随附 `LICENSE.md` 与 `CREDITS.md`。
+
+`gta-shenzhen/` 是 [GTA Shenzhen](https://gtashenzhen.com/)（v0.5.0）的非商业静态镜像。原页面与构建产物均未署名作者，因此不臆造署名。游戏本身即为中文，无需汉化：一座用真实 OpenStreetMap 路网与楼块搭成的深圳开放城市，可飞行、步行、开车，召唤宇航员漫步，并用光球连锁点亮全城灯光。地图数据 © OpenStreetMap contributors，ODbL 1.0；完整约 75 MB（`city.json` 约 30 MB，首次载入较大），页面不向任何外部地址发送请求。原站未提供许可，按本站非商业、署名与联系即删原则收录。随附 `CREDITS.md` 与 `site.json`。
+
+`animals-planner-2027/` 是 [动物也上班的电子手帐本](https://xianxie6.github.io/animals-planner-2027/)（作者 xianxie6，源码 [xianxie6/animals-planner-2027](https://github.com/xianxie6/animals-planner-2027)）的非商业静态镜像：游戏本身即为中文，无需汉化；一本可翻、可写、可贴的 3D 电子手帐，含三折页月计划、54 枚猫猫贴纸、36 枚 ins 桌面贴纸、和纸胶带与印章。原站从 CDN 加载的 three.js 0.160 及其三个 addon 已本地化到 `vendor/`，页面不再向任何外部地址发送请求；计划和贴纸只保存在浏览器 `localStorage`。完整约 28 MB，支持键鼠与触屏。原仓库未声明许可，按本站非商业、署名与联系即删原则收录；随附 `CREDITS.md` 与 `licenses/`（three.js MIT）。
+
+`brushwild/` 是 [Brushwild](https://kevintngo.github.io/procedural-rpg/)（作者 kevintngo，源码 [kevintngo/procedural-rpg](https://github.com/kevintngo/procedural-rpg)，MIT）的非商业完整汉化静态镜像：界面、建档、HUD、背包 / 角色 / 技能树 / 日志 / 地图、设置与帮助、商店与仓库、悬赏、死亡与结算，以及四个职业、全部技能与强化、装备基底与词缀、传奇之力、暗金、状态、怪物、祝福与难度说明均已汉化；程序化生成的地名、炉湾与集市的 NPC 姓名也已改为中文。汉化在 TypeScript 源码层完成，并以 `--base=./` 重新构建；玩法、数值、世界生成、画面与音频未改动。世界由代码生成、画面全部由着色器绘制，不附带任何贴图、模型或精灵图，完整约 2.4 MB，不向任何外部地址发送请求；存档只写入浏览器 `localStorage`。支持键鼠与触屏。随附 `LICENSE`（MIT）与 `licenses/`（Alegreya / Patrick Hand / Atkinson Hyperlegible OFL）。
+
+`small-magic/` 是 [Small Magic](https://patch.gg/play/blendi/small-magic)（blendi 制作，Patch 支持）的非商业汉化静态镜像：标题、主菜单、操作说明、设置、暂停菜单、鸣谢页、决斗 HUD、状态提示与九种法术名称均已汉化；Patch 的宿主脚本已移除，联机决斗在镜像中不可用，菜单会说明联机需在 Patch 上进行，沙盒与练习模式可离线游玩。原作是 three.js + three-avbd 的巫师决斗，含九种元素法术、可破坏的草甸与道具；全部依赖（JavaScript、巫师模型、三首音乐、105 个音效、图片与字体回退）均已本地化，完整约 24 MB，不向任何外部地址发送请求；设置与规则只写入浏览器 `localStorage`。音乐由 Kevin MacLeod 以 CC BY 4.0 授权；巫师模型与动作来自 Mixamo，录音来自 Sonniss GDC Game Audio Bundles；原页面未声明游戏代码的再分发许可，按本站非商业、署名与联系即删原则收录。随附 `CREDITS.md` 与 `licenses/`（three.js MIT）。支持键鼠与触屏。
 
 ## 本地预览
 

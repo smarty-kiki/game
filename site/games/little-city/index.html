@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <!--
+      纸上小城 · Little City
+      Original game: https://littlecity.io/ (source: https://github.com/yaoderek/littlecity.io, MIT)
+      Made by Derek Yao. See CREDITS.md and LICENSE.
+      Non-commercial static mirror hosted by PLAY/ARCHIVE · 玩者档案.
+      Interface text comes from the game's own Simplified Chinese locale; gameplay, art and code are unchanged.
+      The original PostHog analytics and its SDK chunk are removed: the game makes no cross-origin requests.
+      Takedown contact: 378031327@qq.com.
+    -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#f2ede3" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>纸上小城 · Little City</title>
+    <meta name="description" content="手绘的微缩小镇建造游戏：放下几个方块，看它们变成一座小镇；磨坊主送面粉、船出海打鱼，广场上有时赶集，有时办婚礼。四季轮转，黄昏亮灯。内建简体中文。" />
+    <meta name="application-name" content="Little City" />
+    <meta name="author" content="Derek Yao" />
+    <link rel="canonical" href="https://game.yao-yang.cn/games/little-city/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PLAY/ARCHIVE · 玩者档案" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="纸上小城 · Little City" />
+    <meta property="og:description" content="手绘的微缩小镇建造游戏：放下几个方块，看它们变成一座小镇；磨坊主送面粉、船出海打鱼，广场上有时赶集，有时办婚礼。四季轮转，黄昏亮灯。内建简体中文。" />
+    <meta property="og:url" content="https://game.yao-yang.cn/games/little-city/" />
+    <meta property="og:image" content="https://game.yao-yang.cn/assets/world-18-hero.webp" />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="900" />
+    <meta property="og:image:alt" content="手绘的海岛小镇：墨线与铅笔排线画出的房屋、港口、教堂与灯塔。" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="纸上小城 · Little City" />
+    <meta name="twitter:description" content="手绘的微缩小镇建造游戏：放下几个方块，看它们变成一座小镇；磨坊主送面粉、船出海打鱼，广场上有时赶集，有时办婚礼。" />
+    <meta name="twitter:image" content="https://game.yao-yang.cn/assets/world-18-hero.webp" />
+    <meta name="twitter:image:alt" content="手绘的海岛小镇：墨线与铅笔排线画出的房屋、港口、教堂与灯塔。" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+    <style>html,body{overscroll-behavior:none;color:#3a2f2a;background:#f2ede3;height:100%;margin:0;overflow:hidden}body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:fixed;inset:0}.lc-about{clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}#town{touch-action:none;outline:none;width:100%;height:100%;display:block;position:absolute;inset:0}.lc-loading{pointer-events:none;opacity:1;flex-direction:column;justify-content:center;align-items:center;gap:14px;transition:opacity .4s;display:flex;position:fixed;inset:0}.lc-loading[data-state=done]{opacity:0}.lc-loading svg{fill:none;stroke:#3a2f2a;stroke-width:2px;stroke-linecap:round;stroke-linejoin:round;width:min(200px,60vw);height:auto;overflow:visible}.lc-loading path{stroke-dasharray:1 2;stroke-dashoffset:0;animation:.45s ease-out backwards lc-draw;animation-delay:calc(var(--i) * .2s)}.lc-loading-line{letter-spacing:.02em;opacity:.75;text-align:center;margin:0;padding:0 16px;font:600 14px/1.2 ui-rounded,SF Pro Rounded,Hiragino Maru Gothic ProN,Nunito,Varela Round,system-ui,-apple-system,Segoe UI,sans-serif}:lang(zh) .lc-loading-line{font-family:ui-rounded,SF Pro Rounded,PingFang SC,Hiragino Sans GB,Microsoft YaHei,system-ui,sans-serif}@keyframes lc-draw{0%{stroke-dashoffset:1px}to{stroke-dashoffset:0}}.lc-loading[data-state=failed] path{animation:none}@media (prefers-reduced-motion:reduce){.lc-loading path{animation:none}.lc-loading{transition:none}}</style>
+    <script type="module" crossorigin src="./assets/app-Raz3ouNh.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="./assets/save-BhwFf90t.js">
+    <link rel="modulepreload" crossorigin href="./assets/field-basketball.scenario-DFW_ieIG.js">
+    <link rel="modulepreload" crossorigin href="./assets/pointer-Blbu6EK8.js">
+    <link rel="modulepreload" crossorigin href="./assets/towns-DIg0E-22.js">
+    <link rel="stylesheet" crossorigin href="./assets/pointer-CDxmrgFt.css">
+    <link rel="stylesheet" crossorigin href="./assets/app-D5wnnS8v.css">
+  </head>
+  <body>
+    <canvas id="town" aria-label="Little City：你的小镇，用墨水和铅笔画成"></canvas>
+    <!-- What the page is, for search engines and screen readers: the game itself is the canvas above. -->
+    <main class="lc-about">
+      <h1>Little City：浏览器里的手绘城市建造游戏</h1>
+      <p>手绘的微缩小镇建造游戏，在浏览器里免费玩。放下几个方块，看它们变成一座小镇，再看它慢慢活起来。</p>
+      <p>高塔楼旁边的房子会变成小教堂，在海边叠起四块就成了灯塔。接着，居民搬了进来：磨坊主把面粉送到面包房，船出海打鱼，有些日子广场上会赶集，或者办一场婚礼。四季轮转，黄昏时路灯亮起。</p>
+      <p>或者在一座新岛上长出一整座小镇，港口小镇、城堡小镇或农家小村都行，然后就这么看着它。</p>
+      <p>电脑、iPhone、iPad 和安卓手机都能玩。由 Derek Yao 制作。本页是「玩者档案」的非商业汉化镜像，原作见 <a href="https://littlecity.io/" rel="noopener">littlecity.io</a>。</p>
+    </main>
+    <div class="lc-loading" role="status" data-state="loading">
+      <svg viewBox="0 0 200 120" aria-hidden="true">
+        <path pathLength="1" style="--i:0" d="M6 98 C26 94 38 101 58 97 S92 92 112 98 S158 102 176 96 S190 97 195 99" />
+        <path pathLength="1" style="--i:1" d="M20 94 L21 62 L53 61 L52 93" />
+        <path pathLength="1" style="--i:2" d="M14 65 L37 38 L60 64" />
+        <path pathLength="1" style="--i:3" d="M32 94 L33 79 L42 78 L42 93" />
+        <path pathLength="1" style="--i:4" d="M122 95 L130 36 L152 37 L159 93" />
+        <path pathLength="1" style="--i:5" d="M127 50 L156 51 M125 72 L155 73" />
+        <path pathLength="1" style="--i:6" d="M127 36 L130 24 L152 24 L152 36 M131 24 L141 12 L151 24" />
+        <path pathLength="1" style="--i:7" d="M168 22 L180 15 M172 30 L186 29 M170 38 L181 44" />
+        <path pathLength="1" style="--i:8" d="M70 108 C80 105 88 110 99 107 M104 112 C112 109 118 113 128 110" />
+      </svg>
+      <p class="lc-loading-line">正在画你的小镇…</p>
+    </div>
+    <script>
+      // The loading line in the player's language, before the game's code arrives.
+      // This mirror is Chinese-first: a first visit defaults to zh without overriding a stored choice.
+      var lcWords = (function () {
+        var words = {
+          en: ['Drawing your town…', "This browser couldn't draw the town. Try reloading, or another browser.", 'en'],
+          zh: ['正在画你的小镇…', '这个浏览器画不出小镇。请刷新页面，或者换个浏览器试试。', 'zh-Hans'],
+          es: ['Dibujando tu pueblo…', 'Este navegador no pudo dibujar el pueblo. Prueba a recargar, o usa otro navegador.', 'es'],
+          fr: ['On dessine ta ville…', 'Ce navigateur n’a pas pu dessiner la ville. Recharge la page, ou essaie un autre navigateur.', 'fr'],
+          pt: ['Desenhando sua cidade…', 'Este navegador não conseguiu desenhar a cidade. Tente recarregar ou use outro navegador.', 'pt'],
+          ja: ['町をかいています…', 'このブラウザでは町をかけませんでした。再読み込みするか、別のブラウザで試してください。', 'ja'],
+          ko: ['마을을 그리는 중…', '이 브라우저에서는 마을을 그릴 수 없어요. 새로고침하거나 다른 브라우저로 열어 보세요.', 'ko'],
+          de: ['Deine Stadt wird gezeichnet…', 'Dieser Browser konnte die Stadt nicht zeichnen. Lade die Seite neu oder versuch einen anderen Browser.', 'de'],
+          tr: ['Kasaban çiziliyor…', 'Bu tarayıcı kasabayı çizemedi. Sayfayı yenile ya da başka bir tarayıcı dene.', 'tr'],
+        };
+        try { if (!localStorage.getItem('little-city.lang')) localStorage.setItem('little-city.lang', 'zh'); } catch (e) {}
+        var tags = [];
+        try { tags.push(new URLSearchParams(location.search).get('lang') || '', localStorage.getItem('little-city.lang') || ''); } catch (e) {}
+        tags = tags.concat(navigator.languages || [navigator.language || '']);
+        for (var i = 0; i < tags.length; i++) {
+          var base = String(tags[i]).toLowerCase().split(/[-_]/)[0];
+          if (words[base]) return words[base];
+        }
+        return words.zh;
+      })();
+      if (lcWords) {
+        document.querySelector('.lc-loading-line').textContent = lcWords[0];
+        document.documentElement.lang = lcWords[2];
+      }
+    </script>
+    <script>
+      // A start that fails says so. Only while the loader is still waiting; a later error leaves the town alone.
+      function lcFailed(e) {
+        // A script that never arrived fires on its element; a runtime error fires on window and must be ours.
+        var t = e.target;
+        if (t !== window && !(t && t.tagName === 'SCRIPT')) return;
+        if (t === window && (!e.filename || e.filename.indexOf(location.origin + '/') !== 0)) return;
+        var l = document.querySelector('.lc-loading');
+        if (!l || l.getAttribute('data-state') !== 'loading') return;
+        l.setAttribute('data-state', 'failed');
+        l.querySelector('.lc-loading-line').textContent = window.lcWords ? lcWords[1] : '这个浏览器画不出小镇。请刷新页面，或者换个浏览器试试。';
+      }
+      window.addEventListener('error', lcFailed, true);
+    </script>
+  </body>
+</html>
