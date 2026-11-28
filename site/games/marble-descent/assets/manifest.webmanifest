@@ -1,0 +1,26 @@
+{
+  "name": "Marble Descent",
+  "short_name": "Marble Descent",
+  "description": "Downhill marble race: six marbles, one course, first across the line wins.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#0E2236",
+  "theme_color": "#0E2236",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

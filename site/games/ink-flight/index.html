@@ -1,0 +1,51 @@
+<!doctype html>
+<!--
+  墨航 · Ink Flight
+  Original game: https://github.com/StarKnightt/ink-flight (by StarKnightt; playable at https://starknightt.github.io/ink-flight/).
+  This is the PLAY/ARCHIVE · 玩者档案 non-commercial static mirror, rebuilt from the MIT-licensed source with a Simplified Chinese interface.
+  three.js and fonts are bundled locally, and every drawing and sound is generated in code; no external requests are made.
+  Takedown contact: 378031327@qq.com.
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>墨航 · Ink Flight</title>
+  <meta name="description" content="折一只白纸飞机，飞进一本摊开来的探险家速写簿：墨线山峰、水彩河谷、钢笔小镇与灯塔在旧纸上层层立起，风与云都画成笔触。内置简体中文界面。">
+  <meta property="og:title" content="墨航 · Ink Flight" />
+  <meta property="og:description" content="折一只白纸飞机，飞进一本摊开来的探险家速写簿：墨线山峰、水彩河谷、钢笔小镇与灯塔在旧纸上层层立起。内置简体中文界面。" />
+<meta name="author" content="StarKnightt">
+<link rel="canonical" href="https://game.yao-yang.cn/games/ink-flight/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PLAY/ARCHIVE · 玩者档案">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://game.yao-yang.cn/games/ink-flight/">
+<meta property="og:image" content="https://game.yao-yang.cn/assets/world-31-hero.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="《墨航》的游玩画面：一只白纸飞机低掠旧纸上的墨线河谷，远处是钢笔画的石桥、红陶屋顶小镇与淡蓝远山，风被画成铅笔的卷曲笔触。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ead9b6">
+<meta name="twitter:title" content="墨航 · Ink Flight">
+<meta name="twitter:description" content="折一只白纸飞机，飞进一本摊开来的探险家速写簿：墨线山峰、水彩河谷、钢笔小镇与灯塔在旧纸上层层立起。内置简体中文界面。">
+<meta name="twitter:image" content="https://game.yao-yang.cn/assets/world-31-hero.webp">
+<meta name="twitter:image:alt" content="《墨航》的游玩画面：一只白纸飞机低掠旧纸上的墨线河谷，远处是钢笔画的石桥、红陶屋顶小镇与淡蓝远山，风被画成铅笔的卷曲笔触。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23ead9b6%27/%3E%3Cpath d=%27M16 4 25 27 16 22 7 27Z%27 fill=%27%23fbf6ea%27 stroke=%27%234a2f17%27 stroke-width=%271.6%27 stroke-linejoin=%27round%27/%3E%3Cpath d=%27M16 4V22%27 stroke=%27%234a2f17%27 stroke-width=%271.2%27/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="./assets/index-D3GfBRem.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/wavedash-BJV3g4Vh.js">
+  <link rel="modulepreload" crossorigin href="./assets/preload-helper-DUTjbZNf.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-CLHKwREK.css">
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="start" hidden>
+    <div class="scrap">
+      <button id="start-btn" type="button">开始飞行</button>
+      <p>鼠标转向 · Shift 乘风 · 空格改平</p>
+    </div>
+  </div>
+  <button id="hint" type="button" hidden><span class="scrap">点击继续飞行</span></button>
+  <div id="hud" aria-hidden="true"></div>
+</body>
+</html>

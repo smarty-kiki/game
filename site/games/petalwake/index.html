@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<!--
+  花瓣尾流 · Petalwake
+  Original game: https://github.com/jjcm/petalwake (by Jacob Miller, MIT).
+  This mirror is of the Simplified-Chinese fork: https://github.com/LouisYang841/petalwake
+  (Chinese interface on by default; 中文 / English switch under the title screen).
+  All assets (JavaScript, models, terrain, textures, audio, fonts) are served locally; no external requests.
+  Non-commercial static mirror hosted by PLAY/ARCHIVE · 玩者档案. Takedown contact: 378031327@qq.com.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>花瓣尾流 · Petalwake</title>
+<meta name="description" content="骑着一把扫帚低掠花甸、海崖与小镇的飞行游戏：扫帚在身后卷起花瓣与草浪，给岛上的人送包裹、收集风之种，寻找十二处隐秘之地。内置简体中文界面。">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1420">
+<meta name="author" content="Jacob Miller">
+<link rel="canonical" href="https://game.yao-yang.cn/games/petalwake/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PLAY/ARCHIVE · 玩者档案">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="花瓣尾流 · Petalwake">
+<meta property="og:description" content="骑着一把扫帚低掠花甸、海崖与小镇的飞行游戏：扫帚在身后卷起花瓣与草浪，给岛上的人送包裹、收集风之种，寻找十二处隐秘之地。内置简体中文界面。">
+<meta property="og:url" content="https://game.yao-yang.cn/games/petalwake/">
+<meta property="og:image" content="https://game.yao-yang.cn/assets/world-24-hero.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="《花瓣尾流》的游玩画面：骑手骑着扫帚掠过花甸，身后拖起一道卷着花瓣的风尾，远处是海崖与云。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="花瓣尾流 · Petalwake">
+<meta name="twitter:description" content="骑着一把扫帚低掠花甸、海崖与小镇的飞行游戏：扫帚在身后卷起花瓣与草浪，给岛上的人送包裹、收集风之种，寻找十二处隐秘之地。内置简体中文界面。">
+<meta name="twitter:image" content="https://game.yao-yang.cn/assets/world-24-hero.webp">
+<link rel="stylesheet" href="./fonts/fonts.css">
+<link rel="stylesheet" href="./src/ui/style.css">
+<link rel="stylesheet" href="./src/ui/settings.css">
+<link rel="stylesheet" href="./src/ui/journal.css">
+<link rel="stylesheet" href="./src/ui/touch.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud" hidden>
+  <div class="hud-tl">
+    <div class="seeds"><span class="seeds-icon"></span><span id="seedCount">0</span><span class="seeds-of">/ <span id="seedTotal">0</span></span>
+      <span class="compass" id="compass" data-i18n-title="nearest wind seed" title="最近的风之种"><svg viewBox="-12 -12 24 24" width="22" height="22"><path d="M0 -9 L5 6 L0 3 L-5 6 Z" fill="currentColor"/></svg><span id="seedDist"></span></span>
+    </div>
+    <div class="place" id="place"></div>
+  </div>
+  <div class="hud-bl">
+    <div class="gust"><div class="gust-fill" id="gustFill"></div></div>
+    <div class="gust-label" data-i18n="gust">风势</div>
+    <div class="trick" id="trick" hidden><kbd>Q</kbd><span data-i18n="kickflip">翻板</span></div>
+  </div>
+  <div class="hud-br"><span id="speed">0</span><small>km/h</small></div>
+  <div class="hud-tr" id="job" hidden>
+    <div class="job-kicker"><span class="job-icon"></span><span data-i18n="parcel for">包裹送往</span></div>
+    <div class="job-name"><span id="jobName"></span><span class="job-spot" id="jobSpot"></span></div>
+    <div class="job-meta"><span class="compass" id="jobCompass" data-i18n-title="where the parcel is going" title="包裹要送去的地方"><svg viewBox="-12 -12 24 24" width="22" height="22"><path d="M0 -9 L5 6 L0 3 L-5 6 Z" fill="currentColor"/></svg><span id="jobDist"></span></span><span class="job-count"><span id="jobCount">0</span> <span data-i18n="delivered">已送达</span></span></div>
+  </div>
+  <div class="prompt" id="prompt"></div>
+  <div class="card" id="card"><div class="card-kicker" id="cardKicker"></div><div class="card-name" id="cardName"></div><div class="card-sub" id="cardSub"></div></div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<div id="title">
+  <div class="title-inner">
+    <p class="kicker" data-i18n="a broom, an island, a good wind">一把扫帚，一座岛，一阵好风</p>
+    <h1>Petalwake</h1>
+    <div class="bar"><div class="bar-fill" id="loadFill"></div></div>
+    <p class="status" id="loadStatus" data-i18n="gathering the wind…">正在聚拢风……</p>
+    <button id="start" hidden data-i18n="Take off">起飞</button>
+    <p class="touch-help"><span data-i18n="Drag the left stick to steer. Hold Boost or Brake.">拖动左侧摇杆控制方向，按住加速或刹车。</span><br><span data-i18n="Double-tap Brake to land; tap once to take off.">双击刹车降落；单点刹车起飞。</span></p>
+    <div class="keys" id="keys" hidden>
+      <div><kbd>W</kbd><kbd>S</kbd> <span data-i18n="dive · climb">俯冲 · 爬升</span></div>
+      <div><kbd>A</kbd><kbd>D</kbd> <span data-i18n="bank">侧倾</span></div>
+      <div><kbd>Shift</kbd> <span data-i18n="ride the gust">乘风</span></div>
+      <div><kbd>Space</kbd> <span data-i18n="ease up">收力</span></div>
+      <div><kbd>Mouse</kbd> <span data-i18n="steer">转向</span> · <kbd>C</kbd> <span data-i18n="camera">视角</span> · <kbd>I</kbd> <span data-i18n="invert pitch">反转俯仰</span></div>
+      <div><kbd>P</kbd> <span data-i18n="hide HUD">隐藏界面</span> · <kbd>M</kbd> <span data-i18n="mute">静音</span> · <kbd>J</kbd> <span data-i18n="journal">手记</span></div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

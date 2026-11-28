@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!--
+  深空 · 连续宇宙 · Deep Space
+  Original game: https://github.com/Eray114514/Deep-Space (by Eray, MIT).
+  This mirror keeps the built-in Simplified Chinese interface and removes the Vercel build step:
+  three.js addons are vendored locally, asset paths are made relative so the game works in a subdirectory,
+  and the game makes no external requests.
+  Non-commercial static mirror hosted by PLAY/ARCHIVE · 玩者档案. Takedown contact: 378031327@qq.com.
+-->
+<meta name="description" content="一个完全过程化、可在浏览器里无缝探索的宇宙：1,024 颗恒星系、八类可以着陆的行星、城镇与前哨、步行与跳伞，全部由种子生成。">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://game.yao-yang.cn/games/deep-space/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PLAY/ARCHIVE · 玩者档案">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="深空 · 连续宇宙">
+<meta property="og:description" content="一个完全过程化、可在浏览器里无缝探索的宇宙：1,024 颗恒星系、八类可以着陆的行星、城镇与前哨、步行与跳伞，全部由种子生成。">
+<meta property="og:url" content="https://game.yao-yang.cn/games/deep-space/">
+<meta property="og:image" content="https://game.yao-yang.cn/assets/world-36-hero.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="《深空》的标题画面：一颗云层与海洋交错的宜居行星悬在黑色太空里，左侧是中文主菜单。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="深空 · 连续宇宙">
+<meta name="twitter:description" content="一个完全过程化、可在浏览器里无缝探索的宇宙：1,024 颗恒星系、八类可以着陆的行星、城镇与前哨、步行与跳伞，全部由种子生成。">
+<meta name="twitter:image" content="https://game.yao-yang.cn/assets/world-36-hero.webp">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>深空 · 连续宇宙</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css?v=0.38.7" />
+  <link rel="stylesheet" href="src/starmap.css?v=0.38.7" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/three-addons/"
+      }
+    }
+  </script>
+</head>
+<body class="ui-space">
+  <div id="app"></div>
+
+  <div id="brand" aria-label="Halcyon flight computer">
+    <span>HC</span><i>//</i><b>VII</b><small id="sys-name">DEEP SPACE</small>
+  </div>
+
+  <div id="ship-hud-stage" aria-label="HALCYON VII 飞船抬头显示器">
+    <svg id="ship-hud-svg" width="1600" height="1000" viewBox="0 0 1600 1000" aria-hidden="true"></svg>
+
+    <div class="ship-hud-label" id="ship-hud-gun"><span class="ship-hud-readout"><span id="gun-value">100</span><span>脉冲炮</span></span><span class="ship-hud-key" id="ship-hud-key-lmb">LMB</span></div>
+    <div class="ship-hud-label" id="ship-hud-boost"><span class="ship-hud-key" id="ship-hud-key-rmb">RMB</span><span>助推</span></div>
+    <div class="ship-hud-label" id="ship-hud-speed"><span class="ship-hud-readout"><span id="speed-value">0</span><span>速度</span></span><span class="ship-hud-key" id="ship-hud-key-ws">W/S</span></div>
+    <div class="ship-hud-label" id="ship-hud-pulse"><span class="ship-hud-key" id="ship-hud-key-space">Space</span><span id="pulse-fuel">140/140</span><span id="ship-hud-pulse-label">脉冲</span></div>
+
+    <section class="ship-hud-panel" id="ship-hud-power" aria-label="舰船电力分配">
+      <div class="ship-hud-panel-title"><span>POWER</span><b>配电</b></div>
+      <div class="ship-hud-power-cols" id="ship-hud-power-cols">
+        <div class="ship-hud-power-col" data-power="weapon"><div class="ship-hud-pips"></div></div>
+        <div class="ship-hud-power-col" data-power="nav"><div class="ship-hud-pips"></div></div>
+        <div class="ship-hud-power-col" data-power="thermal"><div class="ship-hud-pips"></div></div>
+        <div class="ship-hud-power-col is-selected" data-power="gravity"><div class="ship-hud-pips"></div></div>
+        <div class="ship-hud-power-col" data-power="shield"><div class="ship-hud-pips"></div></div>
+        <div class="ship-hud-power-col" data-power="warp"><div class="ship-hud-pips"></div></div>
+      </div>
+      <div class="ship-hud-power-labels" id="ship-hud-power-labels">
+        <span data-power="weapon">武</span><span data-power="nav">航</span><span data-power="thermal">散</span><span class="is-selected" data-power="gravity">引</span><span data-power="shield">护</span><span data-power="warp">重</span>
+      </div>
+      <svg class="ship-hud-power-rail" width="294" height="16" viewBox="0 0 294 16" aria-hidden="true">
+        <g stroke="rgba(150,215,230,.5)" stroke-width="1" fill="none">
+          <path d="M20 0 V6 M69 0 V6 M118 0 V6 M167 0 V6 M216 0 V6 M265 0 V6"/>
+          <path d="M20 6 H265"/>
+          <path id="ship-hud-power-cursor" d="M167 6 V16"/>
+        </g>
+      </svg>
+      <div class="ship-hud-power-subrow">
+        <div class="ship-hud-power-help" id="ship-hud-power-help">ALT+WASD / 方向键</div>
+        <div class="ship-hud-dpad" id="ship-hud-dpad"><span>◄</span><span class="ship-hud-dpad-vertical"><span>▲</span><span>▼</span></span><span>►</span></div>
+        <div class="ship-hud-power-counter"><small>余电</small><strong id="ship-hud-power-counter">6/23</strong></div>
+      </div>
+      <div class="ship-hud-power-bar" aria-label="剩余可支配电力"><div class="ship-hud-power-cells" id="ship-hud-power-cells"></div></div>
+    </section>
+
+    <section class="ship-hud-panel" id="ship-hud-integrity" aria-label="飞船状态">
+      <div class="ship-hud-panel-title"><span>HULL · SHIELD</span><b>HX-2291</b></div>
+      <div class="ship-hud-status-grid">
+        <div class="ship-hud-status-meter" data-kind="shield"><div class="ship-hud-status-cells" id="ship-hud-shield-cells"></div><span>盾</span></div>
+        <div class="ship-hud-status-meter" data-kind="hull"><div class="ship-hud-status-cells" id="ship-hud-hull-cells"></div><span>体</span></div>
+        <div class="ship-hud-status-readouts">
+          <div class="ship-hud-status-readout" data-kind="shield"><small>护盾 · SHIELD</small><strong id="ship-hud-shield-number">100</strong></div>
+          <div class="ship-hud-status-readout" data-kind="hull"><small>船体 · HULL</small><strong id="ship-hud-hull-number">100</strong></div>
+        </div>
+      </div>
+      <div class="ship-hud-condition"><i aria-hidden="true"></i><span id="ship-hud-condition">系统正常</span></div>
+    </section>
+
+    <div id="ship-hud-altitude"><span id="altitude-reference">地表高度</span><strong id="altitude-value">—</strong><small id="altitude-unit"></small></div>
+    <div id="ship-hud-context"><span id="sys-catalog">—</span><span id="cosmic-time">UT 0000:00 · ×60</span><span id="sys-planets">—</span><span id="sys-seed">—</span></div>
+  </div>
+
+  <button id="star-map-btn" title="打开银河星图"><span>银河星图</span><kbd>M</kbd></button>
+  <button id="touch-flight-menu" aria-label="航行菜单" title="航行菜单">Ⅱ</button>
+
+  <div id="destination-marker" class="hidden" aria-hidden="true">
+    <i></i><span id="destination-marker-name">目的地</span><small id="destination-marker-distance">—</small>
+  </div>
+
+  <section id="fold-nav" hidden aria-label="弦界导航">
+    <div class="fold-instrument">
+      <svg class="fold-traces" viewBox="0 0 420 62" fill="none" aria-hidden="true">
+        <g class="fold-datum" stroke="currentColor">
+          <path d="M2 6v40h67l11 10h58m144 0h58l11-10h67V6M2 33h72m272 0h72"/>
+          <path d="M12 42v-4m12 4v-4m12 4v-4m12 4v-4m12 4v-4m300 4v-4m12 4v-4m12 4v-4m12 4v-4m12 4v-4"/>
+        </g>
+        <g class="fold-wave" stroke="currentColor">
+          <path d="M3 27h9l5-2 4 3 4-8 4 14 5-24 5 22 5-12 5 8 5-3 5 2h11"/>
+          <path d="M350 26h8l5-3 5 6 5-12 5 15 6-21 5 18 6-9 5 7h17"/>
+        </g>
+      </svg>
+      <div class="fold-readout" role="status">
+        <span id="fold-state"></span><strong id="fold-target"></strong><small id="fold-system"></small>
+      </div>
+    </div>
+    <button id="fold-abort" type="button"><kbd>X</kbd> 中止航道</button>
+  </section>
+
+  <section id="route-choice" class="hidden" role="dialog" aria-modal="true" aria-label="选择星际移动方式">
+    <header class="route-choice-header">
+      <div class="route-choice-titleblock">
+        <span class="route-choice-eyebrow"><i class="brand-stripe" aria-hidden="true"></i>HALCYON VII · 航线协议</span>
+        <strong id="route-choice-name">—</strong>
+      </div>
+      <button id="route-cancel-btn" type="button" aria-label="取消当前航线">×</button>
+    </header>
+    <div class="route-choice-actions">
+      <button id="route-warp-btn" class="route-card is-selected" type="button">
+        <div class="route-card-top">
+          <span class="route-card-index">01 // AUTO TRANSIT</span>
+          <kbd>1</kbd>
+        </div>
+        <svg class="route-card-schematic" viewBox="0 0 180 54" fill="none" aria-hidden="true">
+          <line x1="16" y1="27" x2="164" y2="27" stroke="currentColor" stroke-opacity=".22" stroke-dasharray="3 4"/>
+          <circle cx="22" cy="27" r="4" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M28 27 C 62 27, 72 10, 108 10 C 132 10, 140 27, 151 27" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M144 22 L152 27 L144 32" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="158" cy="27" r="8.5" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/>
+          <circle cx="158" cy="27" r="2.5" fill="currentColor"/>
+          <path d="M68 23v8 M90 11v6 M114 11v6" stroke="currentColor" stroke-opacity=".45" stroke-width="1.1"/>
+        </svg>
+        <div class="route-card-body">
+          <div class="route-card-heading"><b>恒星跃迁</b><small>自动航行</small></div>
+          <em>折叠星际航程，自动驾驶直达星系安全入口</em>
+        </div>
+      </button>
+      <button id="route-rift-btn" class="route-card" type="button">
+        <div class="route-card-top">
+          <span class="route-card-index">02 // MANUAL FOLD</span>
+          <kbd>2</kbd>
+        </div>
+        <svg class="route-card-schematic" viewBox="0 0 180 54" fill="none" aria-hidden="true">
+          <line x1="14" y1="27" x2="72" y2="27" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M66 22 L74 27 L66 32" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <ellipse cx="96" cy="27" rx="12.5" ry="21" stroke="currentColor" stroke-width="1.6"/>
+          <ellipse cx="96" cy="27" rx="6.5" ry="13.5" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2"/>
+          <ellipse cx="96" cy="27" rx="25" ry="8.5" stroke="currentColor" stroke-opacity=".3" stroke-width="1.1" transform="rotate(-12 96 27)"/>
+          <line x1="112" y1="27" x2="166" y2="27" stroke="currentColor" stroke-opacity=".45" stroke-width="1.4" stroke-dasharray="4 3"/>
+        </svg>
+        <div class="route-card-body">
+          <div class="route-card-heading"><b>弦界航道</b><small>手动穿越</small></div>
+          <em>展开前方空间裂口，由你亲自驾船驶过边界</em>
+        </div>
+      </button>
+    </div>
+    <footer class="route-choice-footer">
+      <span>航线坐标已锁定 · 选择跃迁方式</span>
+      <span><kbd>1</kbd><kbd>2</kbd> / <kbd>←</kbd><kbd>→</kbd> 选择 <kbd>ENTER</kbd> 确认 <kbd>ESC</kbd> 取消</span>
+    </footer>
+  </section>
+
+  <section id="walk-hud" aria-label="地表探索状态">
+    <space-exploration-dial id="walk-dial" aria-label="地表探索仪表盘"></space-exploration-dial>
+  </section>
+  <aside id="surface-weapon" data-active-slot="01" aria-label="地表武器">
+    <div class="surface-weapon-label" data-weapon-name>PAC-9 LONGSHORE</div>
+    <div class="surface-weapon-ammo" data-weapon-ammo data-state="READY" aria-live="polite">30 / 30</div>
+    <div class="surface-weapon-slots"><span class="active" data-weapon-slot="0">1 PAC-9</span></div>
+  </aside>
+
+  <div id="bottom">
+    <button id="land-btn" class="hidden">LAND — walk the surface</button>
+    <div id="interact-prompt" class="hidden"></div>
+    <div id="hint" class="hidden"></div>
+  </div>
+
+  <div id="crosshair" class="hidden"></div>
+  <div id="stats"></div>
+  <output id="dev-fps" aria-label="当前帧率"></output>
+  <div id="version"></div>
+  <div id="performance-notice" class="hidden" role="status" aria-live="polite"></div>
+  <section id="arrival-title" class="hidden" aria-live="polite">
+    <span id="arrival-kicker">抵达</span>
+    <strong id="arrival-name">—</strong>
+    <small id="arrival-system">—</small>
+  </section>
+
+  <div id="touch-ui" class="hidden">
+    <div id="joystick">
+      <div id="joystick-knob"></div>
+    </div>
+    <button id="btn-jump" class="touch-action-btn" type="button" aria-label="跳跃">
+      <span>跳跃</span>
+    </button>
+    <button id="btn-takeoff" class="touch-action-btn" type="button" aria-label="登上飞船">
+      <span>登舰</span>
+    </button>
+  </div>
+
+  <!-- Boot title card. #loading and #hero-splash render the same card at the
+       same place; when loading ends the veil is simply removed and the card
+       underneath reads "点击进入". Nothing moves. -->
+  <div id="loading">
+    <div class="title-card">
+      <div class="title-card-eyebrow"><i class="brand-stripe" aria-hidden="true"></i><span>ASTERION FRONTIER</span></div>
+      <div class="title-card-mark">DEEP SPACE</div>
+      <div class="title-card-bar loading-ring"><i></i></div>
+      <div class="title-card-status"><span id="loading-text">加载中</span><b id="loading-percent">0%</b></div>
+    </div>
+  </div>
+
+  <section id="hero-splash" class="hidden" role="button" tabindex="0" aria-label="点击进入深空">
+    <div class="title-card">
+      <div class="title-card-eyebrow"><i class="brand-stripe" aria-hidden="true"></i><span>ASTERION FRONTIER</span></div>
+      <h1 class="title-card-mark">DEEP SPACE</h1>
+      <div class="title-card-bar is-full"><i></i></div>
+      <div class="title-card-status"><span class="title-card-cta">点击进入</span><b>深空 · 连续宇宙</b></div>
+    </div>
+  </section>
+
+  <section id="hero-overlay" class="hidden" aria-label="启动深空">
+    <div class="hero-topline" aria-hidden="true">
+      <span>HALCYON VII · 飞行计算机</span><span>远征序列 <b>01</b></span>
+    </div>
+    <!-- The splash title card travels here and the menu unfolds under its bar:
+         one object from boot to main menu. -->
+    <div class="hero-content">
+      <div class="hero-card title-card">
+        <div class="title-card-eyebrow"><i class="brand-stripe" aria-hidden="true"></i><span>ASTERION FRONTIER</span></div>
+        <h1 class="title-card-mark">DEEP SPACE</h1>
+        <div class="title-card-bar is-full"><i></i></div>
+        <nav class="hero-menu menu-list" aria-label="主菜单">
+          <button id="hero-start-btn" class="hero-menu-item menu-item">
+            <span class="menu-item-label">开始游戏</span><kbd>ENTER</kbd>
+          </button>
+          <button class="hero-menu-item menu-item" disabled aria-disabled="true">
+            <span class="menu-item-label">继续航行</span><small>暂无存档</small>
+          </button>
+          <button id="hero-settings-btn" class="hero-menu-item menu-item" type="button" aria-controls="graphics-settings-panel" aria-expanded="false">
+            <span class="menu-item-label">图形设置</span>
+          </button>
+        </nav>
+        <div class="hero-card-foot"><span>深空 · 连续宇宙</span><span><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>ENTER</kbd> 确认</span></div>
+        <button id="hero-perf-hint" class="hero-perf-hint hidden" type="button" aria-haspopup="dialog" aria-controls="perf-tutorial">
+          <i class="hero-perf-hint-glyph" aria-hidden="true"></i>
+          <span class="hero-perf-hint-copy">
+            <span class="hero-perf-hint-title">检测到核显 / 低性能设备</span>
+            <span class="hero-perf-hint-sub">画面可能偏卡 · 点击查看启用独显教程</span>
+          </span>
+          <kbd>→</kbd>
+        </button>
+      </div>
+    </div>
+    <!-- Dossier of the world the backdrop is showing (filled from the star map). -->
+    <aside id="hero-dossier" class="hero-dossier" aria-label="母星档案">
+      <header><span>母星档案</span><b id="hero-dossier-catalog">—</b></header>
+      <strong id="hero-dossier-name">—</strong>
+      <small id="hero-dossier-system">—</small>
+      <dl>
+        <div><dt>类型</dt><dd id="hero-dossier-type">—</dd></div>
+        <div><dt>重力</dt><dd id="hero-dossier-gravity">—</dd></div>
+        <div><dt>温度</dt><dd id="hero-dossier-temperature">—</dd></div>
+        <div><dt>大气</dt><dd id="hero-dossier-atmosphere">—</dd></div>
+        <div><dt>卫星</dt><dd id="hero-dossier-moons">—</dd></div>
+      </dl>
+    </aside>
+    <div class="hero-bottomline" aria-hidden="true">
+      <span>宇宙 <b id="hero-seed">DEEP SPACE</b></span>
+      <span>版本 <b id="hero-build">—</b></span>
+      <span>音频将在开始后启动 · 建议佩戴耳机</span>
+    </div>
+  </section>
+
+  <section id="graphics-settings-panel" class="graphics-settings-panel hidden" role="dialog" aria-modal="true" aria-labelledby="graphics-settings-title">
+    <header>
+      <div><span>AF/S9 · RENDER CONTROL</span><h2 id="graphics-settings-title">图形设置</h2></div>
+      <button id="graphics-settings-close" type="button" aria-label="关闭图形设置">×</button>
+    </header>
+    <div class="graphics-device">
+      <span>当前图形设备</span><strong id="graphics-gpu">检测中</strong>
+      <small id="graphics-backend">请求 AUTO · 实际检测中</small>
+      <div id="graphics-gpu-alert" class="graphics-gpu-alert hidden">
+        <div class="graphics-gpu-alert-copy">
+          <b>检测到核显 / 低性能设备</b>
+          <small id="graphics-gpu-alert-sub">浏览器默认可能未调度独显，按教程设为高性能可显著提升帧率。</small>
+        </div>
+        <button id="graphics-perf-tutorial-btn" type="button" aria-haspopup="dialog" aria-controls="perf-tutorial">启用独显教程</button>
+      </div>
+    </div>
+    <fieldset>
+      <legend>画质档位</legend>
+      <div class="graphics-choice-grid graphics-quality-grid">
+        <label><input type="radio" name="graphics-quality" value="auto"><span><b>自动</b><small>依据设备选择，推荐</small></span></label>
+        <label><input type="radio" name="graphics-quality" value="performance"><span><b>性能</b><small>清晰近景，缩短效果范围</small></span></label>
+        <label><input type="radio" name="graphics-quality" value="balanced"><span><b>均衡</b><small>完整材质与中等采样</small></span></label>
+        <label><input type="radio" name="graphics-quality" value="ultra"><span><b>极致</b><small>高密度体积与远景</small></span></label>
+      </div>
+    </fieldset>
+    <p id="graphics-settings-note" class="graphics-settings-note">画质档位决定体积云、远景植被与采样密度。重型图形资源将在重新启动后生效。</p>
+    <footer><button id="graphics-settings-cancel" type="button">取消</button><button id="graphics-settings-apply" type="button">应用并重新启动</button></footer>
+  </section>
+
+  <div id="graphics-restart-mask" class="graphics-restart-mask hidden" role="status" aria-live="assertive">
+    <i></i><strong>正在重建图形管线</strong><span>设置已保存 · 即将重新启动</span>
+  </div>
+
+  <div id="vignette"></div>
+  <div id="fade"></div>
+  <div id="pause-overlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <div class="pause-panel">
+      <header class="pause-header">
+        <div class="pause-titleblock">
+          <span class="pause-eyebrow"><i class="brand-stripe" aria-hidden="true"></i>HALCYON VII</span>
+          <h2 id="pause-title">航行暂停</h2>
+        </div>
+        <div class="pause-state"><i></i><span>姿态保持</span><b>HOLD</b></div>
+      </header>
+      <div class="pause-actions menu-list">
+        <section class="pause-primary" aria-label="继续航行">
+          <button id="resume-btn" class="pause-resume menu-item"><span class="menu-item-label">继续航行</span><kbd>ESC</kbd></button>
+          <button id="pause-hover-btn" class="menu-item hidden" disabled><span class="menu-item-label">在此悬停跳伞</span><kbd>SHIFT + L</kbd></button>
+          <button id="pause-map-btn" class="menu-item"><span class="menu-item-label">银河星图</span><kbd>M</kbd></button>
+          <button id="pause-settings-btn" class="menu-item" type="button" aria-controls="graphics-settings-panel" aria-expanded="false"><span class="menu-item-label">图形设置</span></button>
+        </section>
+        <section class="pause-time" aria-label="星历快进">
+          <header><span>星历快进</span><small>恢复控制后实时推进</small></header>
+          <button id="wait-sunrise-btn" class="menu-item"><i class="event-glyph sunrise"></i><span class="menu-item-label">下一次日出</span><small>地平事件</small></button>
+          <button id="wait-sunset-btn" class="menu-item"><i class="event-glyph sunset"></i><span class="menu-item-label">下一次日落</span><small>地平事件</small></button>
+          <button id="wait-eclipse-btn" class="menu-item"><i class="event-glyph eclipse"></i><span class="menu-item-label">下一次食象</span><small>轨道事件</small></button>
+        </section>
+      </div>
+      <footer><span id="pause-status" role="status" aria-live="polite">指针已释放 · 点击继续以重新接管视角</span><span><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>ENTER</kbd> 确认</span></footer>
+    </div>
+  </div>
+  <div id="time-warp-indicator" class="hidden" role="status" aria-live="polite">
+    <span>星历快进</span><strong id="time-warp-label">下一次日落</strong><i><b id="time-warp-progress"></b></i><small id="time-warp-rate">×60</small>
+  </div>
+  <div id="err" class="hidden"></div>
+
+  <section id="webgl-error" class="hidden" role="alertdialog" aria-modal="true" aria-labelledby="webgl-error-title">
+    <div class="webgl-error-panel">
+      <header class="webgl-error-header">
+        <div class="webgl-error-titleblock">
+          <span class="webgl-error-eyebrow">AF/S9 · GRAPHICS RECOVERY</span>
+          <h2 id="webgl-error-title">无法创建 WebGL 2 图形上下文</h2>
+        </div>
+      </header>
+      <p id="webgl-error-summary" class="webgl-error-summary"></p>
+      <ol id="webgl-error-steps" class="webgl-error-steps"></ol>
+      <div class="webgl-error-actions">
+        <button id="webgl-retry-btn" class="webgl-error-btn is-primary" type="button">重新加载</button>
+        <button id="webgl-safe-btn" class="webgl-error-btn" type="button">低负载模式重试</button>
+      </div>
+      <footer class="webgl-error-footer"><code id="webgl-error-detail"></code></footer>
+    </div>
+  </section>
+
+  <section id="perf-tutorial" class="hidden" role="dialog" aria-modal="true" aria-labelledby="perf-tutorial-title">
+    <div class="perf-tutorial-panel">
+      <header class="perf-tutorial-header">
+        <div class="perf-tutorial-titleblock">
+          <span class="perf-tutorial-eyebrow">AF/S9 · GRAPHICS SETUP</span>
+          <h2 id="perf-tutorial-title">启用独立显卡</h2>
+          <i class="perf-tutorial-rule" aria-hidden="true"></i>
+        </div>
+        <button id="perf-tutorial-close" type="button" aria-label="关闭教程">×</button>
+      </header>
+      <ol class="perf-tutorial-steps">
+        <li>
+          <span class="perf-step-num">01</span>
+          <div class="perf-step-body">
+            <b>打开图形性能设置</b>
+            <p>Win11：<em>设置 → 游戏 → 游戏模式 → 显示卡</em>，点“添加桌面应用”；或按 <kbd>Win</kbd> 搜索“图形设置”直达。Win10：<em>设置 → 系统 → 显示 → 图形设置</em>。</p>
+          </div>
+        </li>
+        <li>
+          <span class="perf-step-num">02</span>
+          <div class="perf-step-body">
+            <b>找到浏览器的 exe 文件</b>
+            <p>右键浏览器桌面快捷方式 → “打开文件所在位置”，资源管理器会跳转到 exe 所在目录。常见路径：</p>
+            <ul class="perf-step-paths">
+              <li><span>Edge</span><code>C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe</code></li>
+              <li><span>Chrome</span><code>C:\Program Files\Google\Chrome\Application\chrome.exe</code></li>
+              <li><span>Firefox</span><code>C:\Program Files\Mozilla Firefox\firefox.exe</code></li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <span class="perf-step-num">03</span>
+          <div class="perf-step-body">
+            <b>设为“高性能”并重启浏览器</b>
+            <p>在列表中点选刚添加的浏览器条目 → 选项 → 选“高性能” → 保存。完全关闭浏览器（含后台进程）后重新打开，刷新本页即可启用独显。</p>
+          </div>
+        </li>
+      </ol>
+      <footer><span>本作已对低性能设备自动降负载以保持流畅；启用独显后刷新本页即可获得完整画质。</span></footer>
+    </div>
+  </section>
+
+  <script type="module" src="src/main.js?v=0.38.7"></script>
+</body>
+</html>

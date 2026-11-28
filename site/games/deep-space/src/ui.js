@@ -1,0 +1,721 @@
+// HUD: system info, target card, contextual hints, land prompt,
+// HUD, transitions and input affordances. Pure DOM, no dependencies.
+
+import { ShipHUD } from './ship-hud.js';
+import { bindMenuList } from './menu-nav.js';
+
+export class UI {
+  constructor(callbacks = {}) {
+    this.cb = callbacks;
+    this.shipHud = new ShipHUD({ externalTick: true });
+    const $ = (id) => document.getElementById(id);
+    this.els = {
+      system: $('sys-name'), systemCatalog: $('sys-catalog'), cosmicTime: $('cosmic-time'), seed: $('sys-seed'), planetCount: $('sys-planets'),
+      hint: $('hint'), land: $('land-btn'), crosshair: $('crosshair'),
+      interactPrompt: $('interact-prompt'),
+      fade: $('fade'), stats: $('stats'), devFps: $('dev-fps'),
+      loading: $('loading'), loadingText: $('loading-text'), loadingPercent: $('loading-percent'),
+      altitude: $('flight-telemetry'),
+      altitudeValue: $('altitude-value'), altitudeUnit: $('altitude-unit'),
+      speedValue: $('speed-value'), speedUnit: $('speed-unit'),
+      headingCardinal: $('heading-cardinal'), headingDegrees: $('heading-degrees'),
+      starMapBtn: $('star-map-btn'),
+      destinationMarker: $('destination-marker'), destinationMarkerName: $('destination-marker-name'),
+      destinationMarkerDistance: $('destination-marker-distance'),
+      routeChoice: $('route-choice'), routeChoiceName: $('route-choice-name'),
+      routeWarp: $('route-warp-btn'), routeRift: $('route-rift-btn'), routeCancel: $('route-cancel-btn'),
+      brandSystem: $('brand-system'),
+      touchUI: $('touch-ui'), joystick: $('joystick'), knob: $('joystick-knob'),
+      btnJump: $('btn-jump'), btnTakeoff: $('btn-takeoff'),
+      performanceNotice: $('performance-notice'), hero: $('hero-overlay'), heroStart: $('hero-start-btn'),
+      heroSettings: $('hero-settings-btn'), pauseSettings: $('pause-settings-btn'),
+      graphicsPanel: $('graphics-settings-panel'),
+      graphicsClose: $('graphics-settings-close'), graphicsCancel: $('graphics-settings-cancel'),
+      graphicsApply: $('graphics-settings-apply'), graphicsGpu: $('graphics-gpu'),
+      graphicsBackend: $('graphics-backend'), graphicsNote: $('graphics-settings-note'),
+      graphicsGpuAlert: $('graphics-gpu-alert'), graphicsPerfBtn: $('graphics-perf-tutorial-btn'),
+      graphicsRestartMask: $('graphics-restart-mask'),
+      heroSplash: $('hero-splash'),
+      heroPerfHint: $('hero-perf-hint'), perfTutorial: $('perf-tutorial'), perfTutorialClose: $('perf-tutorial-close'),
+      arrivalTitle: $('arrival-title'), arrivalKicker: $('arrival-kicker'),
+      arrivalName: $('arrival-name'), arrivalSystem: $('arrival-system'),
+      heroSeed: $('hero-seed'), heroBuild: $('hero-build'),
+      driveMode: $('drive-mode'), driveSpeed: $('drive-speed'), driveBoost: $('drive-boost'), driveAtmo: $('drive-atmo'),
+      driveSpeedFill: $('drive-speed-fill'), driveBoostFill: $('drive-boost-fill'), driveAtmoFill: $('drive-atmo-fill'),
+      pulseFuel: $('pulse-fuel'),
+      timeWarp: $('time-warp-indicator'), timeWarpLabel: $('time-warp-label'),
+      timeWarpProgress: $('time-warp-progress'), timeWarpRate: $('time-warp-rate'),
+    };
+    const playUiSound = (name) => window.dispatchEvent(new CustomEvent('ui-sound', { detail: name }));
+    this._playUiSound = playUiSound;
+    this.els.land.addEventListener('pointerenter', () => playUiSound('ui_hover'));
+    this.els.land.addEventListener('click', () => { playUiSound('ui_click'); this.cb.onLand && this.cb.onLand(); });
+    this.els.starMapBtn.addEventListener('pointerenter', () => playUiSound('ui_hover'));
+    this.els.starMapBtn.addEventListener('click', () => { playUiSound('ui_click'); this.cb.onStarMap && this.cb.onStarMap(); });
+    this._routeSelectedIndex = 0;
+    this._routeCards = [this.els.routeWarp, this.els.routeRift].filter(Boolean);
+    this._selectRouteCard = (index, { sound = true, focus = false } = {}) => {
+      if (!this._routeCards.length) return;
+      const next = (index + this._routeCards.length) % this._routeCards.length;
+      const changed = next !== this._routeSelectedIndex;
+      this._routeSelectedIndex = next;
+      this._routeCards.forEach((btn, i) => btn.classList.toggle('is-selected', i === next));
+      if (changed && sound) playUiSound('ui_hover');
+      if (focus) this._routeCards[next]?.focus({ preventScroll: true });
+    };
+    this._routeCards.forEach((btn, index) => {
+      btn.addEventListener('pointerenter', () => this._selectRouteCard(index));
+      btn.addEventListener('focus', () => this._selectRouteCard(index, { sound: false }));
+    });
+    this.els.routeWarp.addEventListener('click', () => { playUiSound('ui_click'); this.cb.onRouteWarp?.(); });
+    this.els.routeRift.addEventListener('click', () => { playUiSound('ui_click'); this.cb.onRouteRift?.(); });
+    this.els.routeCancel.addEventListener('pointerenter', () => playUiSound('ui_hover'));
+    this.els.routeCancel.addEventListener('click', () => { playUiSound('ui_click'); this.cb.onRouteCancel?.(); });
+    const foldNav = $('fold-nav');
+    this._foldNav = ({ detail }) => {
+      const open = detail.phase === 'open';
+      foldNav.hidden = detail.phase === 'clear';
+      foldNav.dataset.phase = detail.phase;
+      if (foldNav.hidden) return;
+      $('fold-state').textContent = open ? '航道开放 · 驶入裂口' : '定位目的地';
+      const [target, ...system] = (detail.label || '').split(' · ');
+      $('fold-target').textContent = target;
+      $('fold-system').textContent = system.join(' · ');
+    };
+    this._abortFold = () => window.dispatchEvent(new Event('cancel-fold-route'));
+    window.addEventListener('fold-nav', this._foldNav);
+    $('fold-abort').addEventListener('click', this._abortFold);
+    this.els.heroStart.addEventListener('click', () => {
+      // The overlay fades while main.js runs the pull-back camera cinematic.
+      this.hideHero();
+      this.cb.onStart?.();
+      window.dispatchEvent(new CustomEvent('game-user-start'));
+    });
+    this.els.heroSettings?.addEventListener('click', () => this.showGraphicsSettings(true));
+    this.els.pauseSettings?.addEventListener('click', () => this.showGraphicsSettings(true));
+    this.els.graphicsClose?.addEventListener('click', () => { playUiSound('ui_click'); this.showGraphicsSettings(false); });
+    this.els.graphicsCancel?.addEventListener('click', () => { playUiSound('ui_click'); this.showGraphicsSettings(false); });
+    this.els.graphicsPanel?.querySelectorAll('.graphics-choice-grid label, footer button, header button').forEach((el) => {
+      el.addEventListener('pointerenter', () => playUiSound('ui_hover'));
+    });
+    this.els.graphicsPanel?.querySelectorAll('input[name="graphics-quality"]').forEach((input) => {
+      input.addEventListener('change', () => playUiSound('ui_click'));
+    });
+    this.els.graphicsPanel?.addEventListener('click', (event) => {
+      if (event.target === this.els.graphicsPanel) this.showGraphicsSettings(false);
+    });
+    this.els.graphicsApply?.addEventListener('click', () => {
+      playUiSound('ui_click');
+      const quality = this.els.graphicsPanel.querySelector('input[name="graphics-quality"]:checked')?.value || 'auto';
+      this.els.graphicsRestartMask?.classList.remove('hidden');
+      this.cb.onApplyGraphics?.({ quality });
+    });
+    if (this.els.heroPerfHint) {
+      this.els.heroPerfHint.addEventListener('pointerenter', () => playUiSound('ui_hover'));
+      this.els.heroPerfHint.addEventListener('click', () => {
+        playUiSound('ui_click');
+        this.showPerfTutorial(true, { opener: this.els.heroPerfHint });
+      });
+    }
+    if (this.els.graphicsPerfBtn) {
+      this.els.graphicsPerfBtn.addEventListener('pointerenter', () => playUiSound('ui_hover'));
+      this.els.graphicsPerfBtn.addEventListener('click', () => {
+        playUiSound('ui_click');
+        this.showPerfTutorial(true, { opener: this.els.graphicsPerfBtn });
+      });
+    }
+    if (this.els.perfTutorialClose) {
+      this.els.perfTutorialClose.addEventListener('pointerenter', () => playUiSound('ui_hover'));
+      this.els.perfTutorialClose.addEventListener('click', () => { playUiSound('ui_click'); this.showPerfTutorial(false); });
+    }
+    if (this.els.perfTutorial) {
+      // Click on the backdrop (not the panel) closes the dialog.
+      this.els.perfTutorial.addEventListener('click', (e) => {
+        if (e.target === this.els.perfTutorial) this.showPerfTutorial(false);
+      });
+    }
+    this._modalKey = (e) => {
+      if (e.key === 'Escape' && this.els.perfTutorial && !this.els.perfTutorial.classList.contains('hidden')) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        playUiSound('ui_click');
+        this.showPerfTutorial(false);
+        return;
+      }
+      if (e.key === 'Escape' && this.els.graphicsPanel && !this.els.graphicsPanel.classList.contains('hidden')) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        playUiSound('ui_click');
+        this.showGraphicsSettings(false);
+        return;
+      }
+      if (e.key === 'ArrowRight' && !e.repeat
+          && this.els.hero && !this.els.hero.classList.contains('hidden')
+          && this.els.heroPerfHint && !this.els.heroPerfHint.classList.contains('hidden')
+          && this.els.graphicsPanel?.classList.contains('hidden') !== false
+          && this.els.perfTutorial?.classList.contains('hidden') !== false) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        playUiSound('ui_click');
+        this.showPerfTutorial(true, { opener: this.els.heroPerfHint });
+        return;
+      }
+      if (this.els.routeChoice && !this.els.routeChoice.classList.contains('hidden')) {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          this._selectRouteCard(0, { focus: true });
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          this._selectRouteCard(1, { focus: true });
+        } else if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          this._routeCards[this._routeSelectedIndex]?.click();
+        }
+      }
+    };
+    window.addEventListener('keydown', this._modalKey, true);
+    // Pre-hero title card: click / Enter / Space dissolves into the hero. The
+    // loading veil draws the same card above it until bootstrap finishes.
+    if (this.els.heroSplash) {
+      this.els.heroSplash.addEventListener('click', () => this.hideSplash());
+      this.els.heroSplash.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.hideSplash(); }
+      });
+    }
+    this.heroMenu = bindMenuList(document.querySelector('.hero-menu'));
+    this.pauseMenu = bindMenuList(document.querySelector('.pause-actions'));
+    this.setupTouch();
+  }
+
+  setupTouch() {
+    const { joystick, knob, btnJump, btnTakeoff } = this.els;
+    if (!joystick || !knob) return;
+    let pid = null;
+    const R = 36;                      // knob travel radius (px)
+    const emit = (x, y) => this.cb.onJoystick && this.cb.onJoystick(x, y);
+    const move = (e) => {
+      if (e.pointerId !== pid) return;
+      const r = joystick.getBoundingClientRect();
+      let dx = e.clientX - (r.left + r.width / 2);
+      let dy = e.clientY - (r.top + r.height / 2);
+      const len = Math.hypot(dx, dy);
+      if (len > R) { dx *= R / len; dy *= R / len; }
+      knob.style.transform = `translate(${dx}px, ${dy}px)`;
+      emit(dx / R, -dy / R);           // stick up = forward
+    };
+    const end = (e) => {
+      if (e.pointerId !== pid) return;
+      pid = null;
+      knob.style.transform = '';
+      emit(0, 0);
+    };
+    joystick.addEventListener('pointerdown', (e) => {
+      pid = e.pointerId;
+      try { joystick.setPointerCapture(pid); } catch { /* synthetic pointers */ }
+      move(e);
+    });
+    joystick.addEventListener('pointermove', move);
+    joystick.addEventListener('pointerup', end);
+    joystick.addEventListener('pointercancel', end);
+
+    const jump = (down) => this.cb.onJump?.(down);
+    btnJump?.addEventListener('pointerdown', (event) => {
+      event.preventDefault();
+      jump(true);
+    });
+    btnJump?.addEventListener('pointerup', () => jump(false));
+    btnJump?.addEventListener('pointercancel', () => jump(false));
+    btnTakeoff?.addEventListener('click', () => this.cb.onTakeoff?.());
+
+  }
+
+  showTouchUI(show, mode = 'walk') {
+    if (!this.els.touchUI) return;
+    this.els.touchUI.classList.toggle('hidden', !show);
+    if (show) {
+      const label = { landed: '起身', shipwalk: '交互', skydive: '开伞', walk: '跳跃' }[mode];
+      this.els.btnJump.classList.remove('hidden');
+      this.els.btnJump.querySelector('span').textContent = label;
+      this.els.btnJump.setAttribute('aria-label', label);
+      this.els.btnTakeoff.classList.toggle('hidden', mode !== 'walk');
+      this.els.joystick.classList.toggle('hidden', mode === 'landed');
+    }
+    if (!show) {
+      if (this.els.knob) this.els.knob.style.transform = '';
+      if (this.cb.onJoystick) this.cb.onJoystick(0, 0);
+      if (this.cb.onJump) this.cb.onJump(false);
+    }
+  }
+
+  setSystem(name, planetCount, seed, catalogId = '', showSeed = false) {
+    this.els.system.textContent = name;
+    this.els.planetCount.textContent = `已测绘天体 · ${planetCount}`;
+    const galaxyName = this.cb.galaxyName || '银河系';
+    this.els.seed.textContent = showSeed
+      ? `银河实验 · ${galaxyName} / ${seed}`
+      : `银河 · ${galaxyName}`;
+    if (this.els.systemCatalog) this.els.systemCatalog.textContent = catalogId;
+    if (this.els.brandSystem) this.els.brandSystem.textContent = name;
+  }
+
+  setAltitude(alt, speed, reference = '地表高度') {
+    const label = document.getElementById('altitude-reference');
+    if (label) this._setText(label, reference);
+    if (alt == null) {
+      this._setText(this.els.altitudeValue, '—');
+      this._setText(this.els.altitudeUnit, '');
+      return;
+    }
+    this._setText(this.els.altitudeValue, alt > 9999 ? (alt / 1000).toFixed(1) : alt.toFixed(0));
+    this._setText(this.els.altitudeUnit, alt > 9999 ? 'km' : 'm');
+  }
+
+  setCosmicTime(hours, localHours = null, scale = 60) {
+    const day = Math.floor(hours / 24);
+    const hour = ((hours % 24) + 24) % 24;
+    const local = localHours == null ? '' : ` · 本地 ${String(Math.floor(localHours) % 24).padStart(2, '0')}:${String(Math.floor((localHours % 1) * 60)).padStart(2, '0')}`;
+    const rate = scale >= 1000 ? `${(scale / 1000).toFixed(scale >= 10000 ? 0 : 1)}k` : Math.round(scale);
+    if (this.els.cosmicTime) this.els.cosmicTime.textContent = `UT ${String(day).padStart(4, '0')}:${String(Math.floor(hour)).padStart(2, '0')} · ×${rate}${local}`;
+  }
+
+  setFlightTelemetry({ speed = 0, speedLimit = 1, boost = 0, atmosphere = 0,
+    pulse = 0, pulseFuel = 100, pulseFuelMax = 100, pulseInfinite = false, pulseRecharging = false, shield, hull, gun }) {
+    const speedK = Math.max(0, Math.min(1, speed / Math.max(1, speedLimit)));
+    const boostK = Math.max(0, Math.min(1, boost));
+    const atmoK = Math.max(0, Math.min(1, atmosphere));
+    const pulseK = Math.max(0, Math.min(1, pulse));
+    this._setText(this.els.driveMode, pulseK > 0.12 ? '脉冲冲刺' : boostK > 0.12 ? '加力' : atmoK > 0.42 ? '大气内' : '巡航');
+    this._setText(this.els.driveSpeed, speed > 1000 ? `${(speed / 1000).toFixed(1)} km/s` : `${speed.toFixed(0)} m/s`);
+    this._setText(this.els.driveBoost, pulseK > 0.12
+      ? `脉冲 ${Math.round(pulseK * 100)}%`
+      : boostK > 0.12 ? `加力 ${Math.round(boostK * 100)}%` : '待命');
+    this._setText(this.els.driveAtmo, `${Math.round(atmoK * 100)}%`);
+    if (this.els.driveSpeedFill) this.els.driveSpeedFill.style.width = `${Math.max(3, speedK * 100).toFixed(1)}%`;
+    if (this.els.driveBoostFill) this.els.driveBoostFill.style.width = `${(Math.max(boostK, pulseK) * 100).toFixed(1)}%`;
+    if (this.els.driveAtmoFill) this.els.driveAtmoFill.style.width = `${(atmoK * 100).toFixed(1)}%`;
+    // ShipHUD is the single owner of the pulse / hull / shield readouts.
+    this.shipHud.setTelemetry({ speed, speedLimit, boost, pulse, pulseFuel, pulseFuelMax, pulseInfinite, pulseRecharging, shield, hull, gun });
+    this.shipHud.tick(performance.now());
+  }
+
+  setCockpitView(active) { this.shipHud.setCockpitView(active); }
+
+  beginWarpPower() { this.shipHud.beginWarpPower(); }
+
+  endWarpPower(immediate = false) { this.shipHud.endWarpPower(immediate); }
+
+  getPowerState() { return this.shipHud.getPowerState(); }
+
+  getPowerEffects() { return this.shipHud.getPowerEffects(); }
+
+  _setText(el, value) { if (el && el.textContent !== value) el.textContent = value; }
+
+  setHeading(degrees) {
+    const d = ((degrees % 360) + 360) % 360;
+    const names = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+    this._setText(this.els.headingCardinal, names[Math.round(d / 45) % 8]);
+    this._setText(this.els.headingDegrees, `${String(Math.round(d)).padStart(3, '0')}°`);
+  }
+
+  setHudMode(mode) {
+    const body = document.body;
+    body.classList.toggle('ui-walk', mode === 'walk');
+    body.classList.toggle('ui-shipwalk', mode === 'shipwalk');
+    body.classList.toggle('ui-skydive', mode === 'skydive');
+    body.classList.toggle('ui-cinematic-landing', mode === 'cinematic-landing');
+    body.classList.toggle('ui-space', mode === 'space');
+  }
+
+  setHint(text, persistent = false) {
+    if (this._hint === text) return;
+    this._hint = text;
+    clearTimeout(this._hintTimer);
+    this.els.hint.innerHTML = text || '';
+    if (text && (/WASD|摇杆/.test(text)) && !(/舱内|控伞|滑翔/.test(text))) {
+      this.setHudMode('walk');
+    } else if (text && (/鼠标|单指/.test(text))) {
+      this.setHudMode('space');
+    }
+    this.els.hint.classList.toggle('hidden', !text);
+    this.els.hint.classList.remove('hint-faded');
+    if (text && !persistent) {
+      this._hintTimer = setTimeout(() => this.els.hint.classList.add('hint-faded'), 8000);
+    }
+  }
+
+  showLand(show, text = 'LAND — walk the surface') {
+    if (!show) {
+      this.els.land.classList.add('hidden');
+      this._landHintUntil = 0;
+      return;
+    }
+    const now = performance.now();
+    if (!this._landHintUntil) this._landHintUntil = now + 5500;
+    if (now > this._landHintUntil && !window.matchMedia('(pointer: coarse)').matches
+        && !this.els.land.matches(':hover, :focus-visible')) {
+      this.els.land.classList.add('hidden');
+      return;
+    }
+    this.els.land.textContent = text.startsWith('DIVE') ? '潜入海底着陆  [L]'
+      : text.startsWith('HOVER_RUGGED') ? '地形崎岖 · 悬停跳伞  [L]'
+      : text.startsWith('LAND') ? '自动驾驶着陆  [L]'
+      : text;
+    this.els.land.classList.toggle('hidden', !show);
+  }
+
+  // Contextual F/E prompt inside the ship (sit down / ramp / exit). Empty
+  // string hides it; identical consecutive strings are cheap no-ops.
+  setInteractPrompt(text) {
+    const el = this.els.interactPrompt;
+    if (!el) return;
+    if (this._interactPrompt === text) return;
+    this._interactPrompt = text;
+    el.textContent = text;
+    el.classList.toggle('hidden', !text);
+  }
+
+  showHero(show = true, { fromSplash = false } = {}) {
+    const hero = this.els.hero;
+    hero.classList.toggle('hidden', !show);
+    hero.classList.remove('hero-leaving');
+    // Hides every piece of flight chrome while the start page owns the screen.
+    document.body.classList.toggle('hero-active', show);
+    if (this.els.heroSeed) {
+      this.els.heroSeed.textContent = this.cb.worldLab
+        ? new URLSearchParams(location.search).get('seed') || 'MILKY-038'
+        : 'DEEP SPACE';
+    }
+    if (this.els.heroBuild) this.els.heroBuild.textContent = document.getElementById('version')?.textContent || '—';
+    if (show && fromSplash) {
+      // The splash hand-off animates the card itself; no overlay fade.
+      hero.classList.add('hero-entering', 'hero-settling', 'hero-over-splash');
+      queueMicrotask(() => this.els.heroStart.focus({ preventScroll: true }));
+    } else if (show) {
+      // Fade the overlay in (used when dissolving from the splash). hero-faded
+      // holds opacity 0 for one committed frame before the transition fires.
+      hero.classList.add('hero-faded');
+      requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.remove('hero-faded')));
+      queueMicrotask(() => this.els.heroStart.focus());
+    } else {
+      hero.classList.remove('hero-faded');
+    }
+  }
+
+  // Pre-hero title card. Shown behind the loading veil at init and drawn
+  // identically to it, so lifting the veil is invisible apart from the status
+  // line changing to "点击进入". Deliberately static.
+  showSplash(show = true) {
+    const splash = this.els.heroSplash;
+    if (!splash || !show) return;
+    document.body.classList.add('hero-active');
+    document.body.classList.remove('hud-cloaked');
+    splash.classList.remove('hidden', 'splash-leaving');
+  }
+
+  hideSplash() {
+    const splash = this.els.heroSplash;
+    if (!splash || splash.classList.contains('hidden')) return;
+    const from = splash.querySelector('.title-card')?.getBoundingClientRect();
+    splash.classList.add('splash-leaving');
+    this.showHero(true, { fromSplash: true });
+    // One object from boot to menu: the hero card starts exactly where the
+    // splash card sits (FLIP), above the fading splash plate, then glides to
+    // its resting place while the menu unfolds under the bar.
+    const hero = this.els.hero;
+    const card = hero.querySelector('.hero-card');
+    if (from && card) {
+      const to = card.getBoundingClientRect();
+      card.style.transition = 'none';
+      card.style.transform = `translate(${(from.left - to.left).toFixed(1)}px, ${(from.top - to.top).toFixed(1)}px)`;
+      splash.querySelector('.title-card').style.visibility = 'hidden';
+      void card.offsetWidth;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        card.style.transition = '';
+        card.style.transform = '';
+        hero.classList.remove('hero-entering');
+      }));
+    } else {
+      hero.classList.remove('hero-entering');
+    }
+    clearTimeout(this._heroSettleTimer);
+    this._heroSettleTimer = setTimeout(() => hero.classList.remove('hero-settling', 'hero-over-splash'), 1500);
+    // First user gesture — unlock audio so the hero start page has sound.
+    this.cb.onEnterHero?.();
+    setTimeout(() => {
+      splash.classList.add('hidden');
+      splash.classList.remove('splash-leaving');
+      const splashCard = splash.querySelector('.title-card');
+      if (splashCard) splashCard.style.visibility = '';
+    }, 620);
+  }
+
+  setHeroDossier(dossier) {
+    const panel = document.getElementById('hero-dossier');
+    if (!panel) return;
+    panel.classList.toggle('is-empty', !dossier);
+    if (!dossier) return;
+    const set = (id, value) => this._setText(document.getElementById(id), value || '—');
+    set('hero-dossier-catalog', dossier.catalog);
+    set('hero-dossier-name', dossier.name);
+    set('hero-dossier-system', dossier.system);
+    set('hero-dossier-type', dossier.type);
+    set('hero-dossier-gravity', dossier.gravity);
+    set('hero-dossier-temperature', dossier.temperature);
+    set('hero-dossier-atmosphere', dossier.atmosphere);
+    set('hero-dossier-moons', dossier.moons);
+  }
+
+  // Lifts a chrome-hiding state (hero-active / travel-cinematic) with a fade
+  // instead of a snap. Adds a one-frame opacity cloak so the display:none ->
+  // display:block switch happens while opacity is 0, then removes the cloak on
+  // the next frame so the .8s opacity transition fires.
+  _revealChrome(hidingClass) {
+    const body = document.body;
+    body.classList.remove('hud-cloaked');
+    if (!body.classList.contains(hidingClass)) return;
+    body.classList.add('hud-cloaked');
+    body.classList.remove(hidingClass);
+    requestAnimationFrame(() => requestAnimationFrame(() => body.classList.remove('hud-cloaked')));
+  }
+
+  // Called by main.js when the hero pull-back cinematic finishes — the ship is
+  // in formation, so cockpit chrome can fade in.
+  revealChrome() { this._revealChrome('hero-active'); }
+
+  // Start button: fade the overlay out, then hand off to the cinematic start.
+  // hero-active stays until revealChrome() lifts it at the end of the pull-back
+  // so cockpit chrome stays hidden while the ship slides into formation.
+  hideHero() {
+    this.els.hero.classList.add('hero-leaving');
+    setTimeout(() => {
+      this.els.hero.classList.add('hidden');
+      this.els.hero.classList.remove('hero-faded');
+    }, 580);
+  }
+
+  setTimeWarp(show, { label = '', progress = 0, scale = 60 } = {}) {
+    this.els.timeWarp.classList.toggle('hidden', !show);
+    if (!show) return;
+    this._setText(this.els.timeWarpLabel, label);
+    this.els.timeWarpProgress.style.width = `${Math.max(0, Math.min(100, progress * 100)).toFixed(1)}%`;
+    const rate = scale >= 1000 ? `${(scale / 1000).toFixed(scale >= 10000 ? 0 : 1)}k` : Math.round(scale);
+    this._setText(this.els.timeWarpRate, `×${rate}`);
+  }
+
+  setPerformanceNotice(text, timeout = 8000) {
+    clearTimeout(this._performanceNoticeTimer);
+    clearTimeout(this._performanceNoticeFadeTimer);
+    const notice = this.els.performanceNotice;
+    notice.textContent = text || '';
+    notice.classList.toggle('hidden', !text);
+    notice.classList.remove('notice-fade');
+    if (!text || timeout <= 0) return;
+    this._performanceNoticeTimer = setTimeout(() => {
+      notice.classList.add('notice-fade');
+      this._performanceNoticeFadeTimer = setTimeout(() => notice.classList.add('hidden'), 700);
+    }, timeout);
+  }
+
+  // Surfaces an inline hint on the hero start page when a low-power GPU is
+  // detected. The hint is clickable and opens a short Windows graphics-setup
+  // tutorial so the player can switch the browser to its discrete GPU before
+  // the first frame. gpuName and quality customize the subtitle copy.
+  setHeroPerfHint(visible, gpuName = '', { quality = 'auto' } = {}) {
+    const hint = this.els.heroPerfHint;
+    if (!hint) return;
+    if (visible) {
+      const sub = hint.querySelector('.hero-perf-hint-sub');
+      const isKnownGpu = !gpuName || /Intel|AMD|Radeon|UHD|HD\s*Graphics|Iris|SwiftShader|llvmpipe|softpipe|lavapipe|Basic Render|WARP/i.test(gpuName);
+      if (sub) {
+        sub.textContent = quality === 'performance'
+          ? '已设性能档（当前仍为核显）· 点击查看启用独显教程'
+          : quality === 'balanced' || quality === 'ultra'
+            ? '当前手动画质高于设备建议 · 点击查看启用独显教程'
+            : isKnownGpu
+              ? '画面可能偏卡 · 点击查看启用独显教程'
+              : '当前设备图形性能受限 · 点击查看优化教程';
+      }
+    }
+    hint.classList.toggle('hidden', !visible);
+  }
+
+  showPerfTutorial(show = true, { opener = null } = {}) {
+    const dialog = this.els.perfTutorial;
+    if (!dialog) return;
+    if (show) this._perfTutorialOpener = opener || document.activeElement;
+    dialog.classList.toggle('hidden', !show);
+    if (show) {
+      queueMicrotask(() => this.els.perfTutorialClose?.focus());
+    } else if (this._perfTutorialOpener?.isConnected && this._perfTutorialOpener.offsetParent !== null) {
+      this._perfTutorialOpener.focus();
+      this._perfTutorialOpener = null;
+    } else if (this.els.heroPerfHint && !this.els.hero?.classList.contains('hidden')) {
+      this.els.heroPerfHint.focus();
+    }
+  }
+
+  setGraphicsSettings(settings, profile, { gpu = '', lowPowerGpu = false, recommendedQuality = profile.id, actualBackend = '', reason = '' } = {}) {
+    const panel = this.els.graphicsPanel;
+    if (!panel) return;
+    const quality = panel.querySelector(`input[name="graphics-quality"][value="${settings.quality}"]`);
+    if (quality) quality.checked = true;
+    for (const label of panel.querySelectorAll('.graphics-choice-grid label')) {
+      label.classList.toggle('is-recommended', label.querySelector('input')?.value === recommendedQuality);
+    }
+    this._setText(this.els.graphicsGpu, gpu || '未能读取设备名称');
+    this._setText(this.els.graphicsBackend,
+      `WebGL 2 · ${profile.label}`);
+    if (this.els.graphicsGpuAlert) {
+      this.els.graphicsGpuAlert.classList.toggle('hidden', !lowPowerGpu);
+      const alertSub = document.getElementById('graphics-gpu-alert-sub');
+      if (alertSub && lowPowerGpu) {
+        alertSub.textContent = settings.quality === 'balanced' || settings.quality === 'ultra'
+          ? '当前手动画质高于核显建议（推荐“性能”或“自动”）；按教程设为高性能可启用独显。'
+          : '浏览器当前运行在核显或低性能渲染器上，按教程设为高性能可启用独显。';
+      }
+    }
+  }
+
+  showGraphicsSettings(show = true) {
+    const panel = this.els.graphicsPanel;
+    if (!panel) return;
+    panel.classList.toggle('hidden', !show);
+    this.els.heroSettings?.setAttribute('aria-expanded', String(show));
+    this.els.pauseSettings?.setAttribute('aria-expanded', String(show));
+    if (show) {
+      queueMicrotask(() => panel.querySelector('input:checked')?.focus());
+    } else {
+      const pauseOpen = document.getElementById('pause-overlay')?.classList.contains('hidden') === false;
+      (pauseOpen ? this.els.pauseSettings : this.els.heroSettings)?.focus();
+    }
+  }
+
+  setWarpPreparing(preparing) {
+    const button = this.els.routeWarp;
+    const label = button.querySelector('.route-card-index');
+    if (!label) return;
+    label.textContent = preparing ? '正在同步目的地…' : '01 // AUTO TRANSIT';
+    button.setAttribute('aria-busy', String(preparing));
+  }
+
+  showRouteChoice(show, name = '') {
+    this.setWarpPreparing(false);
+    this.els.routeChoice.classList.toggle('hidden', !show);
+    document.body.classList.toggle('route-choice-active', show);
+    if (show) {
+      this._setText(this.els.routeChoiceName, name || '未命名星系');
+      this._selectRouteCard(0, { sound: false });
+    }
+  }
+
+
+  setFoldActivity(text) {
+    this._setText(document.getElementById('fold-state'), text);
+  }
+
+  beginTravel() {
+    clearTimeout(this._arrivalTimer);
+    clearTimeout(this._arrivalHideTimer);
+    this.els.arrivalTitle.classList.add('hidden');
+    this.els.arrivalTitle.classList.remove('arrival-visible');
+    // Cancel any in-flight chrome reveal so the cloak does not linger across
+    // the next travel cycle.
+    document.body.classList.remove('hud-cloaked');
+    document.body.classList.add('travel-cinematic');
+  }
+
+  showArrival(name, systemName = '', kicker = '抵达') {
+    clearTimeout(this._arrivalTimer);
+    clearTimeout(this._arrivalHideTimer);
+    cancelAnimationFrame(this._arrivalRaf);
+    document.body.classList.add('travel-cinematic');
+    this._setText(this.els.arrivalKicker, kicker);
+    this._setText(this.els.arrivalName, name || systemName || '未知星域');
+    this._setText(this.els.arrivalSystem, systemName && systemName !== name ? systemName : '航行坐标已确认');
+    this.els.arrivalTitle.classList.remove('hidden');
+    this.els.arrivalTitle.classList.remove('arrival-visible');
+    this._arrivalRaf = requestAnimationFrame(() => this.els.arrivalTitle.classList.add('arrival-visible'));
+    this._arrivalTimer = setTimeout(() => {
+      this.els.arrivalTitle.classList.remove('arrival-visible');
+      this._arrivalHideTimer = setTimeout(() => {
+        this.els.arrivalTitle.classList.add('hidden');
+        // Cockpit chrome fades back in as the arrival title clears, instead
+        // of snapping on at the end of the travel cinematic.
+        this._revealChrome('travel-cinematic');
+      }, 700);
+    }, 2800);
+  }
+
+  endTravel() {
+    clearTimeout(this._arrivalTimer);
+    clearTimeout(this._arrivalHideTimer);
+    cancelAnimationFrame(this._arrivalRaf);
+    this.els.arrivalTitle.classList.add('hidden');
+    this.els.arrivalTitle.classList.remove('arrival-visible');
+    this._revealChrome('travel-cinematic');
+  }
+
+  setDestinationMarker({ show = false, name = '', distance = '', x = 0, y = 0, behind = false } = {}) {
+    const marker = this.els.destinationMarker;
+    marker.classList.toggle('hidden', !show);
+    if (!show) return;
+    marker.style.left = `${x}px`;
+    marker.style.top = `${y}px`;
+    marker.classList.toggle('is-behind', behind);
+    this._setText(this.els.destinationMarkerName, name);
+    this._setText(this.els.destinationMarkerDistance, distance);
+  }
+
+  setCrosshair(show) { this.els.crosshair.classList.toggle('hidden', !show); }
+
+  fadeTo(opacity, color = '#000', ms = 600) {
+    const f = this.els.fade;
+    f.style.transitionDuration = ms + 'ms';
+    f.style.background = color;
+    f.style.opacity = opacity;
+  }
+
+  setLoading(show, text) {
+    this.els.loading.classList.toggle('hidden', !show);
+    if (text) this.els.loadingText.textContent = text;
+  }
+
+  // Drives the loading bar from the per-frame startup readiness check in
+  // main.js. `progress` is 0..1; the bar only moves forward (we never lie
+  // about regressing) and snaps to 1 just before setLoading(false) hides the
+  // screen.
+  setLoadingProgress(progress) {
+    const p = Math.max(0, Math.min(1, progress));
+    if (this._loadingProgress === p) return;
+    this._loadingProgress = p;
+    this.els.loading.style.setProperty('--loading-progress', p.toFixed(4));
+    if (this.els.loadingPercent) this.els.loadingPercent.textContent = `${Math.floor(p * 100)}%`;
+  }
+
+  setStats(text) { this.els.stats.textContent = text; }
+
+  setDevFps(fps) { this.els.devFps.textContent = `${Math.max(0, Math.round(fps))} FPS`; }
+
+  // Release every pending timer / rAF the HUD scheduled. The HUD itself is
+  // a singleton for the page lifetime; dispose() is for hot-reload and
+  // context-loss recovery where the universe is rebuilt but the DOM nodes
+  // stick around. DOM listeners attached in the constructor are on those
+  // persistent nodes and intentionally left intact — a future UI instance
+  // would rebind to the same elements.
+  dispose() {
+    window.removeEventListener('keydown', this._modalKey, true);
+    window.removeEventListener('fold-nav', this._foldNav);
+    document.getElementById('fold-abort').removeEventListener('click', this._abortFold);
+    clearTimeout(this._hintTimer);
+    clearTimeout(this._performanceNoticeTimer);
+    clearTimeout(this._performanceNoticeFadeTimer);
+    clearTimeout(this._arrivalTimer);
+    clearTimeout(this._arrivalHideTimer);
+    cancelAnimationFrame(this._arrivalRaf);
+    this._hint = null;
+  }
+
+}

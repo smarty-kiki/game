@@ -1,0 +1,787 @@
+{
+ "far_roofs.jpg": 720291,
+ "hyd2_wall.jpg": 2822871,
+ "hyd2_wall_e.jpg": 796948,
+ "hyd2_wall_nh.jpg": 461945,
+ "hyd2_white.jpg": 2980457,
+ "hyd2_white_e.jpg": 897661,
+ "hyd2_white_nh.jpg": 447976,
+ "hyd3_wall.jpg": 3363041,
+ "hyd3_white.jpg": 3279639,
+ "hyd_in.json": 146357,
+ "hydin_ceil.webp": 111382,
+ "hydin_floor.webp": 340322,
+ "hydin_food1.webp": 633968,
+ "hydin_food1_e.webp": 140414,
+ "hydin_food2.webp": 664656,
+ "hydin_food2_e.webp": 155282,
+ "hydin_old1.webp": 620026,
+ "hydin_old1_e.webp": 118626,
+ "hydin_old2.webp": 630280,
+ "hydin_old2_e.webp": 123370,
+ "hydin_signs.webp": 339376,
+ "hydin_signs_e.webp": 65610,
+ "hydin_street.webp": 485544,
+ "hydin_street_e.webp": 124928,
+ "hydin_street_open.webp": 552120,
+ "hydin_street_open_e.webp": 97544,
+ "leafcards.webp": 368818,
+ "lz_in.bin": 1115480,
+ "lz_in.json": 158251,
+ "lz_in_lm.webp": 96292,
+ "lz_in_signs.webp": 760978,
+ "lz_mural.jpg": 708290,
+ "m_barrier.bin": 68264,
+ "m_barrier.jpg": 76534,
+ "m_bench.bin": 34100,
+ "m_bench.jpg": 102209,
+ "m_bigsuv.bin": 357296,
+ "m_bigsuv.jpg": 545366,
+ "m_bigsuv.json": 919,
+ "m_bigsuv_e.jpg": 5615,
+ "m_bigsuv_r.jpg": 103171,
+ "m_bin.bin": 86296,
+ "m_bin.jpg": 62112,
+ "m_bollard.bin": 40508,
+ "m_bollard.jpg": 29440,
+ "m_cone.bin": 30312,
+ "m_cone.jpg": 19497,
+ "m_cqbus.bin": 675036,
+ "m_cqbus.jpg": 803574,
+ "m_cqsedan.bin": 282908,
+ "m_cqsedan.jpg": 553567,
+ "m_cqsedan.json": 915,
+ "m_cqsedan_e.jpg": 6228,
+ "m_cqsedan_r.jpg": 116240,
+ "m_cqtaxi.bin": 342776,
+ "m_cqtaxi.jpg": 667047,
+ "m_cqtaxi.json": 856,
+ "m_cqtaxi_e.jpg": 5822,
+ "m_cqtaxi_r.jpg": 107095,
+ "m_crates.bin": 137712,
+ "m_crates.jpg": 121606,
+ "m_ebox.bin": 75520,
+ "m_ebox.jpg": 62916,
+ "m_evsedan.bin": 310076,
+ "m_evsedan.jpg": 588140,
+ "m_evsedan.json": 916,
+ "m_evsedan_e.jpg": 6995,
+ "m_evsedan_r.jpg": 127791,
+ "m_hydrant.bin": 136484,
+ "m_hydrant.jpg": 97784,
+ "m_hyfront.bin": 1353088,
+ "m_hyfront.jpg": 2841852,
+ "m_hyfront_e.jpg": 1062808,
+ "m_hyfrontl.bin": 332556,
+ "m_hygate.bin": 1272408,
+ "m_hygate.jpg": 2790829,
+ "m_hygate_e.jpg": 1041742,
+ "m_hygatel.bin": 311120,
+ "m_hyhall.bin": 1129976,
+ "m_hyhall.jpg": 2593304,
+ "m_hyhall_e.jpg": 802893,
+ "m_hyhalll.bin": 290008,
+ "m_hypav.bin": 1139412,
+ "m_hypav.jpg": 2877216,
+ "m_hypav_e.jpg": 1058340,
+ "m_hypavl.bin": 279168,
+ "m_hytower.bin": 1535168,
+ "m_hytower.jpg": 2865399,
+ "m_hytower_e.jpg": 1104607,
+ "m_hytowerl.bin": 397288,
+ "m_lamphead.bin": 88932,
+ "m_lamphead.jpg": 87691,
+ "m_midsuv.bin": 288648,
+ "m_midsuv.jpg": 476950,
+ "m_midsuv.json": 905,
+ "m_midsuv_e.jpg": 6302,
+ "m_midsuv_r.jpg": 98296,
+ "m_minicar.bin": 433624,
+ "m_minicar.jpg": 575194,
+ "m_minicar.json": 918,
+ "m_minicar_e.jpg": 7407,
+ "m_minicar_r.jpg": 123072,
+ "m_motoman.bin": 626488,
+ "m_motoman.jpg": 401521,
+ "m_motoman.json": 42,
+ "m_p_auntie.bin": 281564,
+ "m_p_auntie.jpg": 317341,
+ "m_p_office.bin": 252700,
+ "m_p_office.jpg": 222588,
+ "m_p_oldman.bin": 243612,
+ "m_p_oldman.jpg": 214116,
+ "m_p_phone.bin": 239520,
+ "m_p_phone.jpg": 246615,
+ "m_p_stout.bin": 240128,
+ "m_p_stout.jpg": 194961,
+ "m_p_worker.bin": 258620,
+ "m_p_worker.jpg": 297101,
+ "m_polebase.bin": 62312,
+ "m_polebase.jpg": 89912,
+ "m_rider.bin": 478236,
+ "m_rider.jpg": 301353,
+ "m_rider.json": 41,
+ "m_scooter.bin": 457208,
+ "m_scooter.jpg": 296129,
+ "m_shelter.bin": 224796,
+ "m_shelter.jpg": 66960,
+ "m_stools.bin": 193100,
+ "m_stools.jpg": 99406,
+ "m_trunk1.bin": 385768,
+ "m_trunk1.jpg": 337575,
+ "m_trunk2.bin": 84992,
+ "m_trunk2.jpg": 257984,
+ "m_wheel.bin": 153020,
+ "m_wheel.jpg": 88934,
+ "m_wk_f03.bin": 349912,
+ "m_wk_f03_b.jpg": 139687,
+ "m_wk_f03_b2.jpg": 168569,
+ "m_wk_f03_b3.jpg": 191014,
+ "m_wk_f03_h.jpg": 38620,
+ "m_wk_f03_o.webp": 97542,
+ "m_wk_f05.bin": 247452,
+ "m_wk_f05_b.jpg": 237791,
+ "m_wk_f05_b2.jpg": 175122,
+ "m_wk_f05_b3.jpg": 161503,
+ "m_wk_f05_h.jpg": 33476,
+ "m_wk_f05_o.webp": 58138,
+ "m_wk_f07.bin": 235372,
+ "m_wk_f07_b.jpg": 147977,
+ "m_wk_f07_b2.jpg": 145731,
+ "m_wk_f07_b3.jpg": 164060,
+ "m_wk_f07_h.jpg": 38550,
+ "m_wk_f07_o.webp": 76438,
+ "m_wk_f12.bin": 242084,
+ "m_wk_f12_b.jpg": 141748,
+ "m_wk_f12_b2.jpg": 176518,
+ "m_wk_f12_b3.jpg": 155202,
+ "m_wk_f12_h.jpg": 42419,
+ "m_wk_f12_o.webp": 59828,
+ "m_wk_f14.bin": 249544,
+ "m_wk_f14_b.jpg": 229860,
+ "m_wk_f14_b2.jpg": 214794,
+ "m_wk_f14_b3.jpg": 236720,
+ "m_wk_f14_h.jpg": 39700,
+ "m_wk_f14_o.webp": 74788,
+ "m_wk_m02.bin": 210684,
+ "m_wk_m02_b.jpg": 142102,
+ "m_wk_m02_b2.jpg": 159902,
+ "m_wk_m02_b3.jpg": 146914,
+ "m_wk_m02_h.jpg": 36074,
+ "m_wk_m02_o.webp": 62154,
+ "m_wk_m07.bin": 207700,
+ "m_wk_m07_b.jpg": 166660,
+ "m_wk_m07_b2.jpg": 138098,
+ "m_wk_m07_b3.jpg": 163394,
+ "m_wk_m07_h.jpg": 39366,
+ "m_wk_m07_o.webp": 24534,
+ "m_wk_m09.bin": 210960,
+ "m_wk_m09_b.jpg": 156148,
+ "m_wk_m09_b2.jpg": 175576,
+ "m_wk_m09_b3.jpg": 162392,
+ "m_wk_m09_h.jpg": 39943,
+ "m_wk_m09_o.webp": 83528,
+ "m_wk_m10.bin": 215120,
+ "m_wk_m10_b.jpg": 123042,
+ "m_wk_m10_b2.jpg": 124594,
+ "m_wk_m10_b3.jpg": 123045,
+ "m_wk_m10_h.jpg": 33824,
+ "m_wk_m10_o.webp": 78822,
+ "m_wk_m14.bin": 185020,
+ "m_wk_m14_b.jpg": 149634,
+ "m_wk_m14_b2.jpg": 192674,
+ "m_wk_m14_b3.jpg": 125892,
+ "m_wk_m14_h.jpg": 40550,
+ "m_wk_m20.bin": 191268,
+ "m_wk_m20_b.jpg": 133992,
+ "m_wk_m20_b2.jpg": 174480,
+ "m_wk_m20_b3.jpg": 145640,
+ "m_wk_m20_h.jpg": 34950,
+ "m_wka_f_bag.bin": 64544,
+ "m_wka_f_idle.bin": 63592,
+ "m_wka_f_look.bin": 60856,
+ "m_wka_f_phone.bin": 61396,
+ "m_wka_f_run.bin": 35844,
+ "m_wka_f_talk.bin": 64824,
+ "m_wka_f_wait.bin": 68580,
+ "m_wka_m_call.bin": 65132,
+ "m_wka_m_idle.bin": 62328,
+ "m_wka_m_look.bin": 46104,
+ "m_wka_m_phone.bin": 62372,
+ "m_wka_m_run.bin": 33192,
+ "m_wka_m_talk.bin": 67172,
+ "m_wka_m_wait.bin": 64800,
+ "posters.jpg": 339137,
+ "retwall_nh.jpg": 748392,
+ "rf_bridge.jpg": {
+  "bytes": 197935,
+  "ktx2": {
+   "path": "rf_bridge.ktx2",
+   "bytes": 182231
+  }
+ },
+ "rf_mall.jpg": {
+  "bytes": 215822,
+  "ktx2": {
+   "path": "rf_mall.ktx2",
+   "bytes": 184911
+  }
+ },
+ "rf_tower.jpg": {
+  "bytes": 203574,
+  "ktx2": {
+   "path": "rf_tower.ktx2",
+   "bytes": 200342
+  }
+ },
+ "rf_tower_e.jpg": {
+  "bytes": 192193,
+  "ktx2": {
+   "path": "rf_tower_e.ktx2",
+   "bytes": 202644
+  }
+ },
+ "shops_d.jpg": 3537822,
+ "shops_e.jpg": 808318,
+ "spiral_park.jpg": 454380,
+ "waiters.webp": 173740,
+ "walkers2.webp": 2809944,
+ "lo/far_roofs.jpg": {
+  "bytes": 182235,
+  "ktx2": {
+   "path": "lo/far_roofs.ktx2",
+   "bytes": 158560
+  }
+ },
+ "lo/hyd2_wall.jpg": {
+  "bytes": 682363,
+  "ktx2": {
+   "path": "lo/hyd2_wall.ktx2",
+   "bytes": 671106
+  }
+ },
+ "lo/hyd2_wall_e.jpg": {
+  "bytes": 210554,
+  "ktx2": {
+   "path": "lo/hyd2_wall_e.ktx2",
+   "bytes": 198461
+  }
+ },
+ "lo/hyd2_wall_nh.jpg": {
+  "bytes": 94333,
+  "ktx2": {
+   "path": "lo/hyd2_wall_nh.ktx2",
+   "bytes": 76583
+  }
+ },
+ "lo/hyd2_white.jpg": {
+  "bytes": 726804,
+  "ktx2": {
+   "path": "lo/hyd2_white.ktx2",
+   "bytes": 677836
+  }
+ },
+ "lo/hyd2_white_e.jpg": {
+  "bytes": 227417,
+  "ktx2": {
+   "path": "lo/hyd2_white_e.ktx2",
+   "bytes": 201169
+  }
+ },
+ "lo/hyd2_white_nh.jpg": {
+  "bytes": 87444,
+  "ktx2": {
+   "path": "lo/hyd2_white_nh.ktx2",
+   "bytes": 73975
+  }
+ },
+ "lo/hyd3_wall.jpg": {
+  "bytes": 832267,
+  "ktx2": {
+   "path": "lo/hyd3_wall.ktx2",
+   "bytes": 690779
+  }
+ },
+ "lo/hyd3_white.jpg": {
+  "bytes": 793256,
+  "ktx2": {
+   "path": "lo/hyd3_white.ktx2",
+   "bytes": 697450
+  }
+ },
+ "lo/hydin_ceil.webp": 19774,
+ "lo/hydin_floor.webp": {
+  "bytes": 69290,
+  "ktx2": {
+   "path": "lo/hydin_floor.ktx2",
+   "bytes": 78123
+  }
+ },
+ "lo/hydin_food1.webp": {
+  "bytes": 176492,
+  "ktx2": {
+   "path": "lo/hydin_food1.ktx2",
+   "bytes": 205227
+  }
+ },
+ "lo/hydin_food1_e.webp": 44052,
+ "lo/hydin_food2.webp": {
+  "bytes": 191106,
+  "ktx2": {
+   "path": "lo/hydin_food2.ktx2",
+   "bytes": 207640
+  }
+ },
+ "lo/hydin_food2_e.webp": 49806,
+ "lo/hydin_old1.webp": {
+  "bytes": 160568,
+  "ktx2": {
+   "path": "lo/hydin_old1.ktx2",
+   "bytes": 201841
+  }
+ },
+ "lo/hydin_old1_e.webp": 34450,
+ "lo/hydin_old2.webp": {
+  "bytes": 158650,
+  "ktx2": {
+   "path": "lo/hydin_old2.ktx2",
+   "bytes": 198021
+  }
+ },
+ "lo/hydin_old2_e.webp": 35196,
+ "lo/hydin_signs.webp": 88004,
+ "lo/hydin_signs_e.webp": 23002,
+ "lo/hydin_street.webp": 130594,
+ "lo/hydin_street_e.webp": 37528,
+ "lo/hydin_street_open.webp": {
+  "bytes": 160940,
+  "ktx2": {
+   "path": "lo/hydin_street_open.ktx2",
+   "bytes": 202447
+  }
+ },
+ "lo/hydin_street_open_e.webp": 30036,
+ "lo/leafcards.webp": {
+  "bytes": 121382,
+  "ktx2": {
+   "path": "lo/leafcards.ktx2",
+   "bytes": 105414
+  }
+ },
+ "lo/lz_in_lm.webp": 40904,
+ "lo/lz_in_signs.webp": {
+  "bytes": 308512,
+  "ktx2": {
+   "bytes": 244892,
+   "path": "lo/lz_in_signs.ktx2"
+  }
+ },
+ "lo/lz_mural.jpg": {
+  "bytes": 174668,
+  "ktx2": {
+   "path": "lo/lz_mural.ktx2",
+   "bytes": 130505
+  }
+ },
+ "lo/m_barrier.jpg": 17887,
+ "lo/m_bench.jpg": {
+  "bytes": 21463,
+  "ktx2": {
+   "path": "lo/m_bench.ktx2",
+   "bytes": 23153
+  }
+ },
+ "lo/m_bigsuv.jpg": 179865,
+ "lo/m_bigsuv_e.jpg": 2007,
+ "lo/m_bigsuv_r.jpg": 37503,
+ "lo/m_bin.jpg": 15799,
+ "lo/m_bollard.jpg": {
+  "bytes": 6275,
+  "ktx2": {
+   "path": "lo/m_bollard.ktx2",
+   "bytes": 6587
+  }
+ },
+ "lo/m_cone.jpg": 5369,
+ "lo/m_cqbus.jpg": 240602,
+ "lo/m_cqsedan.jpg": 184585,
+ "lo/m_cqsedan_e.jpg": 2403,
+ "lo/m_cqsedan_r.jpg": 42657,
+ "lo/m_cqtaxi.jpg": 206908,
+ "lo/m_cqtaxi_e.jpg": 2289,
+ "lo/m_cqtaxi_r.jpg": 39190,
+ "lo/m_crates.jpg": {
+  "bytes": 30624,
+  "ktx2": {
+   "path": "lo/m_crates.ktx2",
+   "bytes": 27543
+  }
+ },
+ "lo/m_ebox.jpg": 14297,
+ "lo/m_evsedan.jpg": 193149,
+ "lo/m_evsedan_e.jpg": 2695,
+ "lo/m_evsedan_r.jpg": 45589,
+ "lo/m_hydrant.jpg": {
+  "bytes": 22720,
+  "ktx2": {
+   "path": "lo/m_hydrant.ktx2",
+   "bytes": 26141
+  }
+ },
+ "lo/m_hyfront.jpg": 981819,
+ "lo/m_hyfront_e.jpg": 338459,
+ "lo/m_hygate.jpg": 920353,
+ "lo/m_hygate_e.jpg": 318022,
+ "lo/m_hyhall.jpg": 831768,
+ "lo/m_hyhall_e.jpg": 254416,
+ "lo/m_hypav.jpg": 933601,
+ "lo/m_hypav_e.jpg": 331153,
+ "lo/m_hytower.jpg": 964474,
+ "lo/m_hytower_e.jpg": 348990,
+ "lo/m_lamphead.jpg": {
+  "bytes": 20871,
+  "ktx2": {
+   "path": "lo/m_lamphead.ktx2",
+   "bytes": 22401
+  }
+ },
+ "lo/m_midsuv.jpg": 159931,
+ "lo/m_midsuv_e.jpg": 2276,
+ "lo/m_midsuv_r.jpg": 37397,
+ "lo/m_minicar.jpg": 186854,
+ "lo/m_minicar_e.jpg": 3138,
+ "lo/m_minicar_r.jpg": 44625,
+ "lo/m_motoman.jpg": 116743,
+ "lo/m_p_auntie.jpg": {
+  "bytes": 85010,
+  "ktx2": {
+   "path": "lo/m_p_auntie.ktx2",
+   "bytes": 90981
+  }
+ },
+ "lo/m_p_office.jpg": {
+  "bytes": 65951,
+  "ktx2": {
+   "path": "lo/m_p_office.ktx2",
+   "bytes": 79498
+  }
+ },
+ "lo/m_p_oldman.jpg": 57938,
+ "lo/m_p_phone.jpg": {
+  "bytes": 70290,
+  "ktx2": {
+   "path": "lo/m_p_phone.ktx2",
+   "bytes": 83454
+  }
+ },
+ "lo/m_p_stout.jpg": 54174,
+ "lo/m_p_worker.jpg": {
+  "bytes": 77857,
+  "ktx2": {
+   "path": "lo/m_p_worker.ktx2",
+   "bytes": 90519
+  }
+ },
+ "lo/m_polebase.jpg": {
+  "bytes": 21518,
+  "ktx2": {
+   "path": "lo/m_polebase.ktx2",
+   "bytes": 24512
+  }
+ },
+ "lo/m_rider.jpg": 87492,
+ "lo/m_scooter.jpg": {
+  "bytes": 79554,
+  "ktx2": {
+   "path": "lo/m_scooter.ktx2",
+   "bytes": 86199
+  }
+ },
+ "lo/m_shelter.jpg": {
+  "bytes": 20476,
+  "ktx2": {
+   "path": "lo/m_shelter.ktx2",
+   "bytes": 23321
+  }
+ },
+ "lo/m_stools.jpg": {
+  "bytes": 26531,
+  "ktx2": {
+   "path": "lo/m_stools.ktx2",
+   "bytes": 28631
+  }
+ },
+ "lo/m_trunk1.jpg": {
+  "bytes": 89389,
+  "ktx2": {
+   "path": "lo/m_trunk1.ktx2",
+   "bytes": 83758
+  }
+ },
+ "lo/m_trunk2.jpg": {
+  "bytes": 70072,
+  "ktx2": {
+   "path": "lo/m_trunk2.ktx2",
+   "bytes": 75330
+  }
+ },
+ "lo/m_wheel.jpg": 23117,
+ "lo/m_wk_f03_b.jpg": 38924,
+ "lo/m_wk_f03_h.jpg": 9945,
+ "lo/m_wk_f03_o.webp": {
+  "bytes": 29120,
+  "ktx2": {
+   "path": "lo/m_wk_f03_o.ktx2",
+   "bytes": 20617
+  }
+ },
+ "lo/m_wk_f05_b.jpg": 50505,
+ "lo/m_wk_f05_h.jpg": 9027,
+ "lo/m_wk_f05_o.webp": {
+  "bytes": 19716,
+  "ktx2": {
+   "path": "lo/m_wk_f05_o.ktx2",
+   "bytes": 15457
+  }
+ },
+ "lo/m_wk_f07_b.jpg": 37468,
+ "lo/m_wk_f07_h.jpg": 10248,
+ "lo/m_wk_f07_o.webp": 22646,
+ "lo/m_wk_f12_b.jpg": 38520,
+ "lo/m_wk_f12_h.jpg": 11124,
+ "lo/m_wk_f12_o.webp": {
+  "bytes": 19584,
+  "ktx2": {
+   "path": "lo/m_wk_f12_o.ktx2",
+   "bytes": 17846
+  }
+ },
+ "lo/m_wk_f14_b.jpg": 41336,
+ "lo/m_wk_f14_h.jpg": 10245,
+ "lo/m_wk_f14_o.webp": 23246,
+ "lo/m_wk_m02_b.jpg": 37305,
+ "lo/m_wk_m02_h.jpg": 9530,
+ "lo/m_wk_m02_o.webp": {
+  "bytes": 21062,
+  "ktx2": {
+   "path": "lo/m_wk_m02_o.ktx2",
+   "bytes": 16843
+  }
+ },
+ "lo/m_wk_m07_b.jpg": 37789,
+ "lo/m_wk_m07_h.jpg": 9565,
+ "lo/m_wk_m07_o.webp": {
+  "bytes": 9198,
+  "ktx2": {
+   "path": "lo/m_wk_m07_o.ktx2",
+   "bytes": 8219
+  }
+ },
+ "lo/m_wk_m09_b.jpg": 38659,
+ "lo/m_wk_m09_h.jpg": 10321,
+ "lo/m_wk_m09_o.webp": {
+  "bytes": 26244,
+  "ktx2": {
+   "path": "lo/m_wk_m09_o.ktx2",
+   "bytes": 20023
+  }
+ },
+ "lo/m_wk_m10_b.jpg": 35723,
+ "lo/m_wk_m10_h.jpg": 9101,
+ "lo/m_wk_m10_o.webp": {
+  "bytes": 22756,
+  "ktx2": {
+   "path": "lo/m_wk_m10_o.ktx2",
+   "bytes": 16201
+  }
+ },
+ "lo/m_wk_m14_b.jpg": 38779,
+ "lo/m_wk_m14_h.jpg": 10262,
+ "lo/m_wk_m20_b.jpg": 34074,
+ "lo/m_wk_m20_h.jpg": 9185,
+ "lo/posters.jpg": {
+  "bytes": 86865,
+  "ktx2": {
+   "path": "lo/posters.ktx2",
+   "bytes": 94567
+  }
+ },
+ "lo/retwall_nh.jpg": {
+  "bytes": 189399,
+  "ktx2": {
+   "path": "lo/retwall_nh.ktx2",
+   "bytes": 96516
+  }
+ },
+ "lo/shops_d.jpg": {
+  "bytes": 883888,
+  "ktx2": {
+   "path": "lo/shops_d.ktx2",
+   "bytes": 839344
+  }
+ },
+ "lo/shops_e.jpg": {
+  "bytes": 219009,
+  "ktx2": {
+   "path": "lo/shops_e.ktx2",
+   "bytes": 236901
+  }
+ },
+ "lo/spiral_park.jpg": {
+  "bytes": 116062,
+  "ktx2": {
+   "path": "lo/spiral_park.ktx2",
+   "bytes": 114474
+  }
+ },
+ "lo/waiters.webp": {
+  "bytes": 68370,
+  "ktx2": {
+   "path": "lo/waiters.ktx2",
+   "bytes": 87754
+  }
+ },
+ "lo/walkers2.webp": {
+  "bytes": 1045292,
+  "ktx2": {
+   "path": "lo/walkers2.ktx2",
+   "bytes": 871524
+  }
+ },
+ "pc_f.bin": 1128768,
+ "pc_f.jpg": 967370,
+ "lo/pc_f.jpg": {
+  "bytes": 257108,
+  "ktx2": {
+   "path": "lo/pc_f.ktx2",
+   "bytes": 167666
+  }
+ },
+ "pc_m.bin": 969100,
+ "pc_m.jpg": 910924,
+ "lo/pc_m.jpg": {
+  "bytes": 253742,
+  "ktx2": {
+   "path": "lo/pc_m.ktx2",
+   "bytes": 162054
+  }
+ },
+ "hydin_cliff.webp": 431708,
+ "hydin_graffiti.webp": 289850,
+ "hydin_lettering.webp": 141828,
+ "hydin_menus.webp": 233022,
+ "hydin_planks.webp": 296620,
+ "lo/hydin_cliff.webp": {
+  "bytes": 85902,
+  "ktx2": {
+   "path": "lo/hydin_cliff.ktx2",
+   "bytes": 63799
+  }
+ },
+ "lo/hydin_graffiti.webp": {
+  "bytes": 71824,
+  "ktx2": {
+   "path": "lo/hydin_graffiti.ktx2",
+   "bytes": 55427
+  }
+ },
+ "lo/hydin_lettering.webp": {
+  "bytes": 55404,
+  "ktx2": {
+   "path": "lo/hydin_lettering.ktx2",
+   "bytes": 46748
+  }
+ },
+ "lo/hydin_menus.webp": {
+  "bytes": 81062,
+  "ktx2": {
+   "path": "lo/hydin_menus.ktx2",
+   "bytes": 73556
+  }
+ },
+ "lo/hydin_planks.webp": 49152,
+ "car2_ev_far.bin": 53868,
+ "car2_ev_mid.bin": 164624,
+ "car2_ev_near.bin": 495560,
+ "car2_fuel_far.bin": 55128,
+ "car2_fuel_mid.bin": 167524,
+ "car2_fuel_near.bin": 503464,
+ "car2_mini_far.bin": 52636,
+ "car2_mini_mid.bin": 161572,
+ "car2_mini_near.bin": 493176,
+ "car2_suv_far.bin": 54888,
+ "car2_suv_mid.bin": 165868,
+ "car2_suv_near.bin": 501192,
+ "car2_taxi_far.bin": 59848,
+ "car2_taxi_mid.bin": 177544,
+ "car2_taxi_near.bin": 523880,
+ "car2_atlas.png": 30104,
+ "car2_ao_taxi.png": 17065,
+ "car2_ao_ev.png": 15435,
+ "car2_ao_mini.png": 16711,
+ "car2_ao_fuel.png": 17113,
+ "car2_ao_suv.png": 18283,
+ "r6c_paving.jpg": 29143,
+ "lo/r6c_paving.jpg": 4401,
+ "r6c_formwork.jpg": 17339,
+ "lo/r6c_formwork.jpg": 2578,
+ "r6c_theatre.bin": 100520,
+ "r6c_monument.bin": 401968,
+ "r6c_bridge.bin": 263392,
+ "r6a_letters.webp": 149924,
+ "lo/r6a_letters.webp": 67558,
+ "r6a_train.bin": 385460,
+ "r6a_station.bin": 393392,
+ "lo/r6d_iron.webp": 50518,
+ "lo/r6d_iron_n.webp": 19126,
+ "lo/r6d_surfaces.webp": 128302,
+ "lo/r6d_surfaces_n.webp": 33468,
+ "r6d_iron.webp": 170964,
+ "r6d_iron_n.webp": 39072,
+ "r6d_street.bin": 1374292,
+ "r6d_surfaces.webp": 314684,
+ "r6d_surfaces_n.webp": 112660,
+ "lo/r7n_frog_skin.webp": 694,
+ "r7n_frog.bin": 146580,
+ "r7n_frog_far.bin": 82948,
+ "r7n_frog_skin.webp": 5658,
+ "stream/kit-0.bin": 657296,
+ "stream/station-0.bin": 212671,
+ "stream/station-1.bin": 72664,
+ "stream/train-0.bin": 94572,
+ "stream/bridge-0.bin": 83239,
+ "stream/monument-0.bin": 97141,
+ "stream/theatre-0.bin": 24727,
+ "stream/cars-d-0.bin": 1369014,
+ "stream/cars-d-1.bin": 1406953,
+ "stream/cars-d-2.bin": 1118666,
+ "stream/cars-d-3.bin": 948841,
+ "stream/cars-d-4.bin": 563659,
+ "stream/crowd-d-0.bin": 1476776,
+ "stream/crowd-d-1.bin": 1355239,
+ "stream/crowd-d-2.bin": 1265251,
+ "stream/crowd-d-3.bin": 1343163,
+ "stream/crowd-d-4.bin": 751276,
+ "stream/crowd-m-0.bin": 973502,
+ "stream/crowd-md-0.bin": 1044714,
+ "stream/crowd-md-1.bin": 543506,
+ "stream/fixtures-d-0.bin": 165094,
+ "stream/fixtures-m-0.bin": 172971,
+ "stream/fixtures-md-0.bin": 1060065,
+ "stream/lamps-d-0.bin": 231391,
+ "stream/lamps-m-0.bin": 142345,
+ "stream/staticPeople-d-0.bin": 454074,
+ "stream/staticPeople-m-0.bin": 524203,
+ "stream/staticPeople-md-0.bin": 1235448,
+ "stream/staticPeople-md-1.bin": 229906,
+ "stream/verge-d-0.bin": 130979,
+ "stream/verge-m-0.bin": 128935,
+ "stream/verge-md-0.bin": 668905,
+ "stream/inside-phone-0.bin": 1375105,
+ "stream/inside-phone-1.bin": 400266,
+ "stream/inside-desk-0.bin": 883700,
+ "stream/inside-desk-1.bin": 1299042,
+ "stream/inside-desk-2.bin": 1395631,
+ "stream/inside-desk-3.bin": 1454235,
+ "stream/inside-desk-4.bin": 1260302
+}

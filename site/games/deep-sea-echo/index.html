@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="深海回响：一场潮汐与日光的 3D Boss 决斗。以潮汐守望者 DeepSeek 或日轮审判者 Claude 赴约，两阶段变招、擦身闪避、专属技能与终幕。">
+<meta name="theme-color" content="#02080c">
+<link rel="canonical" href="https://game.yao-yang.cn/games/deep-sea-echo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="深海回响 · DeepSeek × Claude">
+<meta property="og:description" content="潮汐与日光的 3D Boss 决斗：两阶段变招、擦身闪避与专属技能。">
+<meta property="og:image" content="https://game.yao-yang.cn/assets/world-40-hero.webp">
+<meta property="og:url" content="https://game.yao-yang.cn/games/deep-sea-echo/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>深海回响 · DeepSeek × Claude</title>
+<link rel="stylesheet" href="src/style.css?v=14">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body data-mode="loading">
+<canvas id="view" aria-label="深海回响 3D Boss 战"></canvas>
+<!-- 标题：字在左下，画面留给大厅 -->
+<section id="titleScreen" class="screen">
+  <div class="stack">
+    <span class="eyebrow">DEEPSEEK × CLAUDE</span>
+    <h1>深海回响</h1>
+    <p class="lede" data-copy="title.sub"></p>
+    <nav class="opts">
+      <button id="begin" class="opt" disabled data-copy="title.loading"></button>
+      <button data-rank-open class="opt minor">本地记录</button>
+      <button id="sound" class="opt minor" data-copy="title.soundOn"></button>
+    </nav>
+    <i class="loadline"></i>
+  </div>
+</section>
+<!-- 序章：字幕落在下方画幅黑边里 -->
+<div id="cinema" class="hidden">
+  <div id="cineTitle"></div>
+  <div id="subtitle"><small></small><p></p></div>
+  <button id="skip" data-copy="skip"></button>
+</div>
+<!-- 选人：左下窄栏 -->
+<section id="menu" class="screen hidden">
+  <div class="stack">
+    <span class="eyebrow" data-copy="select.eyebrow"></span>
+    <div class="tabs roles"><button class="tab chosen" data-role="0">DeepSeek</button><button class="tab" data-role="1">Claude</button></div>
+    <h2 id="roleName">DeepSeek</h2>
+    <p class="lede" id="roleLine"></p>
+    <p class="note" id="roleStyle"></p>
+    <div class="tabs diff"><button class="tab" data-difficulty="easy"></button><button class="tab chosen" data-difficulty="normal"></button><button class="tab" data-difficulty="hell"></button><span id="difficultyHint"></span></div>
+    <nav class="opts">
+      <button id="start" class="opt" data-copy="select.start"></button>
+      <button data-rank-open class="opt minor">本地记录</button>
+      <button id="replay" class="opt minor" data-copy="select.replay"></button>
+    </nav>
+  </div>
+</section>
+<!-- 战斗 HUD：只在边缘 -->
+<aside id="playerHud" class="hud">
+  <h3 id="playerName"></h3>
+  <div class="bar hp"><b id="hpTrail"></b><i id="hpFill"></i></div>
+  <div class="bar energy"><i id="energyFill"></i></div>
+</aside>
+<div id="kit" class="hud">
+  <span class="slot"><span id="heals" class="pips"><i></i><i></i><i></i></span><kbd>R</kbd></span>
+  <span class="slot"><span id="skill" class="ring"></span><kbd>E</kbd></span>
+</div>
+<section id="bossHud" class="hud">
+  <div id="tell"></div>
+  <div class="bossname"><b id="bossName"></b><span id="bossTitle"></span></div>
+  <div class="bosswrap"><div class="bar boss"><b id="bossTrail"></b><i id="bossFill"></i></div><span id="bossDmg"></span></div>
+  <div id="phase" class="pips"><i></i><i></i></div>
+</section>
+<div id="combatHint" class="hud"></div>
+<button id="pause" class="hud" aria-label="暂停">Ⅱ</button>
+<svg id="lockMark" class="hidden" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 36 20 20 36 4 20Z"/><path d="M20 0v6M20 34v6M0 20h6M34 20h6"/></svg>
+<div id="toast" role="status"></div>
+<div id="banner"><h2></h2><p></p></div>
+<!-- 暂停：压暗四周，不糊画面 -->
+<section id="pauseMenu" class="hidden">
+  <div class="left">
+    <span class="eyebrow">PAUSE</span>
+    <h2 data-copy="pause.title"></h2>
+    <nav class="opts">
+      <button id="resume" class="opt" data-copy="pause.resume"></button>
+      <button id="chooseAgain" class="opt minor" data-copy="pause.back"></button>
+    </nav>
+  </div>
+  <div class="right"><dl id="keys"></dl><p class="note" data-copy="pause.tip"></p></div>
+</section>
+<!-- 结算：下三分之一 -->
+<section id="result" class="screen hidden">
+  <div class="stack">
+    <span class="eyebrow" id="resultSub"></span>
+    <h2 id="resultTitle"></h2>
+    <p class="lede" id="resultText"></p>
+    <p id="runSummary" class="note"></p>
+    <p id="runSubmitStatus" class="note" aria-live="polite"></p>
+    <nav class="opts row">
+      <button id="restart" class="opt" data-copy="result.again"></button>
+      <button data-rank-open class="opt minor">本地记录</button>
+      <button id="returnSelect" class="opt minor" data-copy="result.back"></button>
+    </nav>
+  </div>
+</section>
+<dialog id="rankings" aria-labelledby="rankTitle">
+  <header><div><span class="eyebrow">LOCAL RECORDS</span><h2 id="rankTitle">本地记录</h2></div><button id="rankClose" aria-label="关闭本地记录">关闭 ×</button></header>
+  <p class="rank-note">用时越短越好。仅统计获胜场次；暂停、转阶段过场与终幕不计时。所有记录只保存在本浏览器中。</p>
+  <div class="rank-columns"><section class="rank-column"><h3>DeepSeek <span>击败</span> Claude</h3>
+ <p id="deepseekRankBest" class="rank-note"></p>
+ <table><thead><tr><th>难度</th><th>最佳用时</th></tr></thead><tbody id="deepseekRankList"></tbody></table></section><section class="rank-column"><h3>Claude <span>击败</span> DeepSeek</h3>
+ <p id="claudeRankBest" class="rank-note"></p>
+ <table><thead><tr><th>难度</th><th>最佳用时</th></tr></thead><tbody id="claudeRankList"></tbody></table></section></div>
+</dialog>
+<!-- 触屏 -->
+<div id="mobile">
+  <div class="pad"><button data-key="KeyW">▲</button><button data-key="KeyA">◀</button><button data-key="KeyD">▶</button><button data-key="KeyS">▼</button></div>
+  <div class="arc"><button data-key="KeyJ" class="main">击</button><button data-key="Space">闪</button><button data-key="KeyE">技</button><button data-key="KeyF">跃</button><button data-key="KeyR">愈</button></div>
+</div>
+<script type="module" src="src/main.js?v=14"></script>
+</body>
+</html>

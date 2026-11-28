@@ -1,0 +1,1691 @@
+<!doctype html>
+<!--
+  雪线 64 · Snowline 64
+  Original game: https://plaiers.ai/games/d343e33f-40c2-4357-85a8-725175c4f02c (author 玩造机, PLAIERS community).
+  This standalone mirror removes the PLAIERS / SageIn platform bridge; the game itself is unchanged.
+  All assets (WebGL geometry, shaders, audio) are generated in code; no external requests.
+  平台授权说明：原作页面标注「保留所有权利，转载、改编或商用前，先征得作者同意」。
+  本页为 PLAY/ARCHIVE · 玩者档案 的非商业收录，署名与联系即删。Takedown contact: 378031327@qq.com.
+-->
+
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>雪线 64 · Snowline 64</title>
+<meta name="description" content="一块板，一整座雪山，没有赛道：从黄昏滑到日出，自己选线，身后留下整条雪痕。支持键鼠与触屏，进度保存在本机浏览器。">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131110">
+<meta name="author" content="玩造机">
+<link rel="canonical" href="https://game.yao-yang.cn/games/xuelian-64/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PLAY/ARCHIVE · 玩者档案">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="雪线 64 · Snowline 64">
+<meta property="og:description" content="一块板，一整座雪山，没有赛道：从黄昏滑到日出，自己选线，身后留下整条雪痕。支持键鼠与触屏，进度保存在本机浏览器。">
+<meta property="og:url" content="https://game.yao-yang.cn/games/xuelian-64/">
+<meta property="og:image" content="https://game.yao-yang.cn/assets/world-25-hero.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="《雪线 64》的游玩画面：像素风的日落雪山，单板滑手在雪坡上刻下一道长长的雪痕。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="雪线 64 · Snowline 64">
+<meta name="twitter:description" content="一块板，一整座雪山，没有赛道：从黄昏滑到日出，自己选线，身后留下整条雪痕。支持键鼠与触屏，进度保存在本机浏览器。">
+<meta name="twitter:image" content="https://game.yao-yang.cn/assets/world-25-hero.webp">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#131110;touch-action:none;user-select:none;-webkit-user-select:none}
+#wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#131110}
+canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#gl{image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}
+</style>
+<script>/* shared/plaiers.js */
+// PLAIERS 示例游戏共用层 v1（2026-11-15）
+// 每款游戏都用它。开发时用 <script src="../../shared/plaiers.js"><\/script> 引入；
+// tools/bundle.mjs 出包时会把它内联进 index.html。
+//
+// 提供：
+//   PL.beep / PL.tone / PL.noise   程序化音效（统一走静音开关）
+//   PL.dt(now)                    帧间隔（秒），已乘 ?speed= 倍速，并限幅
+//   PL.fit(canvas, onResize)      画布铺满窗口并处理 devicePixelRatio
+//   PL.boot({canvas, container})  在社区试玩容器里初始化 SageInSDK；离线时安全跳过
+//   PL.start()                    真正进入可玩状态时调用一次（SDK 游玩会话）
+//   PL.scene(id, label, extra)    切换场景 / 关卡时调用（弹幕按场景归档，也是测试时间线）
+//   PL.save.load / PL.save.write  存档：站内走云存档，离线或游客走 localStorage
+//   PL.score(board, n)            一局结束时申报成绩（站内且已登录才提交），并记本机最好成绩
+//   PL.clear()                    第一次打通主线时调用（平台据此弹追加投币）
+//   PL.onPause(fn) / PL.onMute(fn)  平台面板打开、静音切换
+//   PL.expose(fn)                 给测试脚本暴露状态：window.__plaiers
+//   PL.param(k, d) / PL.hash(s) / PL.rng(seed)
+//
+// 平台消息约定（草案）：平台 → 游戏 {type:'plaiers:mute', muted}；
+// 游戏 → 平台 {type:'plaiers:error'}、{type:'plaiers:clear'}、{type:'plaiers:state', ...}（本地 play.html 用来显示状态）。
+window.PL = (function () {
+  'use strict';
+  const qs = new URLSearchParams(location.search);
+  const param = (k, d) => (qs.has(k) ? qs.get(k) : d);
+  const speed = Math.max(0.1, Math.min(32, Number(param('speed', 1)) || 1));
+  const embedded = window.parent !== window;
+  const KEY = 'plaiers:' + location.pathname.replace(/index\.html$/, '') + ':';
+
+  let muted = param('mute', '0') === '1';
+  let ac = null, master = null, sdk = null, started = false, startedAt = 0, last = 0;
+  let scene = { id: 'boot', label: '启动' };
+  let probe = () => ({});
+  const timeline = [];
+  // 游戏内秒数：由 dt() 累加（即游戏真正推进的时间，含 speed 倍速，不含暂停和平台面板）。
+  // 不能用墙钟 × 倍速来算：dt() 每帧限幅 0.05 秒，无头浏览器一帧超过 50 ms 时墙钟会比游戏内时间快。
+  let gameT = 0;
+  const on = { mute: [], pause: [] };
+  const pending = {}; // slot -> 未确认的写入（重试复用同一 requestId）
+  const revision = {};
+
+  function post(msg) { if (embedded) { try { parent.postMessage(msg, '*'); } catch (_) { /* 宿主不在 */ } } }
+
+  addEventListener('message', (e) => {
+    const d = e.data;
+    if (d && d.type === 'plaiers:mute') {
+      muted = !!d.muted;
+      if (master) master.gain.value = muted ? 0 : 1;
+      on.mute.forEach((f) => f(muted));
+    }
+  });
+  addEventListener('error', () => post({ type: 'plaiers:error' }));
+  addEventListener('unhandledrejection', () => post({ type: 'plaiers:error' }));
+
+  // ---------- 音频 ----------
+  function audio() {
+    if (!ac) {
+      try {
+        ac = new (window.AudioContext || window.webkitAudioContext)();
+        master = ac.createGain(); master.gain.value = muted ? 0 : 1; master.connect(ac.destination);
+      } catch (_) { ac = null; }
+    }
+    if (ac && ac.state === 'suspended') ac.resume();
+    return ac;
+  }
+  // 在第一次用户输入时解锁音频
+  ['pointerdown', 'keydown', 'touchstart'].forEach((t) => addEventListener(t, () => audio(), { once: true, passive: true }));
+
+  function tone({ freq = 440, to = null, dur = 0.12, type = 'square', vol = 0.06, delay = 0 } = {}) {
+    if (muted) return;
+    const a = audio(); if (!a) return;
+    try {
+      const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq, t);
+      if (to) o.frequency.exponentialRampToValueAtTime(Math.max(1, to), t + dur);
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.02);
+    } catch (_) { /* 没有声音也能玩 */ }
+  }
+  function beep(freq, dur, type, vol) { tone({ freq, dur: dur || 0.12, type: type || 'square', vol: vol || 0.06 }); }
+  function noise(dur = 0.2, vol = 0.05, delay = 0) {
+    if (muted) return;
+    const a = audio(); if (!a) return;
+    try {
+      const n = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, n, a.sampleRate), ch = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / n);
+      const s = a.createBufferSource(), g = a.createGain(); s.buffer = buf; g.gain.value = vol;
+      s.connect(g); g.connect(master); s.start(a.currentTime + delay);
+    } catch (_) { /* 忽略 */ }
+  }
+
+  // ---------- 时间与画布 ----------
+  function dt(now) {
+    if (!last) last = now;
+    const d = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+    const out = d * speed;
+    gameT += out;
+    return out;
+  }
+  function fit(canvas, onResize) {
+    const r = () => {
+      const k = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(innerWidth * k); canvas.height = Math.round(innerHeight * k);
+      if (onResize) onResize(canvas.width, canvas.height, k);
+    };
+    addEventListener('resize', r); r();
+  }
+
+  // ---------- 社区 SDK ----------
+  function boot({ canvas, container } = {}) {
+    if (!embedded || !window.SageInSDK || param('sdk', '1') === '0') return null;
+    try {
+      const box = container || document.body;
+      if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+      sdk = window.SageInSDK.init({ container: box, canvas, onPanelChange: (open) => on.pause.forEach((f) => f(!!open)) });
+    } catch (e) { console.warn('[PL] SDK 初始化失败，按离线运行', e); sdk = null; }
+    return sdk;
+  }
+  function start() {
+    if (started) return; started = true; startedAt = performance.now();
+    if (sdk) sdk.startSession().catch((e) => console.warn('[PL] startSession 失败', e));
+  }
+  function setScene(id, label, extra) {
+    if (scene.id === id) return;
+    scene = { id, label: label || id };
+    timeline.push({ t: +gameT.toFixed(1), id, label: scene.label });
+    if (sdk) {
+      try { sdk.setContext({ scope: [{ type: 'room', id, label: scene.label }], game: Object.assign({ phase: 'playing' }, extra || {}) }); }
+      catch (e) { console.warn('[PL] setContext 失败', e); }
+    }
+    post({ type: 'plaiers:state', scene: scene.id, label: scene.label });
+  }
+
+  // ---------- 存档 ----------
+  // load 返回 {ok:true, data|null, storage} 或 {ok:false, error}。读失败时不要当作“没有存档”开新档覆盖。
+  const save = {
+    async load(slot = 'progress-v1') {
+      if (sdk) {
+        try {
+          const r = await window.SageInSDK.saves.read(slot);
+          revision[slot] = r && r.revision;
+          const raw = r && r.data;
+          return { ok: true, data: raw ? JSON.parse(raw) : null, storage: (r && r.storage) || 'cloud' };
+        } catch (e) { return { ok: false, error: (e && (e.code || e.message)) || String(e) }; }
+      }
+      try { const raw = localStorage.getItem(KEY + slot); return { ok: true, data: raw ? JSON.parse(raw) : null, storage: 'local' }; }
+      catch (_) { return { ok: true, data: null, storage: 'none' }; }
+    },
+    // 写入整份对象（顶层 JSON 对象，≤ 64 KiB）。返回 {ok, storage} 或 {ok:false, code}。
+    async write(slot = 'progress-v1', obj, schemaVersion = 1) {
+      const json = JSON.stringify(obj);
+      try { localStorage.setItem(KEY + slot, json); } catch (_) { /* 本机存不了也继续 */ }
+      if (!sdk) return { ok: true, storage: 'local' };
+      let op = pending[slot];
+      if (!op || op.data !== json) op = pending[slot] = { slot, data: json, schemaVersion, expectedRevision: revision[slot], requestId: crypto.randomUUID() };
+      try {
+        const r = await window.SageInSDK.saves.write(op);
+        delete pending[slot];
+        if (r && r.revision !== undefined) revision[slot] = r.revision;
+        return { ok: true, storage: (r && r.storage) || 'cloud' };
+      } catch (e) {
+        const code = (e && (e.code || e.message)) || String(e);
+        if (code === 'SAVE_CONFLICT' || code === 'ACCOUNT_CHANGED') delete pending[slot];
+        return { ok: false, code };
+      }
+    },
+  };
+
+  // ---------- 成绩 ----------
+  async function score(board = 'default', n = 0) {
+    n = Math.max(0, Math.round(n));
+    let best = n;
+    try { best = Math.max(n, Number(localStorage.getItem(KEY + 'best:' + board)) || 0); localStorage.setItem(KEY + 'best:' + board, String(best)); } catch (_) { /* 忽略 */ }
+    if (!sdk || !window.SageInSDK.leaderboards) return { ok: false, code: 'OFFLINE', best };
+    try {
+      const r = await window.SageInSDK.leaderboards.submit({ boardId: board, score: n, requestId: crypto.randomUUID() });
+      return { ok: true, best: Math.max(best, (r && r.best) || 0), receipt: r };
+    } catch (e) { return { ok: false, code: (e && (e.code || e.message)) || String(e), best }; }
+  }
+
+  let cleared = false;
+  function clear() { if (cleared) return; cleared = true; post({ type: 'plaiers:clear' }); }
+
+  // ---------- 工具 ----------
+  function hash(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(seed) { let a = typeof seed === 'number' ? seed >>> 0 : hash(seed); return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+  // ---------- 测试钩子 ----------
+  // 暴露的状态里 elapsed 是游戏内秒数（dt() 累加）。游戏自己覆盖 elapsed / timeline 时用自己的计时。
+  function expose(fn) { probe = fn; }
+  Object.defineProperty(window, '__plaiers', {
+    configurable: true,
+    get() {
+      let s = {}; try { s = probe() || {}; } catch (e) { s = { probeError: String(e) }; }
+      return Object.assign({ scene: scene.id, started, elapsed: gameT, speed, sdk: !!sdk, cleared, timeline: timeline.slice() }, s);
+    },
+  });
+
+  return {
+    beep, tone, noise, dt, fit, boot, start, scene: setScene, save, score, clear, expose, param, hash, rng, speed, embedded,
+    onPause: (f) => on.pause.push(f), onMute: (f) => on.mute.push(f),
+    get muted() { return muted; },
+  };
+})();
+
+</script></head>
+<body><div id="wrap"><canvas id="gl"></canvas><canvas id="ui"></canvas></div>
+<script>
+'use strict';
+// 雪线 64 —— 手写 WebGL2 复古低模野雪滑降。
+// 文件分区（按顺序）：TUNE 调参表 → DATA 关卡数据 → 数学/噪声 → 地形 height → 障碍散布 → 物理（刻滑）→ 线
+//   → 输入 → 机器人 → 声音 → 渲染器（着色器 / 网格 / 环形地形 / 物件 / 滑手 / 粒子 / 线 / 天空 / 后期）
+//   → 镜头 → 界面（HUD / 标题 / 俯视调试图）→ 主循环。
+// 坐标：x 向右、y 向上、z 向山下（左手系；朝向 th=0 指向 +z，th 增大转向 +x）。
+// 地址参数：?debug=top 2D 俯视调试图；?q=low 低画质；?sky=dusk|night|glacier|storm|dawn 换天色；?autoplay=1 机器人。
+
+// ============================== 调参表 ==============================
+const TUNE = {
+  sim: { step: 1 / 120, maxSteps: 96 },
+  ride: {
+    gravity: 13,        // 沿坡加速用的重力（比真实略大，起步不拖）
+    friction: 0.5,      // 雪面恒定阻力 m/s²
+    drag: 0.0056,       // 风阻系数（直滑极速约 24 m/s）
+    dragTuck: 0.0031,   // 团身时的风阻（极速约 32 m/s）
+    edgeIn: 4.2,        // 立刃压下去的速度（每秒）
+    edgeOut: 6.5,       // 回正的速度
+    radiusMin: 10.5,    // 满刃时的最小刻滑半径（米）：角速度 = 速度 / 半径
+    turnMax: 1.55,      // 角速度上限 rad/s（速度再快弧也不会更急 → 高速弧自然变大）
+    turnLow: 0.7,       // 几乎不动时也能原地拧一点（速度到 8 m/s 时淡出为 0）
+    carveDrag: 0.115,   // 刻滑刹车：减速度 = 系数 × 刃深² × 速度
+    tuckTurn: 0.45,     // 团身时转向变钝
+    brake: 8.5, brakeV: 0.45, brakeTurn: 0.6, // 搓雪刹车
+    assistV: 5, assistRate: 2.2, push: 2.2,   // 低速时板头自己找最陡方向并轻推（「滑手自己开始往下滑」）
+    jumpV: 5.4,         // 小跳的起跳速度
+    gravityAir: 18,     // 竖直方向重力（贴地与滞空共用）
+    airH: 0.3,          // 离地超过这个高度才算腾空（更小的颠簸只是板子发飘，线不断）
+    spinRate: 5.2,      // 空中旋转 rad/s
+    airSlow: 0.82,      // 大跳时的时间流速
+    giantAir: 1.0, giantSlow: 0.42, // 滞空超过 giantAir 秒（终点大跳台、断崖）时间再放慢到 giantSlow
+    landClean: 0.6, landStumble: 1.25, // 落地板子与行进方向夹角（弧度，对 180° 取模）：干净 / 踉跄 / 再歪就摔
+    cleanBoost: 1.6, stumbleKeep: 0.58,
+    crashTime: 1.1, respawnV: 6,
+    bodyR: 0.4, nearMiss: 1.5, nearMissV: 10,
+    iceGrip: 0.4,       // 蓝冰上的抓刃系数（转向和刻滑阻力都按它打折）
+    ridgeFall: 9,       // 山脊段：离开脊面这么多米就算滑下去
+  },
+  trail: { spacing: 2, width: 0.075, carveWiden: 0.15, goldV: 19, max: 16000 },
+  cam: { dist0: 5.2, dist1: 7.0, airDist: 2.4, h0: 2.5, h1: 1.9, look: 12, lookUp: 2.4, slopeFollow: 0.5,
+         fov0: 58, fov1: 82, yawRate: 3.6, roll: 0.13, minClear: 1.1 },
+  fx: { sprayRate: 90, sprayMinEdge: 0.22, pool: 1400 },
+  // 结局：刹停 settle 秒 → 镜头 lift 秒拉到全山 → 结算。eye/tgt 是相对村口的机位（米），tgtK 是看向全程的哪个比例处
+  ending: { settle: 2.2, lift: 9.5, fov: 46, eye: [260, 2300, 2700], tgtK: 0.42, linePx: 1.3 },
+  style: { clean: 100, spin: 150, near: 60 },
+  stage: { card: 3.2, clearSlow: 0.55, clearSlowT: 1.0 },
+  // 雪崩：玩家过段首 trigger 米后在身后 startBack 米塌下来；速度 v0 起每秒加 accel，封顶 vMax；
+  //   最远只落后 leash 米（甩不掉）；追到 catch 米内 = 本段失败。从灯标重来时退回灯标后 retryBack 米。
+  ava: { trigger: 50, startBack: 150, v0: 12, accel: 0.2, vMax: 16.5, leash: 150, catch: 1.5, retryBack: 125, retryT: 12 },
+  endless: { stages: 60, len: 600 },
+  quality: { slowMs: 40, slowSec: 3 },
+};
+
+// ============================== 关卡数据 ==============================
+// 五段首尾相接成一座连续的山：每段写自己的「段内 z」（0 = 段首），建世界时按顺序平移到世界 z。
+//   len      段长（米）。下一段从这一段的 len 处接着算；段尾留一块平台放小屋
+//   sky      [段首天色, 段尾天色]（SKIES 里的键）
+//   halfW / wallK / noise / trees / rockP / sideTrees  可滑半宽、两侧山脊高度系数（负 = 两侧落下去，刀刃山脊）、
+//            三层噪声振幅、坡面树密度、障碍里岩石的比例、两侧林带密度倍数。段交界处 ±60 米平滑过渡
+//   zones    [[段内 z, {halfW, wallK}]] 段内某处起改参数（终点村子要变宽）
+//   axis     [[z, x]] 可滑带的中线（不写 = x 恒为 0）；line [[z, x]] 参考线（机器人沿它滑，也是灯标、倒木不写 x 时的默认 x）
+//   profile  [[z, 坡度]]   坡度 = 每前进 1 米下降多少米，分段线性插值后积分成基础高度
+//   features bump 雪包（h 为负就是坑）/ kicker 跳台（z 是台沿）/ gully 沟槽 / ice 蓝冰（椭圆）/ crev 冰裂缝（要跳的线段）
+//   logs 倒木；groves 树带；clear 清场；gates 旗门灯标（检查点）；cabin 段末小屋；finishZ 过段线
+//   marks    机器人的标记：straight = 这段别画 S 弯、对准 x 直滑（上跳台、冲断崖用）
+//   hints    [[z0, z1, 键盘提示, 触屏提示]]：一次只显示一行
+//   rockfall [{z, side, n}] 玩家接近 z 时从 side 侧滚下 n 块落石（雪崩段）
+const AX4 = [[0, 0], [220, -18], [460, 14], [720, -16], [980, 12], [1200, 0]];
+const AX5 = [[0, 0], [250, 10], [520, -8], [800, 8], [1000, 0]];
+const DATA = {
+  stages: [
+    { id: 'dusk', name: '黄昏练习坡', sky: ['dusk', 'twilight'], len: 1180, halfW: 72, wallK: 0.9, noise: [5, 1.3, 0.3], trees: 0.012, snow: 0, wind: 1,
+      profile: [[-900, -1.5], [-560, -1.0], [-470, 0.3], [-420, 0.62], [-80, 0.46], [0, 0.2], [50, 0.25], [240, 0.24], [520, 0.27], [900, 0.25], [1075, 0.24], [1105, 0.1], [1130, 0.03], [1180, 0.03]],
+      spawn: { x: 0, z: 14 },
+      line: [[0, 0], [200, -8], [440, 10], [700, -6], [1000, 4], [1150, 0]], bot: { amp: 15, wave: 104, vmax: 20 },
+      features: [
+        { t: 'bump', x: -14, z: 112, r: 7, h: 0.9 }, { t: 'bump', x: 12, z: 150, r: 8, h: 1.1 }, { t: 'bump', x: -4, z: 190, r: 7, h: 1.0 },
+        { t: 'bump', x: -8, z: 268, r: 13, h: 3.4 }, { t: 'bump', x: 28, z: 336, r: 9, h: 1.7 },
+        { t: 'kicker', x: 10, z: 560, w: 10, len: 18, h: 3.6 },
+        { t: 'gully', path: [[640, -26], [720, -8], [800, -24], [900, -4]], z0: 650, z1: 900, w: 15, d: 3.2 },
+        { t: 'bump', x: -20, z: 985, r: 12, h: 2.6 },
+      ],
+      logs: [{ x: -4, z: 404, len: 9, rot: 0.12 }, { x: 14, z: 1036, len: 10, rot: -0.1 }],
+      groves: [{ x: 6, z: 770, rx: 64, rz: 120, d: 0.2 }], clear: [{ x: 10, z: 600, rx: 14, rz: 50 }],
+      gates: [{ x: -8, z: 200 }, { x: 10, z: 440 }, { x: -18, z: 700 }, { x: -12, z: 940 }], cabin: { x: 30, z: 1150 }, finishZ: 1138,
+      melody: [523.25, 659.25, 783.99, 880, 1046.5],
+      marks: [{ z0: 228, z1: 290, act: 'straight', x: -8 }, { z0: 505, z1: 600, act: 'straight', x: 10 }, { z0: 950, z1: 1000, act: 'straight', x: -20 }],
+      hints: [[3, 95, '按住 ← 或 → 立刃，在雪上画弧', '按住屏幕左半 / 右半 立刃，在雪上画弧'], [95, 240, '↑ 团身更快　↓ 搓雪刹车', '两只手一起按 = 团身　左下「刹」= 刹车'],
+        [330, 404, '前面有倒木：空格 跳', '前面有倒木：点「跳」'], [480, 560, '对准跳台，直着冲上去', '对准跳台，直着冲上去'], [1060, 1138, '往亮着灯的小屋去', '往亮着灯的小屋去']] },
+
+    { id: 'pines', name: '夜林', sky: ['night', 'night'], len: 1350, halfW: 70, wallK: 1.0, noise: [4, 1.2, 0.3], trees: 0.03, snow: 0.35, wind: 0.9,
+      profile: [[0, 0.03], [30, 0.08], [80, 0.25], [420, 0.26], [700, 0.23], [1000, 0.26], [1270, 0.24], [1295, 0.1], [1318, 0.03], [1350, 0.03]],
+      line: [[0, 4], [150, -30], [400, -36], [650, -20], [900, -34], [1150, -24], [1310, 0]], bot: { amp: 7, wave: 70, vmax: 19 },
+      features: [
+        { t: 'gully', path: [[150, -30], [400, -36], [650, -20], [900, -34], [1150, -24]], z0: 170, z1: 1150, w: 12, d: 2.4 },
+        { t: 'bump', x: 26, z: 560, r: 10, h: 2.2 }, { t: 'bump', x: 18, z: 880, r: 9, h: 2.0 },
+      ],
+      logs: [{ x: 26, z: 420, len: 8, rot: 0.3 }, { x: 30, z: 760, len: 9, rot: -0.2 }],
+      groves: [{ x: 20, z: 320, rx: 70, rz: 150, d: 0.32 }, { x: -5, z: 640, rx: 85, rz: 170, d: 0.36 }, { x: 10, z: 1020, rx: 75, rz: 160, d: 0.32 }],
+      clear: [{ x: 0, z: 30, rx: 40, rz: 60 }],
+      gates: [{ z: 280 }, { z: 540 }, { z: 800 }, { z: 1060 }], cabin: { x: -34, z: 1320 }, finishZ: 1306,
+      melody: [440, 523.25, 659.25, 587.33, 783.99],
+      marks: [],
+      hints: [[20, 160, '夜里只看得清头灯照到的地方'], [190, 330, '沟里好走；林子里更快，也更险'], [400, 540, '贴着树擦过去，有风格分']] },
+
+    { id: 'glacier', name: '冰川', sky: ['glacier', 'glacier'], len: 1400, halfW: 80, wallK: 0.8, noise: [6, 1.0, 0.15], trees: 0.003, rockP: 0.6, sideTrees: 0.35, snow: 0, wind: 1,
+      profile: [[0, 0.03], [30, 0.1], [80, 0.25], [400, 0.29], [700, 0.22], [1000, 0.27], [1320, 0.25], [1345, 0.1], [1368, 0.03], [1400, 0.03]],
+      line: [[0, 0], [300, 6], [600, -10], [900, 8], [1200, -4], [1380, 0]], bot: { amp: 17, wave: 100 },
+      features: [
+        { t: 'ice', x: -22, z: 170, rx: 28, rz: 55 }, { t: 'ice', x: 24, z: 420, rx: 34, rz: 60 }, { t: 'ice', x: -12, z: 690, rx: 44, rz: 70 }, { t: 'ice', x: 28, z: 985, rx: 30, rz: 55 }, { t: 'ice', x: -26, z: 1180, rx: 36, rz: 55 },
+        { t: 'crev', x: 0, z: 340, len: 210, rot: 0.04 }, { t: 'crev', x: -34, z: 610, len: 80, rot: -0.12 }, { t: 'crev', x: 0, z: 880, len: 210, rot: -0.05 }, { t: 'crev', x: 38, z: 1090, len: 70, rot: 0.15 }, { t: 'crev', x: 0, z: 1250, len: 210, rot: 0.03 },
+        { t: 'bump', x: 4, z: 480, r: 15, h: 5.4 }, { t: 'bump', x: -18, z: 780, r: 14, h: 5 }, { t: 'kicker', x: 12, z: 1000, w: 11, len: 20, h: 4.2 }, { t: 'bump', x: -6, z: 1160, r: 17, h: 5.8 },
+      ],
+      logs: [], groves: [], clear: [],
+      gates: [{ z: 290 }, { z: 560 }, { z: 830 }, { z: 1200 }], cabin: { x: 32, z: 1370 }, finishZ: 1356,
+      melody: [392, 493.88, 587.33, 739.99, 783.99],
+      marks: [{ z0: 430, z1: 485, act: 'straight', x: 4 }, { z0: 945, z1: 1002, act: 'straight', x: 12 }, { z0: 1110, z1: 1165, act: 'straight', x: -6 }],
+      hints: [[20, 150, '蓝冰抓不住刃，转弯会变钝'], [250, 335, '冰裂缝：空格 跳过去', '冰裂缝：点「跳」跳过去'], [430, 480, '雪包会把你抛高：空中按 ← → 转体', '雪包会把你抛高：空中按住左 / 右 转体']] },
+
+    { id: 'avalanche', name: '雪崩', sky: ['storm', 'storm'], len: 1300, halfW: 30, wallK: 1.6, noise: [3, 1.0, 0.3], trees: 0.006, rockP: 0.4, snow: 1, wind: 1.3, ava: true,
+      axis: AX4, line: AX4, bot: { amp: 6, wave: 90 },
+      profile: [[0, 0.03], [30, 0.12], [70, 0.33], [400, 0.34], [404, 1.05], [418, 1.05], [422, 0.42], [470, 0.34], [800, 0.35], [804, 1.0], [816, 1.0], [820, 0.4], [870, 0.33], [1210, 0.32], [1240, 0.1], [1262, 0.03], [1300, 0.03]],
+      features: [{ t: 'gully', path: AX4, z0: 60, z1: 1200, w: 16, d: 3 }],
+      logs: [{ z: 300, len: 10, rot: 0.1 }, { z: 640, len: 12, rot: -0.1 }, { z: 1000, len: 10, rot: 0 }],
+      groves: [], clear: [],
+      rockfall: [{ z: 300, side: 1, n: 3 }, { z: 600, side: -1, n: 4 }, { z: 950, side: 1, n: 3 }, { z: 1120, side: -1, n: 3 }],
+      gates: [{ z: 250 }, { z: 520 }, { z: 760 }, { z: 1040 }], cabin: { x: 32, z: 1268 }, finishZ: 1252,
+      melody: [349.23, 440, 523.25, 466.16, 587.33],
+      marks: [{ z0: 370, z1: 430, act: 'straight' }, { z0: 770, z1: 830, act: 'straight' }],
+      hints: [[55, 200, '雪崩！别停，一直往下冲'], [260, 300, '倒木：空格 跳', '倒木：点「跳」'], [350, 400, '前面是断崖：直着冲下去']] },
+
+    { id: 'ridge', name: '日出山脊', sky: ['predawn', 'dawn'], len: 1520, halfW: 11, camUp: 2.2, wallK: -3.4, noise: [2, 0.5, 0.12], trees: 0, sideTrees: 0.12, snow: 0, wind: 0.25, ridge: 1062,
+      zones: [[1070, { halfW: 130, wallK: 0.5 }]],
+      axis: AX5, line: AX5, bot: { amp: 7, wave: 90, vmax: 18.5 },
+      profile: [[0, 0.03], [30, 0.1], [80, 0.18], [500, 0.2], [900, 0.22], [1010, 0.18], [1036, 0.1], [1062, 0.1], [1066, 1.1], [1112, 1.1], [1118, 0.6], [1180, 0.5], [1215, 0.15], [1245, 0.03], [1520, 0.02]],
+      features: [{ t: 'kicker', x: 0, z: 1060, w: 12, len: 22, h: 3.5 }],
+      logs: [], groves: [], clear: [],
+      gates: [{ z: 220 }, { z: 470 }, { z: 740 }, { z: 980 }], cabin: { x: -24, z: 1330 }, finishZ: 1272,
+      village: [[-40, 1300, 0.3], [40, 1312, -0.4], [-6, 1360, 0.1], [56, 1372, 0.7], [-58, 1392, -0.2], [20, 1410, 0.5]],
+      melody: [587.33, 739.99, 880, 987.77, 1174.66],
+      marks: [{ z0: 990, z1: 1066, act: 'straight' }],
+      hints: [[20, 170, '山脊很窄，两边是落差'], [960, 1040, '最后一跳：直着冲上跳台']] },
+  ],
+};
+
+// 天色预设。渲染器只读当前的 SKY（可在两套预设之间插值，见 mixSky）。颜色都是 0–1 的显示色。
+//   zen/mid/hor 天顶 / 中段 / 地平线；sun 光的方向（指向光源）；sunCol 直射光；amb 环境光（背光面的颜色）；
+//   fog 雾色、fogD 雾浓度；disc 日 / 月盘颜色与大小（discCos 越小盘越大）；glow 日晕；stars 星点；aurora 极光；
+//   mtn 远山剪影色；lamp 头灯强度。
+const SKIES = {
+  dusk:    { zen: [0.15, 0.13, 0.38], mid: [0.66, 0.30, 0.50], hor: [1.00, 0.56, 0.26], sun: [0.34, 0.17, 0.92], sunCol: [1.05, 0.62, 0.32], amb: [0.34, 0.31, 0.60],
+             fog: [0.90, 0.52, 0.40], fogD: 0.0046, disc: [1.0, 0.86, 0.50], discCos: 0.9952, glow: 0.55, stars: 0.15, aurora: 0, mtn: [0.36, 0.22, 0.42], lamp: 0 },
+  twilight:{ zen: [0.08, 0.07, 0.26], mid: [0.40, 0.20, 0.46], hor: [0.92, 0.42, 0.30], sun: [0.34, 0.07, 0.94], sunCol: [0.90, 0.45, 0.32], amb: [0.24, 0.22, 0.50],
+             fog: [0.62, 0.36, 0.44], fogD: 0.0052, disc: [1.0, 0.70, 0.42], discCos: 0.9950, glow: 0.45, stars: 0.5, aurora: 0, mtn: [0.22, 0.14, 0.32], lamp: 0.3 },
+  night:   { zen: [0.02, 0.03, 0.10], mid: [0.05, 0.08, 0.22], hor: [0.11, 0.17, 0.36], sun: [-0.36, 0.48, 0.80], sunCol: [0.42, 0.52, 0.86], amb: [0.09, 0.12, 0.27],
+             fog: [0.08, 0.12, 0.27], fogD: 0.0064, disc: [0.96, 0.97, 1.0], discCos: 0.9975, glow: 0.22, stars: 1, aurora: 0, mtn: [0.04, 0.06, 0.15], lamp: 1 },
+  glacier: { zen: [0.01, 0.03, 0.09], mid: [0.03, 0.10, 0.20], hor: [0.08, 0.22, 0.32], sun: [0.30, 0.55, 0.78], sunCol: [0.36, 0.60, 0.78], amb: [0.08, 0.17, 0.27],
+             fog: [0.06, 0.16, 0.26], fogD: 0.0052, disc: [0.9, 1.0, 1.0], discCos: 0.9985, glow: 0.16, stars: 1, aurora: 1, mtn: [0.03, 0.08, 0.15], lamp: 0.5 },
+  storm:   { zen: [0.20, 0.22, 0.30], mid: [0.32, 0.34, 0.42], hor: [0.44, 0.46, 0.54], sun: [0.1, 0.6, 0.79], sunCol: [0.30, 0.32, 0.40], amb: [0.30, 0.32, 0.42],
+             fog: [0.42, 0.44, 0.52], fogD: 0.0125, disc: [0.5, 0.52, 0.6], discCos: 2, glow: 0, stars: 0, aurora: 0, mtn: [0.36, 0.38, 0.46], lamp: 0.6 },
+  predawn: { zen: [0.06, 0.08, 0.24], mid: [0.22, 0.24, 0.46], hor: [0.80, 0.56, 0.58], sun: [0.30, 0.06, 0.95], sunCol: [0.70, 0.50, 0.50], amb: [0.22, 0.22, 0.46],
+             fog: [0.46, 0.40, 0.56], fogD: 0.0034, disc: [1.0, 0.80, 0.62], discCos: 2, glow: 0.35, stars: 0.4, aurora: 0, mtn: [0.16, 0.16, 0.32], lamp: 0.2 },
+  dawn:    { zen: [0.30, 0.42, 0.78], mid: [0.96, 0.62, 0.62], hor: [1.00, 0.86, 0.58], sun: [0.30, 0.26, 0.92], sunCol: [1.12, 0.80, 0.50], amb: [0.52, 0.40, 0.62],
+             fog: [1.00, 0.76, 0.62], fogD: 0.0028, disc: [1.0, 0.95, 0.75], discCos: 0.9958, glow: 0.6, stars: 0, aurora: 0, mtn: [0.62, 0.44, 0.58], lamp: 0 },
+  // 结局全山镜头专用：日出的侧光（受光面金粉、背光面蓝紫）
+  summit:  { zen: [0.30, 0.42, 0.78], mid: [0.96, 0.64, 0.64], hor: [1.00, 0.84, 0.58], sun: [-0.80, 0.42, 0.42], sunCol: [1.16, 0.76, 0.42], amb: [0.42, 0.36, 0.66],
+             fog: [1.00, 0.76, 0.60], fogD: 0.0005, disc: [1.0, 0.95, 0.75], discCos: 0.9958, glow: 0.5, stars: 0, aurora: 0, mtn: [0.58, 0.44, 0.62], lamp: 0 },
+};
+const ENDLESS_SKY = ['night', 'glacier', 'glacier', 'night', 'predawn', 'dawn', 'dusk', 'twilight'];
+
+// ============================== 基础 ==============================
+const QPARAM = PL.param('q', '');
+let QLOW = QPARAM === 'low';
+let RW = QLOW ? 320 : 480, RH = QLOW ? 180 : 270;          // 3D 渲染目标（最近邻放大）
+const AUTO = PL.param('autoplay', '0') === '1', GOD = AUTO && PL.param('real', '0') !== '1';   // ?real=1：机器人不开无敌（会撞、会被雪崩追上），估真人难度用
+const DEBUG_TOP = PL.param('debug', '') === 'top';
+const FAST = PL.param('fast', '0') === '1';                 // 开发用：暴露 __fast(秒)，脚本可同步快进整局量时长
+const DEBUG_STAGE = clampI(Number(PL.param('stage', 0)) | 0, 0, 5);
+const SKY_OVERRIDE = PL.param('sky', '');
+const DW = 1280, DH = 720;                                 // 界面的设计坐标
+function clampI(x, a, b) { return x < a ? a : x > b ? b : x; }
+const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const wrapPi = (a) => { a = (a + Math.PI) % (2 * Math.PI); if (a < 0) a += 2 * Math.PI; return a - Math.PI; };
+function hash2(ix, iz, seed) { let h = Math.imul(ix, 374761393) ^ Math.imul(iz, 668265263) ^ Math.imul(seed, 2246822519); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+function vnoise(x, z, seed) {
+  const ix = Math.floor(x), iz = Math.floor(z), fx = x - ix, fz = z - iz, u = fx * fx * (3 - 2 * fx), w = fz * fz * (3 - 2 * fz);
+  const a = hash2(ix, iz, seed), b = hash2(ix + 1, iz, seed), c = hash2(ix, iz + 1, seed), d = hash2(ix + 1, iz + 1, seed);
+  return (a + (b - a) * u + (c - a) * w + (a - b - c + d) * u * w) * 2 - 1;
+}
+// 折线 [[z, x], …] 在 z 处的 x（平滑插值）。参考线、沟槽中心、可滑带中线都用它。
+function polyX(pts, z) {
+  if (z <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) if (z <= pts[i][0]) { const a = pts[i - 1], b = pts[i]; return lerp(a[1], b[1], smooth(a[0], b[0], z)); }
+  return pts[pts.length - 1][1];
+}
+const CN = ['零', '一', '二', '三', '四', '五'], SIDES = [-1, 1];
+
+// ============================== 世界：一座连续的山 ==============================
+// 主线五段（或无尽野雪的几十个伪段）按顺序平移到世界 z，整条山的基础高度、可滑半宽、山脊系数、噪声振幅、中线
+// 都预先按 4 米一格算成表（段交界处平滑），H(x, z) 只查表 + 叠特征。物理和渲染网格都只调用 H。
+const CELL = 4, XU = 96;            // 网格格距；|x| < XU 是等距区（可滑范围都在里面）
+let W = null, MAIN = null;
+// 把一段的段内坐标整体平移到世界 z（返回新对象，不改 DATA）
+function worldStage(src, O, idx) {
+  const zs = (a) => a.map((p) => [p[0] + O, p[1]]), st = Object.assign({}, src);
+  st._O = O; st.idx = idx; st.profile = zs(src.profile); st.line = zs(src.line); st.axis = src.axis ? zs(src.axis) : null;
+  const lx = (z) => polyX(st.line, z);
+  st.features = src.features.map((f) => { const g = Object.assign({}, f); if (f.path) g.path = zs(f.path); if (f.z !== undefined) g.z = f.z + O; if (f.z0 !== undefined) { g.z0 = f.z0 + O; g.z1 = f.z1 + O; } if (g.x === undefined && g.z !== undefined) g.x = lx(g.z);
+    if (g.t === 'crev') { g.hx = Math.cos(g.rot) * g.len / 2; g.hz = -Math.sin(g.rot) * g.len / 2; } return g; });
+  st.logs = (src.logs || []).map((l) => { const z = l.z + O; return { x: l.x !== undefined ? l.x : lx(z), z, len: l.len, rot: l.rot }; });
+  st.groves = (src.groves || []).map((g) => Object.assign({}, g, { z: g.z + O }));
+  st.clear = (src.clear || []).map((c) => Object.assign({}, c, { z: c.z + O }));
+  st.gates = (src.gates || []).map((b) => { const z = b.z + O; return { x: b.x !== undefined ? b.x : lx(z), z }; });
+  st.cabin = src.cabin ? { x: src.cabin.x, z: src.cabin.z + O } : null;
+  st.finishZ = src.finishZ !== undefined ? src.finishZ + O : Infinity;
+  st.spawn = src.spawn ? { x: src.spawn.x, z: src.spawn.z + O } : { x: lx(O + 14), z: O + 14 };
+  st.marks = (src.marks || []).map((m) => Object.assign({}, m, { z0: m.z0 + O, z1: m.z1 + O }));
+  st.hints = (src.hints || []).map((h) => [h[0] + O, h[1] + O, h[2], h[3] || h[2]]);
+  st.rockfall = (src.rockfall || []).map((f) => Object.assign({}, f, { z: f.z + O }));
+  st.village = (src.village || []).map((v) => [v[0], v[1] + O, v[2]]);
+  st.zones = (src.zones || []).map((zn) => [zn[0] + O, zn[1]]);
+  st.ridge = src.ridge ? src.ridge + O : 0;
+  st.rockP = src.rockP !== undefined ? src.rockP : 0.16; st.sideTrees = src.sideTrees !== undefined ? src.sideTrees : 1;
+  // 清场：灯标、小屋、雪包、跳台、倒木、冰裂缝周围不长树
+  st._clear = st.clear.slice();
+  for (const b of st.gates) st._clear.push({ x: b.x, z: b.z, rx: 15, rz: 15 });
+  if (st.cabin) st._clear.push({ x: st.cabin.x, z: st.cabin.z, rx: 22, rz: 22 }, { x: 0, z: st.finishZ + 10, rx: 30, rz: 34 });
+  for (const v of st.village) st._clear.push({ x: v[0], z: v[1], rx: 14, rz: 14 });
+  for (const f of st.features) {
+    if (f.t === 'bump' || f.t === 'kicker') st._clear.push({ x: f.x, z: f.z, rx: (f.r || f.w) + 5, rz: (f.r || f.len) + 8 });
+    if (f.t === 'crev') st._clear.push({ x: f.x, z: f.z, rx: f.len / 2 + 6, rz: 9 + Math.abs(f.hz) });
+  }
+  for (const l of st.logs) st._clear.push({ x: l.x, z: l.z, rx: l.len, rz: 10 });
+  return st;
+}
+function buildWorld(srcStages, kind) {
+  const stages = []; let O = 0;
+  srcStages.forEach((s, i) => { stages.push(worldStage(s, O, i)); O += s.len; });
+  const Z0 = -900, DZ = 4, Zend = O + 900, n = Math.ceil((Zend - Z0) / DZ) + 2;
+  const prof = []; for (const st of stages) for (const p of st.profile) if (!prof.length || p[0] > prof[prof.length - 1][0]) prof.push(p);
+  let pi = 1; const slopeAt = (z) => { if (z <= prof[0][0]) return prof[0][1]; while (pi < prof.length - 1 && z > prof[pi][0]) pi++; const a = prof[pi - 1], b = prof[pi]; return z >= b[0] ? b[1] : lerp(a[1], b[1], (z - a[0]) / (b[0] - a[0])); };
+  const tab = new Float32Array(n); for (let i = 0; i < n - 1; i++) tab[i + 1] = tab[i] - slopeAt(Z0 + (i + 0.5) * DZ) * DZ;
+  const zero = tab[Math.round(-Z0 / DZ)]; for (let i = 0; i < n; i++) tab[i] -= zero;
+  // 按段的参数：先逐格取原始值，再 ±60 米滑动平均
+  const keys = ['hw', 'wk', 'n1', 'n2', 'n3', 'ax'], raw = {}, P = {}; for (const k of keys) { raw[k] = new Float32Array(n); P[k] = new Float32Array(n); }
+  let si = 0;
+  for (let i = 0; i < n; i++) {
+    const z = Z0 + i * DZ; while (si < stages.length - 1 && z >= stages[si + 1]._O) si++;
+    const st = stages[si]; let hw = st.halfW, wk = st.wallK; for (const zn of st.zones) if (z >= zn[0]) { if (zn[1].halfW !== undefined) hw = zn[1].halfW; if (zn[1].wallK !== undefined) wk = zn[1].wallK; }
+    raw.hw[i] = hw; raw.wk[i] = wk; raw.n1[i] = st.noise[0]; raw.n2[i] = st.noise[1]; raw.n3[i] = st.noise[2]; raw.ax[i] = st.axis ? polyX(st.axis, z) : 0;
+  }
+  const R = 15; for (const k of keys) { const a = raw[k], o = P[k]; let s = 0; for (let i = -R; i <= R; i++) s += a[clampI(i, 0, n - 1)]; for (let i = 0; i < n; i++) { o[i] = s / (2 * R + 1); s += a[clampI(i + R + 1, 0, n - 1)] - a[clampI(i - R, 0, n - 1)]; } }
+  // 特征分桶（每 40 米一桶）：高度特征进 hb，表面特征（蓝冰、冰裂缝）进 sb
+  const BK = 40, hb = new Map(), sb = new Map(), none = [];
+  const put = (m, f, za, zb) => { for (let b = Math.floor(za / BK); b <= Math.floor(zb / BK); b++) { let a = m.get(b); if (!a) m.set(b, a = []); a.push(f); } };
+  for (const st of stages) for (const f of st.features) {
+    if (f.t === 'bump') put(hb, f, f.z - (f.rz || f.r) * 2.2, f.z + (f.rz || f.r) * 2.2);
+    else if (f.t === 'kicker') put(hb, f, f.z - f.len, f.z + 3);
+    else if (f.t === 'gully') put(hb, f, f.z0 - 30, f.z1 + 30);
+    else if (f.t === 'ice') put(sb, f, f.z - f.rz, f.z + f.rz);
+    else if (f.t === 'crev') put(sb, f, f.z - Math.abs(f.hz) - 4, f.z + Math.abs(f.hz) + 4);
+  }
+  // 山脚的谷底：山体两翼落到这个高度就平了（结局全景里山是从一片雪原上长出来的）
+  const floor = kind === 'main' ? tab[Math.min(n - 1, Math.round((O - Z0) / DZ))] - 45 : -1e9;
+  return { kind, stages, end: O, Z0, DZ, n, tab, P, BK, hb, sb, none, seed: 11, floor, chunks: new Map(), ov: false };
+}
+// 无尽野雪：几十个 600 米的伪段，内容由带种子的随机数排出来（固定种子 → 每次都是同一座山），越往下树越密、坡越陡
+function endlessStages() {
+  const rnd = PL.rng(2026), out = [], E = TUNE.endless;
+  for (let i = 0; i < E.stages; i++) {
+    const L = E.len, k = Math.min(1, i / 16), feats = [], logs = [], groves = [];
+    const s0 = 0.25 + k * 0.06 + (rnd() - 0.5) * 0.04;
+    const profile = i === 0 ? [[-900, -1.2], [-420, 0.3], [-60, 0.3], [0, 0.15], [60, 0.26], [L, s0]] : [[0, s0], [L * 0.5, s0 + (rnd() - 0.5) * 0.08], [L, s0]];
+    for (let j = 0; j < 4; j++) { const z = 60 + j * 140 + rnd() * 60, x = (rnd() - 0.5) * 80, t = rnd();
+      if (i === 0 && z < 120) continue;
+      if (t < 0.45) feats.push({ t: 'bump', x, z, r: 8 + rnd() * 9, h: 1.5 + rnd() * 4 });
+      else if (t < 0.6) feats.push({ t: 'kicker', x, z, w: 9 + rnd() * 3, len: 16 + rnd() * 6, h: 2.6 + rnd() * 2 });
+      else if (t < 0.75) feats.push({ t: 'ice', x, z, rx: 20 + rnd() * 20, rz: 40 + rnd() * 30 });
+      else if (t < 0.85 && i > 2) feats.push({ t: 'crev', x, z, len: 30 + rnd() * 60, rot: (rnd() - 0.5) * 0.3 });
+      else logs.push({ x, z, len: 7 + rnd() * 5, rot: (rnd() - 0.5) * 0.5 }); }
+    for (let j = 0; j < 1 + (rnd() < k ? 1 : 0); j++) groves.push({ x: (rnd() - 0.5) * 80, z: rnd() * L, rx: 40 + rnd() * 40, rz: 80 + rnd() * 80, d: 0.12 + k * 0.25 });
+    out.push({ id: 'endless', name: '无尽野雪', sky: [ENDLESS_SKY[i % ENDLESS_SKY.length], ENDLESS_SKY[(i + 1) % ENDLESS_SKY.length]], len: L,
+      halfW: Math.max(48, 72 - i * 1.5), wallK: 0.9, noise: [5, 1.3, 0.3], trees: 0.008 + k * 0.05, snow: i % 4 === 3 ? 0.6 : 0, wind: 1,
+      profile, spawn: i === 0 ? { x: 0, z: 14 } : undefined, line: [[0, 0], [L, 0]], features: feats, logs, groves, clear: i === 0 ? [{ x: 0, z: 30, rx: 50, rz: 60 }] : [], gates: [], marks: [], hints: [] });
+  }
+  return out;
+}
+// 当前世界里 z 所在的段号
+function stageIdx(z) { const s = W.stages; let lo = 0, hi = s.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (s[m]._O <= z) lo = m; else hi = m - 1; } return lo; }
+let _qi = 0, _qf = 0;
+function tq(z) { const q = (z - W.Z0) / W.DZ; _qi = clampI(Math.floor(q), 0, W.n - 2); _qf = clamp(q - _qi, 0, 1); }
+const tl = (a) => a[_qi] + (a[_qi + 1] - a[_qi]) * _qf;
+function axisX(z) { tq(z); return tl(W.P.ax); }
+function halfWAt(z) { tq(z); return tl(W.P.hw); }
+// 离可滑带边缘多远（负 = 在带内）。坡缘带一点噪声，不是直线
+function edgeA(x, z) { tq(z); const hw = tl(W.P.hw); return Math.abs(x - tl(W.P.ax)) - hw - vnoise(z * 0.011, x > tl(W.P.ax) ? 3.5 : 9.5, W.seed + 31) * 11 * clamp(hw / 40, 0.3, 1); }
+function featH(f, x, z) {
+  if (f.t === 'bump') { const dx = (x - f.x) / f.r, dz = (z - f.z) / (f.rz || f.r), d = dx * dx + dz * dz; return d > 5 ? 0 : f.h * Math.exp(-d * 1.5); }
+  if (f.t === 'kicker') {
+    const dx = Math.abs(x - f.x), zs = f.z - f.len; if (dx > f.w || z < zs || z > f.z + 3) return 0;
+    const lat = 1 - smooth(f.w * 0.6, f.w, dx); if (z <= f.z) { const t = (z - zs) / f.len; return f.h * t * t * lat; }
+    return f.h * (1 - (z - f.z) / 3) * lat;
+  }
+  if (f.t === 'gully') { if (z < f.z0 - 30 || z > f.z1 + 30) return 0; const dx = (x - polyX(f.path, z)) / f.w; return -f.d * Math.exp(-dx * dx) * smooth(f.z0 - 30, f.z0, z) * (1 - smooth(f.z1, f.z1 + 30, z)); }
+  return 0;
+}
+function H(x, z) {
+  const T = W, P = T.P; tq(z);
+  let h = tl(T.tab), amp = 1; const ax = tl(P.ax), hw = tl(P.hw), wk = tl(P.wk), n1 = tl(P.n1), n2 = tl(P.n2), n3 = tl(P.n3);
+  const a = Math.abs(x - ax) - hw - vnoise(z * 0.011, x > ax ? 3.5 : 9.5, T.seed + 31) * 11 * clamp(hw / 40, 0.3, 1);
+  if (a > 0) {                                                                   // 两侧先抬成长着树的山脊（wallK < 0 时是落下去的刀刃山脊），再往外落下去：山的外形
+    const fall = a - 105 - (z + 400) * 0.06; h += wk * 34 * (1 - Math.exp(-a / (wk < 0 ? 15 : 38))) - (fall > 0 ? fall * fall / (fall + 60) * 0.75 : 0); amp = 1 + Math.min(a, 160) * 0.02;
+    h += vnoise(x * 0.0011, z * 0.0011, T.seed + 51) * Math.min(a, 1500) * 0.09;     // 山体两翼的大起伏（离可滑带越远越明显）
+    if (h < T.floor) h = T.floor + (h - T.floor) * 0.04;
+  }
+  h += vnoise(x * 0.008, z * 0.008, T.seed) * n1 * amp + vnoise(x * 0.027, z * 0.027, T.seed + 7) * n2 * amp + vnoise(x * 0.09, z * 0.09, T.seed + 13) * n3;
+  const b = T.hb.get(Math.floor(z / T.BK));
+  if (b) for (let i = 0; i < b.length; i++) h += featH(b[i], x, z);
+  return h;
+}
+// 渲染网格上的高度（和画出来的三角面一致）
+function hMesh(x, z) {
+  if (x <= -XU || x >= XU) return H(x, z);
+  const x0 = Math.floor(x / CELL) * CELL, z0 = Math.floor(z / CELL) * CELL, u = (x - x0) / CELL, w = (z - z0) / CELL;
+  const h00 = H(x0, z0), h11 = H(x0 + CELL, z0 + CELL);
+  if (u > w) { const h10 = H(x0 + CELL, z0); return h00 + u * (h10 - h00) + w * (h11 - h10); }
+  const h01 = H(x0, z0 + CELL); return h00 + w * (h01 - h00) + u * (h11 - h01);
+}
+// 雪面类型：0 粉雪 / 1 蓝冰 / 2 冰裂缝 / 3 裂缝的冰唇。物理（抓刃）和地形配色都读它
+function segD(f, x, z) { const dx = x - f.x, dz = z - f.z, t = clamp((dx * f.hx + dz * f.hz) / (f.hx * f.hx + f.hz * f.hz), -1, 1); return Math.hypot(dx - f.hx * t, dz - f.hz * t); }
+function surf(x, z) {
+  const b = W.sb.get(Math.floor(z / W.BK)); if (!b) return 0; let s = 0;
+  for (let i = 0; i < b.length; i++) { const f = b[i];
+    if (f.t === 'crev') { const d = segD(f, x, z); if (d < 2.3) return 2; if (d < 3.8) s = 3; }
+    else if (s === 0) { const dx = (x - f.x) / f.rx, dz = (z - f.z) / f.rz; if (dx * dx + dz * dz < 1 - vnoise(x * 0.08, z * 0.08, 5) * 0.25) s = 1; } }
+  return s;
+}
+function grip(x, z) { return W.sb.size && surf(x, z) === 1 ? TUNE.ride.iceGrip : 1; }
+
+// ============================== 障碍：按格哈希的确定性散布 ==============================
+// 每 50 米一个块，按需生成并缓存。obj: {x, z, y, r 碰撞半径, type 0 树 1 岩石 2 倒木 3 冰裂缝, s 尺寸, rot, hx/hz 线段半长向量, top 可越过高度}
+const CHUNK = 50, OCELL = 10;
+function density(x, z, st) {
+  const a = edgeA(x, z);
+  let d = a > 0 ? (a > 120 ? 0 : Math.min(0.6, 0.14 + a * 0.02) * st.sideTrees) : st.trees;
+  if (a <= 0) for (const g of st.groves) { const dx = (x - g.x) / g.rx, dz = (z - g.z) / g.rz, q = dx * dx + dz * dz; if (q < 1) d += g.d * (1 - q); }
+  if (z < st.spawn.z + 30 && z > st.spawn.z - 40 && Math.abs(x - st.spawn.x) < 8) return 0;
+  for (const c of st._clear) { const dx = (x - c.x) / c.rx, dz = (z - c.z) / c.rz; if (dx * dx + dz * dz < 1) return 0; }
+  for (const f of st.features) if (f.t === 'gully' && z > f.z0 - 10 && z < f.z1 + 10 && Math.abs(x - polyX(f.path, z)) < f.w * 0.75) return 0;
+  return d;
+}
+function getChunk(ci) {
+  const cache = W.chunks; let c = cache.get(ci); if (c) return c;
+  c = []; const per = CHUNK / OCELL, zm = (ci + 0.5) * CHUNK, st = W.stages[stageIdx(zm)], ax = axisX(zm), lim = halfWAt(zm) + 140, seed = W.seed + st.idx * 17;
+  for (let kz = ci * per; kz < (ci + 1) * per; kz++) for (let kx = Math.floor((ax - lim) / OCELL); kx <= Math.floor((ax + lim) / OCELL); kx++) {
+    const r1 = hash2(kx, kz, seed + 101), x = (kx + 0.15 + 0.7 * hash2(kx, kz, seed + 102)) * OCELL, z = (kz + 0.15 + 0.7 * hash2(kx, kz, seed + 103)) * OCELL;
+    if (r1 >= density(x, z, W.stages[stageIdx(z)])) continue;
+    const r2 = hash2(kx, kz, seed + 104), rock = r2 < st.rockP, rs = rock ? r2 / st.rockP : r2;
+    const s = rock ? 1 + rs * 9 : 6.5 + hash2(kx, kz, seed + 105) * 5.5;
+    c.push({ x, z, y: H(x, z) - 0.15, r: rock ? s * 0.78 : 0.55, type: rock ? 1 : 0, s, rot: r2 * 40, top: 99, nm: 0 });
+  }
+  for (const s2 of W.stages) {
+    if (s2._O > (ci + 1) * CHUNK + 50 || s2._O + s2.len < ci * CHUNK - 50) continue;
+    for (const l of s2.logs) if (Math.floor(l.z / CHUNK) === ci) c.push({ x: l.x, z: l.z, y: H(l.x, l.z), r: 0.42, type: 2, s: l.len, rot: l.rot, hx: Math.cos(l.rot) * l.len / 2, hz: -Math.sin(l.rot) * l.len / 2, top: 0.55, nm: 0 });
+    for (const f of s2.features) if (f.t === 'crev' && Math.floor(f.z / CHUNK) === ci) c.push({ x: f.x, z: f.z, y: H(f.x, f.z), r: 1.9, type: 3, s: f.len, rot: f.rot, hx: f.hx, hz: f.hz, top: 0.25, nm: 0 });
+  }
+  cache.set(ci, c); return c;
+}
+
+// ============================== 状态 ==============================
+const S = {
+  phase: 'title', t: 0, titleT: 0, playT: 0, panel: false, runId: 1, mode: 'main', debug: false, started: false, timeline: [],
+  r: null, si: 0, next: 0, check: null, lit: [], cabins: [],
+  style: 0, crashes: 0, bestAir: 0, spins: 0, crashPts: [], carry: { ms: 0, crashes: 0, style: 0 }, stageT0: 0, mark: null,
+  say: '', sayT: 0, sayGold: false, end: { t: 0, saved: false, ch: 0 }, hitstop: 0, fade: 0, shake: 0, slow: 1, card: null, cardT: 0, clearT: 0, lookBack: 0, overT: 0, overWhy: '',
+  ava: { on: false, z: -1e9, v: 0, t: 0, fade: 0 }, rockDone: new Set(), result: null,
+  inp: { steer: 0, tuck: false, brake: false, jump: false },
+  save: { status: 'loading', data: null }, menu: null, menuKey: '', dist: 0,
+};
+function newRider(x, z) {
+  return { x, z, y: hMesh(x, z), th: 0, v: 0, edge: 0, vy: 0, air: false, airT: 0, vx: 0, vz: 0, spin: 0, visYaw: 0, crouch: 0, squash: 0, stumble: 0,
+           crash: 0, tumble: 0, dist: 0, noBrakeT: 0, jumpBuf: 0, slopeP: 0, tuck: 0, brk: 0, why: '' };
+}
+const curStage = () => W.stages[S.si];
+function say(text, gold) { S.say = text; S.sayT = 1.6; S.sayGold = !!gold; }
+function scene(id, label) { if (S.timeline.length && S.timeline[S.timeline.length - 1].id === id) return; S.timeline.push({ t: +S.playT.toFixed(1), id, label }); PL.scene(id, label); }
+function setWorld(w) { if (W === w) return; W = w; if (R3) R3.newWorld(); }
+
+// ============================== 物理：刻滑 ==============================
+function stepRide(dt) {
+  const r = S.r, T = TUNE.ride, inp = S.inp;
+  r.squash = Math.max(0, r.squash - dt * 3); r.stumble = Math.max(0, r.stumble - dt); r.visYaw *= Math.exp(-dt * 7);
+  if (r.crash > 0) {                                   // 摔：滚着减速，然后回最近的灯标
+    r.crash -= dt; r.tumble += dt * (4 + r.v * 0.5); r.v *= Math.exp(-dt * 3.2);
+    r.x += Math.sin(r.th) * r.v * dt; r.z += Math.cos(r.th) * r.v * dt; r.y = hMesh(r.x, r.z); r.edge = 0;
+    if (Math.random() < 0.5) spray(r.x, r.y + 0.4, r.z, (Math.random() - 0.5) * 5, 2 + Math.random() * 3, (Math.random() - 0.5) * 5, 0.5, 0.08);
+    if (r.crash <= 0) afterCrash();
+    return;
+  }
+  let steer = inp.steer, tuck = inp.tuck, brake = inp.brake;
+  if (S.phase === 'ending') { steer = r.v > 1 ? 0.9 : 0; tuck = false; brake = true; }
+  r.tuck += ((tuck ? 1 : 0) - r.tuck) * Math.min(1, dt * 8); r.brk += ((brake && !r.air ? 1 : 0) - r.brk) * Math.min(1, dt * 9);
+  if (inp.jump) { r.jumpBuf = 0.12; inp.jump = false; }
+  r.jumpBuf -= dt;
+  const ground0 = hMesh(r.x, r.z), grounded = !r.air || (r.airT < 0.12 && !r.jumped);   // 贴地或刚被坡折抛起 0.12 秒内都能起跳（高速过凸起时也跳得出来）
+  let nx, nz;
+  if (!r.air) {
+    const g = grip(r.x, r.z);
+    const rate = Math.abs(steer) > Math.abs(r.edge) || steer * r.edge < 0 ? T.edgeIn : T.edgeOut;
+    r.edge += clamp(steer - r.edge, -rate * dt, rate * dt);
+    const turnK = (tuck ? T.tuckTurn : 1) * (brake ? T.brakeTurn : 1) * g;
+    r.th += r.edge * (Math.min(T.turnMax, r.v / T.radiusMin) + T.turnLow * Math.max(0, 1 - r.v / 8)) * turnK * dt;      // 立刃 = 沿一条弧走
+    const e = 1.5, gx = (H(r.x + e, r.z) - H(r.x - e, r.z)) / (2 * e), gz = (H(r.x, r.z + e) - H(r.x, r.z - e)) / (2 * e);
+    const sx = Math.sin(r.th), cz = Math.cos(r.th), s = gx * sx + gz * cz;
+    r.slopeP += (Math.atan(-s) - r.slopeP) * Math.min(1, dt * 10);
+    let a = -T.gravity * s / Math.sqrt(1 + gx * gx + gz * gz);
+    a -= T.friction + (tuck ? T.dragTuck : T.drag) * r.v * r.v + T.carveDrag * r.edge * r.edge * r.v * g;
+    if (brake) a -= T.brake + T.brakeV * r.v * (g < 1 ? 0.5 : 1);
+    r.v = Math.max(0, r.v + a * dt);
+    if (r.v < T.assistV && !brake) {                                                           // 低速：板头找最陡方向
+      const fall = Math.atan2(-gx, -gz), k = (1 - r.v / T.assistV) * T.assistRate * (1 - Math.abs(steer) * 0.7);
+      r.th += wrapPi(fall - r.th) * Math.min(1, k * dt);
+      if (r.v < 2) r.v += T.push * dt;
+    }
+    r.noBrakeT = brake ? 0 : r.noBrakeT + dt;
+    nx = r.x + Math.sin(r.th) * r.v * dt; nz = r.z + Math.cos(r.th) * r.v * dt;
+  } else {
+    r.airT += dt; const d = steer * T.spinRate * dt; r.th += d; r.spin += Math.abs(d);
+    r.edge += clamp(-r.edge, -3 * dt, 3 * dt);
+    nx = r.x + r.vx * dt; nz = r.z + r.vz * dt;
+  }
+  const ax = axisX(nz), lim = halfWAt(nz) + 46; if (nx > ax + lim) nx = ax + lim; if (nx < ax - lim) nx = ax - lim;
+  // 竖直：永远按抛物线积分，落到雪面以下就贴回雪面（坡折自然把人抛起来）
+  const gy = hMesh(nx, nz), vyGround = (gy - r.y) / dt;
+  if (grounded && r.jumpBuf > 0 && (S.phase === 'play' || S.phase === 'title')) { r.vy = Math.max(vyGround, r.vy) + T.jumpV; r.jumpBuf = 0; takeoff(true); PL.tone({ freq: 260, to: 420, dur: 0.09, type: 'triangle', vol: 0.05 }); }
+  else r.vy -= T.gravityAir * dt;
+  const yb = r.y + r.vy * dt;
+  if (yb <= gy + 0.02) {
+    if (r.air) land(vyGround - r.vy);
+    r.vy = Math.min(vyGround, 30); r.y = gy;
+  } else { r.y = yb; if (!r.air && yb - gy > T.airH) takeoff(false); }
+  r.x = nx; r.z = nz;
+  // 线与雪沫
+  if (!r.air && r.y - gy < 0.06) {
+    r.dist += r.v * dt;
+    if (r.dist >= TUNE.trail.spacing) { r.dist = 0; trailAdd(r); }
+    const ae = Math.abs(r.edge);
+    if (r.v > 3 && (ae > TUNE.fx.sprayMinEdge || r.brk > 0.3)) {
+      const n = TUNE.fx.sprayRate * 2.4 * dt * (ae * ae + r.brk * 1.2) * Math.min(1.4, r.v / 14) + Math.random();
+      const sx = Math.sin(r.th), cz = Math.cos(r.th), side = r.edge > 0 ? -1 : 1;             // 雪沫甩向弯外侧
+      for (let i = 1; i < n; i++) {
+        const o = side * (1.5 + Math.random() * 3.5) * (0.4 + ae) + (Math.random() - 0.5) * r.brk * 5, f = r.v * (0.25 + Math.random() * 0.3 + r.brk * 0.5), b = (Math.random() - 0.5) * 1.4;
+        spray(r.x + sx * b - cz * side * -0.2, r.y + 0.1, r.z + cz * b, cz * o + sx * f, 1.2 + Math.random() * (2.4 + ae * 2.5), -sx * o + cz * f, 0.45 + Math.random() * 0.7, 0.05 + Math.random() * 0.12);
+      }
+    }
+  } else trailBreak = true;
+  // 碰撞与近失
+  if (S.phase === 'play') collide(r, gy);
+}
+function takeoff(jumped) { const r = S.r; r.air = true; r.airT = 0; r.jumped = jumped; r.spin = 0; r.vx = Math.sin(r.th) * r.v; r.vz = Math.cos(r.th) * r.v; trailBreak = true; }
+function land(impact) {
+  const r = S.r, T = TUNE.ride, trav = Math.atan2(r.vx, r.vz), hv = Math.hypot(r.vx, r.vz), big = r.airT > 0.3;
+  r.air = false; const k = clamp(impact / 14, 0.15, 1);
+  for (let i = 0; i < 10 + k * 34; i++) { const a = Math.random() * 6.283, sp = 1.5 + Math.random() * 5 * k; spray(r.x, r.y + 0.1, r.z, Math.cos(a) * sp + r.vx * 0.3, 1 + Math.random() * 4 * k, Math.sin(a) * sp + r.vz * 0.3, 0.4 + Math.random() * 0.5, 0.05 + Math.random() * 0.09); }
+  r.squash = 0.4 + 0.6 * k; S.shake = Math.max(S.shake, 0.25 * k); CAM.dipV -= 1.5 + 7 * k;
+  if (big) S.hitstop = Math.max(S.hitstop, r.airT > T.giantAir ? 0.16 : 0.02 + 0.06 * k); if (r.airT > T.giantAir) CAM.flash = Math.max(CAM.flash, 0.22);
+  PL.noise(0.22, 0.05 + 0.09 * k); PL.tone({ freq: 95, to: 42, dur: 0.22, type: 'sine', vol: 0.12 + 0.12 * k });
+  if (!big) { r.v = hv * Math.max(0.2, Math.cos(wrapPi(r.th - trav))); return; }
+  if (r.airT > S.bestAir) S.bestAir = r.airT;
+  const d = Math.abs(wrapPi(r.th - trav)), d2 = Math.min(d, Math.PI - d), halves = Math.floor((r.spin + 0.5) / Math.PI);
+  if (d2 < T.landClean || (GOD && d2 < T.landStumble)) {
+    r.visYaw = wrapPi(r.th - trav); if (d > Math.PI / 2) r.visYaw = wrapPi(r.visYaw - Math.PI); r.th = trav; r.v = hv + T.cleanBoost;
+    S.style += TUNE.style.clean + halves * TUNE.style.spin; S.spins += halves;
+    say(halves > 0 ? '转体 ' + halves * 180 + '° · 干净落地' : r.airT > T.giantAir ? '落地！' : '干净落地', halves > 0 || r.airT > T.giantAir);
+    PL.tone({ freq: 880, dur: 0.12, type: 'triangle', vol: 0.05, delay: 0.05 });
+  } else if (d2 < T.landStumble || GOD) { r.th = trav; r.v = hv * T.stumbleKeep; r.stumble = 0.7; S.shake = 0.5; say('踉跄'); }
+  else { r.th = trav; r.v = hv * 0.7; crash('落地太歪'); }
+}
+function crash(why) {
+  const r = S.r; if (r.crash > 0) return;
+  r.crash = TUNE.ride.crashTime; r.tumble = 0; r.air = false; r.why = why || ''; S.crashes++; S.shake = 0.8; S.crashPts.push(r.x, r.y, r.z);
+  for (let i = 0; i < 40; i++) { const a = Math.random() * 6.283, sp = 2 + Math.random() * 6; spray(r.x, r.y + 0.5, r.z, Math.cos(a) * sp, 2 + Math.random() * 5, Math.sin(a) * sp, 0.6 + Math.random() * 0.6, 0.06 + Math.random() * 0.1); }
+  PL.noise(0.4, 0.14); PL.tone({ freq: 140, to: 50, dur: 0.35, type: 'sawtooth', vol: 0.08 }); say(why ? '摔了 · ' + why : '摔了');
+}
+// 摔完：无尽模式结束这一趟；雪崩段原地爬起来继续逃（回灯标会掉进雪崩里）；其余回最近的灯标
+function afterCrash() {
+  const r = S.r;
+  if (S.mode === 'endless') { endlessOver(); return; }
+  if (curStage().ava && S.ava.on) { const z = r.z + 3, n = newRider(polyX(curStage().line, z), z); n.v = TUNE.ride.respawnV; Object.assign(r, n); trailBreak = true; camSnap(); return; }
+  const c = S.check, n = newRider(c.x, c.z + 4); n.v = TUNE.ride.respawnV; Object.assign(r, n); trailBreak = true; camSnap();
+}
+function collide(r, gy) {
+  const T = TUNE.ride, ci = Math.floor(r.z / CHUNK), above = r.y - gy;
+  if (GOD) return nearOnly(r, ci);
+  const st = W.stages[stageIdx(r.z)];
+  if (st.ridge && r.z < st.ridge && !r.air && edgeA(r.x, r.z) > T.ridgeFall) { r.v *= 0.4; crash('滑下山脊'); return; }
+  for (let c = ci - 1; c <= ci + 1; c++) {
+    const list = getChunk(c);
+    for (let i = 0; i < list.length; i++) {
+      const o = list[i], dz = r.z - o.z; if (o.type < 2 && (dz > 8 || dz < -8)) continue;
+      const dx = r.x - o.x, dd = o.type >= 2 ? segD(o, r.x, r.z) : Math.hypot(dx, dz);
+      if (dd < o.r + T.bodyR && above < o.top) { r.v *= 0.5; crash(o.type === 3 ? '掉进冰裂缝' : o.type === 2 ? '绊在倒木上' : o.type === 1 ? '撞上岩石' : '撞树了'); return; }
+      if (dd < o.r + T.nearMiss && o.nm !== S.runId && r.v > T.nearMissV && r.crash <= 0) nearMiss(o);
+    }
+  }
+  for (const k of ROCKS) if (k.on && Math.hypot(r.x - k.x, r.z - k.z) < k.s * 0.75 + T.bodyR && above < k.s) { r.v *= 0.5; crash('被落石砸中'); return; }
+}
+function nearOnly(r, ci) {
+  for (let c = ci - 1; c <= ci + 1; c++) for (const o of getChunk(c)) { if (o.nm === S.runId || r.v <= TUNE.ride.nearMissV) continue; const dz = r.z - o.z; if (o.type < 2 && (dz > 8 || dz < -8)) continue;
+    const dd = o.type >= 2 ? segD(o, r.x, r.z) : Math.hypot(r.x - o.x, dz); if (dd < o.r + TUNE.ride.nearMiss && (o.type < 2 || r.air)) nearMiss(o); }
+}
+function nearMiss(o) {
+  o.nm = S.runId; S.style += TUNE.style.near; say(o.type === 3 ? '飞过冰裂缝' : o.type === 2 ? '越过倒木' : '擦身而过');
+  PL.tone({ freq: 300, to: 120, dur: 0.18, type: 'sine', vol: 0.05 });
+  if (o.type === 0 && R3) for (let i = 0; i < 26; i++) spray(o.x + (Math.random() - 0.5) * 2.5, o.y + 2 + Math.random() * o.s * 0.8, o.z + (Math.random() - 0.5) * 2.5, (Math.random() - 0.5) * 1.5, -Math.random() * 1.5, (Math.random() - 0.5) * 1.5, 0.9 + Math.random() * 0.8, 0.05 + Math.random() * 0.08);   // 树上的雪被震下来
+}
+
+// —— 落石（雪崩段）：玩家接近触发点时从一侧滚下来，横穿沟槽 ——
+const ROCKS = []; for (let i = 0; i < 16; i++) ROCKS.push({ on: false, x: 0, y: 0, z: 0, vx: 0, vz: 0, s: 1, rot: 0, t: 0, side: 1 });
+function stepRocks(dt) {
+  const st = curStage(), r = S.r;
+  if (S.phase === 'play' && S.mode === 'main') for (let i = 0; i < st.rockfall.length; i++) {
+    const f = st.rockfall[i]; if (S.rockDone.has(f.z) || r.z < f.z - 75 || r.z > f.z) continue; S.rockDone.add(f.z);
+    for (let j = 0; j < f.n; j++) { const k = ROCKS.find((q) => !q.on); if (!k) break; const z = f.z + j * 9 - 4, ax = axisX(z);
+      Object.assign(k, { on: true, x: ax + f.side * (halfWAt(z) + 12 + j * 4), z, vx: -f.side * (8 + j * 1.3), vz: 3, s: 1.6 + (j % 3) * 0.6, rot: 0, t: 0, side: f.side }); }
+    PL.noise(0.5, 0.06); S.shake = Math.max(S.shake, 0.3); say('落石！');
+  }
+  for (const k of ROCKS) { if (!k.on) continue; k.t += dt; k.x += k.vx * dt; k.z += k.vz * dt; k.y = H(k.x, k.z) + k.s * 0.6; k.rot += dt * Math.hypot(k.vx, k.vz) / k.s;
+    if (Math.random() < 0.3) spray(k.x, k.y - k.s * 0.4, k.z, (Math.random() - 0.5) * 2, 1 + Math.random() * 2, (Math.random() - 0.5) * 2, 0.6, 0.08);
+    if (k.t > 9 || (k.x - axisX(k.z)) * k.side < -(halfWAt(k.z) + 20)) k.on = false; }
+}
+// —— 雪崩：身后一堵追着你的雪雾墙 ——
+function stepAva(dt) {
+  const A = S.ava, st = curStage(), r = S.r, V = TUNE.ava;
+  if (S.mode !== 'main' || !st.ava) { if (A.on) A.fade = Math.min(1, A.fade + dt * 0.5); if (A.fade >= 1) A.on = false; return; }
+  if (!A.on) { if (S.phase === 'play' && r.z > st._O + V.trigger && r.z < st.finishZ) { A.on = true; A.fade = 0; A.z = r.z - V.startBack; A.t = 0; S.lookBack = 2.6; S.shake = 1; PL.noise(1.4, 0.16); PL.tone({ freq: 70, to: 30, dur: 1.6, type: 'sawtooth', vol: 0.12 }); say('身后的山塌了'); } return; }
+  A.t += dt; A.v = Math.min(V.vMax, V.v0 + V.accel * A.t); A.z += A.v * dt; if (A.z < r.z - V.leash) A.z = r.z - V.leash;
+  const gap = r.z - A.z; if (gap < 40) S.shake = Math.max(S.shake, (40 - gap) / 40 * 0.35);
+  if (gap < V.catch && S.phase === 'play' && !GOD) { S.phase = 'over'; S.overT = 0; S.overWhy = '被雪崩追上了'; S.shake = 1.2; CAM.flash = 0.6; PL.noise(1, 0.15); }
+}
+
+function stepBeacons() {
+  const r = S.r;
+  if (S.mode === 'endless') { const i = stageIdx(r.z); S.si = i; S.dist = Math.max(S.dist, r.z - W.stages[0].spawn.z); return; }
+  const st = curStage();
+  while (S.next < st.gates.length && r.z >= st.gates[S.next].z) {
+    const b = st.gates[S.next], hit = Math.abs(r.x - b.x) < 26;
+    if (hit) { S.lit[st.idx][S.next] = true; S.check = { x: b.x, z: b.z }; chime(st.melody[S.next % st.melody.length]); say('灯标 ' + (S.next + 1) + ' / ' + st.gates.length, true); }
+    S.next++;
+  }
+  if (S.phase === 'play' && r.z >= st.finishZ) stageClear();
+}
+function chime(f, delay) { const d = delay || 0; PL.tone({ freq: f, dur: 1.1, type: 'triangle', vol: 0.09, delay: d }); PL.tone({ freq: f * 2, dur: 0.7, type: 'sine', vol: 0.04, delay: d + 0.02 }); PL.tone({ freq: f * 1.5, dur: 0.9, type: 'sine', vol: 0.025, delay: d + 0.09 }); }
+
+// ============================== 流程：开局 / 过段 / 重来 / 结局 / 无尽 ==============================
+function stageCard(st, small, sub) { S.card = { big: st.name, small, sub: sub || '' }; S.cardT = TUNE.stage.card; }
+function trailMark() { return { n: trailN, pts: trailPts, crash: S.crashPts.length, style: S.style, crashes: S.crashes, spins: S.spins, air: S.bestAir }; }
+function placeAtStage(i) {
+  const st = W.stages[i]; S.si = i; S.r = newRider(st.spawn.x, st.spawn.z); S.r.th = 0; S.next = 0; S.check = { x: st.spawn.x, z: st.spawn.z };
+  S.ava.on = false; S.ava.z = -1e9; S.ava.fade = 0; S.rockDone.clear(); for (const k of ROCKS) k.on = false; S.lookBack = 0; S.runId++;
+  trailBreak = true; camSnap(); if (R3) R3.resetView();
+}
+// 开一局主线：从第 si 段（0 起）开始；续玩时带着存档里已用的时间、摔倒、风格
+function beginRun(si, carry) {
+  setWorld(MAIN); S.mode = 'main'; S.debug = DEBUG_STAGE > 0; S.playT = 0; S.timeline = []; S.stageT0 = 0;
+  S.carry = carry || { ms: 0, crashes: 0, style: 0 }; S.style = 0; S.crashes = 0; S.bestAir = 0; S.spins = 0; S.crashPts.length = 0; S.result = null; S.end.t = 0; S.end.saved = false;
+  S.lit = W.stages.map((st) => st.gates.map(() => false)); S.cabins = W.stages.map(() => false);
+  trailReset(); placeAtStage(si); S.mark = trailMark();
+  if (!S.started) { S.started = true; PL.start(); }
+  S.phase = 'play'; S.fade = 1; scene(curStage().id, curStage().name);
+  stageCard(curStage(), '第' + CN[si + 1] + '段', si ? '从存档继续' : '往亮着灯的小屋去');
+  PL.tone({ freq: 392, dur: 0.5, type: 'triangle', vol: 0.06 });
+}
+function stageClear() {
+  const st = curStage(); S.cabins[st.idx] = true;
+  for (let i = 0; i < st.melody.length; i++) chime(st.melody[i], i * 0.16);          // 小屋：把这一段的灯标音连成一句完整的旋律
+  if (st.idx === W.stages.length - 1) { beginEnding(); return; }
+  S.si++; S.next = 0; const nx = curStage(); S.check = { x: nx.spawn.x, z: nx.spawn.z }; S.stageT0 = S.playT; S.mark = trailMark();
+  S.clearT = TUNE.stage.clearSlowT; CAM.flash = Math.max(CAM.flash, 0.12);
+  scene(nx.id, nx.name); stageCard(nx, '第' + CN[nx.idx + 1] + '段', st.name + ' · 过了');
+  writeSave(nx.idx);
+}
+// 重来本段：回到段首，这一段刻下的线、摔倒、风格都抹掉
+function restartStage() {
+  if (S.mode === 'endless') { beginEndless(); return; }
+  const m = S.mark, i = S.si; trailN = Math.min(trailN, m.n); trailPts = Math.min(trailPts, m.pts); trailDirty = Math.min(trailDirty, trailN);
+  S.crashPts.length = m.crash; S.style = m.style; S.crashes = m.crashes; S.spins = m.spins; S.bestAir = m.air;
+  S.lit[i] = S.lit[i].map(() => false); placeAtStage(i); S.phase = 'play'; S.fade = 1; stageCard(curStage(), '第' + CN[i + 1] + '段', '重来本段');
+}
+// 从灯标重来（雪崩追上之后）：雪崩退回灯标后面
+function retryBeacon() {
+  const c = S.check, st = curStage(); S.r = newRider(c.x, c.z + 4); S.r.v = TUNE.ride.respawnV; trailBreak = true; camSnap();
+  if (st.ava && c.z > st._O + 20) { const A = S.ava; A.on = true; A.fade = 0; A.z = c.z - TUNE.ava.retryBack; A.t = TUNE.ava.retryT; }
+  else { S.ava.on = false; S.ava.z = -1e9; }
+  S.phase = 'play'; S.runId++; say('从灯标重来');
+}
+function toTitle() { S.phase = 'title'; S.titleT = 0; setWorld(MAIN); S.si = 0; S.r = newRider(MAIN.stages[0].spawn.x, MAIN.stages[0].spawn.z); trailReset(); camSnap(); if (R3) R3.resetView(); loadSave(); }
+function beginEnding() {
+  S.phase = 'ending'; S.end.t = 0; S.end.ch = 0; scene('ending', '结局');
+  const total = S.carry.ms / 1000 + S.playT, crashes = S.carry.crashes + S.crashes, style = S.carry.style + S.style;
+  const rank = crashes === 0 && style >= 1200 ? ['金线', '一气呵成'] : crashes <= 3 ? ['银线', '稳稳下山'] : ['雪线', '摔着摔着就会了'];
+  S.result = { total, crashes, style, air: S.bestAir, rank, debug: S.debug, best: false };
+  if (!S.debug) { PL.clear(); const d = S.save.data || {}; S.result.best = !d.bestTimeMs || total * 1000 < d.bestTimeMs; writeSave(0, { cleared: true, total, style }); }
+  else PL.clear();
+  if (R3) R3.loadAllProps();
+}
+function beginEndless() {
+  if (!ENDLESS) ENDLESS = buildWorld(endlessStages(), 'endless');
+  setWorld(ENDLESS); S.mode = 'endless'; S.debug = false; S.playT = 0; S.timeline = []; S.dist = 0;
+  S.style = 0; S.crashes = 0; S.bestAir = 0; S.spins = 0; S.crashPts.length = 0; S.result = null; S.lit = []; S.cabins = [];
+  trailReset(); placeAtStage(0); S.mark = trailMark();
+  if (!S.started) { S.started = true; PL.start(); }
+  S.phase = 'play'; S.fade = 1; scene('endless', '无尽野雪'); stageCard(curStage(), '通关奖励', '摔一次就结束，滑得越远越好');
+}
+let ENDLESS = null;
+function endlessOver() {
+  const m = Math.floor(S.dist); S.phase = 'over'; S.overT = 0; S.overWhy = S.r.why || '摔了';
+  const d = S.save.data || {}, best = Math.max(d.bestDistance || 0, m); S.result = { dist: m, best, newBest: m > (d.bestDistance || 0) };
+  PL.score('default', m); writeSave(null, { bestDistance: best });
+}
+function togglePause() { if (S.phase === 'play') { S.phase = 'paused'; for (const k in keys) keys[k] = false; ptrs.clear(); } else if (S.phase === 'paused') S.phase = 'play'; }
+
+// —— 存档 progress-v1：{ schemaVersion, stage 下次从第几段开始（0 = 从头）, runMs/runCrashes/runStyle 本趟已累计, bestTimeMs, styleBest, endlessUnlocked, bestDistance }
+const SAVE_KEY = 'plaiers:' + location.pathname.replace(/index\.html$/, '') + ':progress-v1';
+function loadSave() {
+  S.save = { status: 'loading', data: null };
+  // 共用层读到坏掉的本机存档会返回「没存档」；这里先自己看一眼原文，坏了就别当成没有存档
+  let corrupt = false; try { const raw = localStorage.getItem(SAVE_KEY); if (raw) JSON.parse(raw); } catch (e) { corrupt = e instanceof SyntaxError; }
+  PL.save.load('progress-v1').then((r) => {
+    if (!r.ok) { S.save = { status: 'fail', data: null }; return; }
+    const d = r.data;
+    if (corrupt && !d && r.storage !== 'cloud') { S.save = { status: 'bad', data: null }; return; }
+    if (d && (d.schemaVersion !== 1 || !(d.stage >= 0 && d.stage < 5))) { S.save = { status: 'bad', data: null }; return; }
+    S.save = { status: 'ok', data: d };
+  }).catch(() => { S.save = { status: 'fail', data: null }; });
+}
+function writeSave(stage, extra) {
+  if (S.debug) return;
+  const o = S.save.data || {}, d = { schemaVersion: 1, stage: o.stage || 0, runMs: o.runMs || 0, runCrashes: o.runCrashes || 0, runStyle: o.runStyle || 0,
+    bestTimeMs: o.bestTimeMs || 0, styleBest: o.styleBest || 0, endlessUnlocked: !!o.endlessUnlocked, bestDistance: o.bestDistance || 0 };
+  if (stage !== null) { d.stage = stage; d.runMs = Math.round((S.carry.ms / 1000 + S.playT) * 1000); d.runCrashes = S.carry.crashes + S.crashes; d.runStyle = S.carry.style + S.style; }
+  if (extra && extra.cleared) { d.stage = 0; d.runMs = 0; d.runCrashes = 0; d.runStyle = 0; d.endlessUnlocked = true; const ms = Math.round(extra.total * 1000); d.bestTimeMs = d.bestTimeMs ? Math.min(d.bestTimeMs, ms) : ms; d.styleBest = Math.max(d.styleBest, extra.style); }
+  if (extra && extra.bestDistance !== undefined) d.bestDistance = extra.bestDistance;
+  S.save = { status: 'ok', data: d };
+  PL.save.write('progress-v1', d, 1).then((r) => { if (!r.ok) say('存档没写上（' + (r.code || '未知') + '）'); });
+}
+
+// ============================== 线 ==============================
+// 每 2 米一个点，两点之间一段带子（6 个顶点，各 7 个数：中心 xyz、侧向 xyz、金色度）。腾空断开。整局保留，结局用。
+const TV = new Float32Array(TUNE.trail.max * 42), TP = new Float32Array(TUNE.trail.max * 3 + 3);
+let trailN = 0, trailPts = 0, trailBreak = true, trailDirty = 0; const tPrev = new Float32Array(7);
+function trailReset() { trailN = 0; trailPts = 0; trailBreak = true; trailDirty = 0; }
+function trailAdd(r) {
+  const T = TUNE.trail, w = T.width + Math.abs(r.edge) * T.carveWiden + r.brk * 0.5, sx = Math.cos(r.th) * w, sz = -Math.sin(r.th) * w;
+  const sy = (hMesh(r.x + sx, r.z + sz) - hMesh(r.x - sx, r.z - sz)) / 2, gold = smooth(T.goldV - 5, T.goldV + 4, r.v);
+  if (trailPts < TUNE.trail.max) { TP[trailPts * 3] = r.x; TP[trailPts * 3 + 1] = r.z; TP[trailPts * 3 + 2] = trailBreak ? 1 : 0; trailPts++; }
+  if (!trailBreak && trailN < T.max) {
+    const o = trailN * 42, p = tPrev, put = (i, cx, cy, cz, ax, ay, az, g, sg) => { const k = o + i * 7; TV[k] = cx; TV[k + 1] = cy; TV[k + 2] = cz; TV[k + 3] = ax * sg; TV[k + 4] = ay * sg; TV[k + 5] = az * sg; TV[k + 6] = g; };
+    put(0, p[0], p[1], p[2], p[3], p[4], p[5], p[6], -1); put(1, p[0], p[1], p[2], p[3], p[4], p[5], p[6], 1); put(2, r.x, r.y, r.z, sx, sy, sz, gold, 1);
+    put(3, p[0], p[1], p[2], p[3], p[4], p[5], p[6], -1); put(4, r.x, r.y, r.z, sx, sy, sz, gold, 1); put(5, r.x, r.y, r.z, sx, sy, sz, gold, -1);
+    trailN++;
+  }
+  tPrev[0] = r.x; tPrev[1] = r.y; tPrev[2] = r.z; tPrev[3] = sx; tPrev[4] = sy; tPrev[5] = sz; tPrev[6] = gold; trailBreak = false;
+}
+
+// ============================== 输入：都写成同一组动作 ==============================
+const keys = Object.create(null), ptrs = new Map(); let touchSeen = false, padPrev = 0;
+const USED = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyA', 'KeyD', 'KeyW', 'KeyS', 'Space', 'Enter', 'Escape', 'KeyP']);
+const BTN = { jump: { x: 1150, y: 596, r: 78 }, brake: { x: 130, y: 596, r: 78 } }, PAUSE_BTN = { x: 54, y: 50, r: 46 };
+addEventListener('keydown', (e) => {
+  if (USED.has(e.code)) e.preventDefault();
+  if (e.repeat) return; keys[e.code] = true; AU.init();
+  const mn = activeMenu();
+  if (mn) {
+    if (e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'ArrowLeft' || e.code === 'KeyA') menuMove(mn, -1);
+    else if (e.code === 'ArrowDown' || e.code === 'KeyS' || e.code === 'ArrowRight' || e.code === 'KeyD') menuMove(mn, 1);
+    else if (e.code === 'Space' || e.code === 'Enter') menuPick(mn, mn.sel);
+    else if ((e.code === 'Escape' || e.code === 'KeyP') && S.phase === 'paused') togglePause();
+    return;
+  }
+  if (e.code === 'Space' && S.phase === 'play') S.inp.jump = true;
+  if (e.code === 'Escape' || e.code === 'KeyP') togglePause();
+});
+addEventListener('keyup', (e) => { keys[e.code] = false; });
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; ptrs.clear(); if (S.phase === 'play' && !AUTO) togglePause(); });
+function uiPos(e) { const b = ui.getBoundingClientRect(); return { x: (e.clientX - b.left) / b.width * DW, y: (e.clientY - b.top) / b.height * DH }; }
+addEventListener('pointerdown', (e) => {
+  AU.init(); if (e.pointerType === 'touch') touchSeen = true;
+  const p = uiPos(e), mn = activeMenu();
+  if (mn) { const i = menuHit(mn, p.x, p.y); if (i >= 0) menuPick(mn, i); else if (S.phase === 'title') menuPick(mn, mn.sel); return; }
+  if (S.phase !== 'play') return;
+  if (Math.hypot(p.x - PAUSE_BTN.x, p.y - PAUSE_BTN.y) < PAUSE_BTN.r + 8) { togglePause(); return; }
+  let kind = p.x < DW / 2 ? 'L' : 'R';
+  if (Math.hypot(p.x - BTN.jump.x, p.y - BTN.jump.y) < BTN.jump.r + 14) { kind = 'J'; S.inp.jump = true; }
+  else if (Math.hypot(p.x - BTN.brake.x, p.y - BTN.brake.y) < BTN.brake.r + 14) kind = 'B';
+  ptrs.set(e.pointerId, kind);
+});
+addEventListener('pointermove', (e) => { const k = ptrs.get(e.pointerId); if (k === 'L' || k === 'R') ptrs.set(e.pointerId, uiPos(e).x < DW / 2 ? 'L' : 'R'); });
+const pUp = (e) => ptrs.delete(e.pointerId); addEventListener('pointerup', pUp); addEventListener('pointercancel', pUp);
+addEventListener('contextmenu', (e) => e.preventDefault());
+function readInput() {
+  const inp = S.inp; let steer = 0, tuck = false, brake = false;
+  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+  for (const g of pads) {
+    if (!g) continue; const ax = g.axes[0] || 0, ay = g.axes[1] || 0, b = (i) => g.buttons[i] && g.buttons[i].pressed;
+    if (Math.abs(ax) > 0.18) steer += (ax - Math.sign(ax) * 0.18) / 0.82; if (b(14)) steer -= 1; if (b(15)) steer += 1;
+    if (ay < -0.5 || b(12)) tuck = true; if (ay > 0.5 || b(13) || b(1)) brake = true;
+    const bits = (b(0) ? 1 : 0) | (b(9) ? 2 : 0) | (b(1) ? 4 : 0) | (b(12) || ay < -0.6 ? 8 : 0) | (b(13) || ay > 0.6 ? 16 : 0) | (b(14) ? 8 : 0) | (b(15) ? 16 : 0), down = bits & ~padPrev; padPrev = bits;
+    if (down) AU.init();
+    const mn = activeMenu();
+    if (mn) { if (down & 8) menuMove(mn, -1); if (down & 16) menuMove(mn, 1); if (down & 1) menuPick(mn, mn.sel); else if ((down & 6) && S.phase === 'paused') togglePause(); }
+    else { if ((down & 1) && S.phase === 'play') inp.jump = true; if (down & 2) togglePause(); }
+    break;
+  }
+  if (AUTO) { bot(inp); return; }
+  if (keys.ArrowLeft || keys.KeyA) steer -= 1; if (keys.ArrowRight || keys.KeyD) steer += 1;
+  if (keys.ArrowUp || keys.KeyW) tuck = true; if (keys.ArrowDown || keys.KeyS) brake = true;
+  let l = false, rr = false; for (const k of ptrs.values()) { if (k === 'L') l = true; else if (k === 'R') rr = true; else if (k === 'B') brake = true; }
+  if (l && rr) tuck = true; else if (l) steer -= 1; else if (rr) steer += 1;
+  inp.steer = clamp(steer, -1, 1); inp.tuck = tuck && !brake; inp.brake = brake;
+}
+
+// ============================== 机器人（?autoplay=1）==============================
+// 沿参考线画 S 弯；标记段对准直滑；前方有障碍就偏开；倒木、冰裂缝前起跳。跑在固定步长里，结果可复现。
+function bot(inp) {
+  if (S.phase === 'title') { if (S.save.status !== 'loading' && S.titleT > 0.4) beginRun(DEBUG_STAGE ? DEBUG_STAGE - 1 : 0); return; }
+  if (S.phase === 'over' && S.mode === 'main' && S.overT > 1.2) { retryBeacon(); return; }
+  if (S.phase !== 'play') return;
+  botSteer(inp, curStage());
+}
+function botSteer(inp, st) {
+  const r = S.r; inp.tuck = false; inp.brake = r.v > ((st.bot && st.bot.vmax) || 23.5);
+  if (r.air) { inp.steer = 0; return; }
+  const look = 13 + r.v * 0.45, zt = r.z + look, bw = st.bot || { amp: 0, wave: 100 }; let xt = polyX(st.line, zt) + Math.sin(zt / bw.wave * 6.2832) * bw.amp;
+  const gt = st.gates[S.next]; if (gt && gt.z - r.z < 80) xt = lerp(xt, gt.x, smooth(80, 30, gt.z - r.z) * 0.85);   // 灯标前收线，保证经过每一个
+  for (const m of st.marks) if (m.act === 'straight' && zt > m.z0 && r.z < m.z1) { xt = m.x !== undefined ? m.x : polyX(st.line, zt); inp.brake = false; }
+  if (S.ava.on && r.z - S.ava.z < 60) { inp.brake = false; inp.tuck = true; }
+  let steer = clamp(wrapPi(Math.atan2(xt - r.x, look) - r.th) * 2.4, -1, 1);
+  const ci = Math.floor(r.z / CHUNK), tan = Math.tan(clamp(r.th, -1.2, 1.2));
+  for (let c = ci; c <= ci + 1; c++) for (const o of getChunk(c)) {
+    const dz = o.z - r.z; if (dz < 0.5) continue;
+    if (o.type === 2) { if (dz < Math.max(2.2, r.v * 0.3) && Math.abs(o.x - r.x) < o.s / 2 + 1) inp.jump = true; continue; }
+    if (o.type === 3) { const t = (r.x - o.x) / o.hx; if (Math.abs(t) > 1.05) continue; const dc = o.z + o.hz * t - r.z; if (dc < r.v * 0.3 + 0.6 && dc > 2.6) inp.jump = true; continue; }
+    if (dz > 24) continue; const miss = o.x - (r.x + tan * dz);
+    if (Math.abs(miss) < o.r + 2) { steer = miss > 0 ? -1 : 1; break; }
+  }
+  inp.steer = steer;
+}
+
+// ============================== 声音：板刃的「嘶」、风、雪崩的轰鸣、极光与日出的长音 ==============================
+// 简单音效走 PL.tone / PL.noise；这几条持续音自己建 AudioContext（首次输入后才建，跟随静音和暂停）。
+const AU = {
+  ctx: null,
+  init() {
+    if (this.ctx) return;
+    try {
+      const c = this.ctx = new (window.AudioContext || window.webkitAudioContext)(); this.master = c.createGain(); this.master.gain.value = 0; this.master.connect(c.destination);
+      const n = c.sampleRate * 2, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      const mk = (type, f, q) => { const s = c.createBufferSource(); s.buffer = b; s.loop = true; const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const g = c.createGain(); g.gain.value = 0; s.connect(fl); fl.connect(g); g.connect(this.master); s.start(); return { fl, g }; };
+      this.carve = mk('bandpass', 2400, 0.8); this.wind = mk('lowpass', 400, 0.4); this.rumble = mk('lowpass', 90, 0.7);
+      this.pad = c.createGain(); this.pad.gain.value = 0; this.pad.connect(this.master);
+      for (const f of [196, 293.66, 392, 587.33]) { const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f; const g = c.createGain(); g.gain.value = 0.25; o.connect(g); g.connect(this.pad); o.start(); }
+    } catch (_) { this.ctx = null; }
+  },
+  update() {
+    const c = this.ctx; if (!c || !S.r) return; const t = c.currentTime, r = S.r, on = !PL.muted && !S.panel && (S.phase === 'play' || S.phase === 'ending' || S.phase === 'title');
+    this.master.gain.setTargetAtTime(on ? (S.phase === 'title' ? 0.5 : 1) : 0, t, 0.06);
+    const st = W.stages[stageIdx(r.z)], ae = Math.abs(r.edge), sp = Math.min(1, r.v / 22), gnd = r.air || r.crash > 0 ? 0 : 1, quiet = st.wind !== undefined ? st.wind : 1;
+    this.carve.g.gain.setTargetAtTime(gnd * (Math.pow(ae, 1.3) * sp * 0.2 + r.brk * sp * 0.26 + sp * 0.015), t, 0.04);
+    this.carve.fl.frequency.setTargetAtTime(1500 + r.v * 70 + ae * 900 - r.brk * 600, t, 0.05);
+    this.wind.g.gain.setTargetAtTime((sp * sp * 0.1 + (r.air ? 0.03 : 0)) * quiet + (st.ava ? 0.04 : 0), t, 0.12);
+    this.wind.fl.frequency.setTargetAtTime(260 + r.v * 26, t, 0.1);
+    const A = S.ava, gap = A.on ? r.z - A.z : 999; this.rumble.g.gain.setTargetAtTime(A.on ? (1 - A.fade) * clamp(1.2 - gap / 160, 0.15, 1) * 0.5 : 0, t, 0.2);
+    const padK = Math.max(SKY.aurora, S.phase === 'ending' ? 1 : st.id === 'ridge' ? smooth(0.55, 0.9, (r.z - st._O) / st.len) : 0);
+    this.pad.gain.setTargetAtTime(padK * 0.022, t, 0.8);
+  },
+};
+PL.onMute(() => AU.update()); PL.onPause((open) => { S.panel = open; if (open && S.phase === 'play') togglePause(); });
+
+// ============================== 渲染器 ==============================
+const glc = document.getElementById('gl'), ui = document.getElementById('ui'), wrap = document.getElementById('wrap'), g2 = ui.getContext('2d');
+glc.width = RW; glc.height = RH;
+const gl = DEBUG_TOP ? null : glc.getContext('webgl2', { antialias: false, alpha: false, depth: false, powerPreference: 'high-performance' });
+let glFail = !DEBUG_TOP && !gl;
+const SKY = JSON.parse(JSON.stringify(SKIES.dusk));
+function mixSky(a, b, t) { for (const k in a) { const x = a[k], y = b[k]; if (typeof x === 'number') SKY[k] = lerp(x, y, t); else for (let i = 0; i < 3; i++) SKY[k][i] = lerp(x[i], y[i], t); } const s = SKY.sun, l = Math.hypot(s[0], s[1], s[2]); s[0] /= l; s[1] /= l; s[2] /= l; }
+// —— 矩阵（列主序；只给滑手的方块用）——
+const MP = []; let mpi = 0;
+function M4(src) { const m = MP[mpi] || (MP[mpi] = new Float32Array(16)); mpi++; if (src) m.set(src); else { m.fill(0); m[0] = m[5] = m[10] = m[15] = 1; } return m; }
+function mT(m, x, y, z) { for (let r = 0; r < 3; r++) m[12 + r] += m[r] * x + m[4 + r] * y + m[8 + r] * z; return m; }
+function mRot(m, a, i, j, sg) { const c = Math.cos(a), s = Math.sin(a) * sg; for (let r = 0; r < 3; r++) { const p = m[i * 4 + r], q = m[j * 4 + r]; m[i * 4 + r] = p * c - q * s; m[j * 4 + r] = p * s + q * c; } return m; }
+const mRY = (m, a) => mRot(m, a, 0, 2, 1);   // +z 转向 +x
+const mRX = (m, a) => mRot(m, a, 1, 2, -1);  // +z 压向 -y（板头朝下）
+const mRZ = (m, a) => mRot(m, a, 0, 1, 1);   // +y 倒向 +x
+
+const VS_WORLD = `#version 300 es
+layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNor; layout(location=2) in vec4 aCol;
+layout(location=3) in vec4 iPos; layout(location=4) in vec4 iRot;
+uniform mat4 uVP; uniform vec2 uSnap; uniform float uYOff;
+flat out vec3 vNor; flat out vec4 vCol; out vec3 vW;
+void main(){ float c=cos(iRot.x), s=sin(iRot.x);
+  vec3 p=aPos*vec3(iPos.w,iPos.w*iRot.y,iPos.w*iRot.w); p=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z)+iPos.xyz; p.y+=uYOff;
+  vNor=vec3(c*aNor.x+s*aNor.z,aNor.y,-s*aNor.x+c*aNor.z); vCol=vec4(aCol.rgb*iRot.z,aCol.a); vW=p;
+  vec4 q=uVP*vec4(p,1.); if(q.w>0.01) q.xy=floor(q.xy/q.w*uSnap+.5)/uSnap*q.w; gl_Position=q; }`;
+const FS_WORLD = `#version 300 es
+precision mediump float;
+flat in vec3 vNor; flat in vec4 vCol; in vec3 vW;
+uniform vec3 uCam,uSun,uSunCol,uAmb,uFog,uFogSun,uLampPos,uLampDir; uniform float uFogD,uLamp,uNK;
+out vec4 o;
+void main(){ vec3 n=normalize(vNor); float d=max(dot(normalize(n*vec3(uNK,1.,uNK)),uSun),0.);
+  vec3 lit=vCol.rgb*(uAmb*(.62+.38*n.y)+uSunCol*d);
+  vec3 tp=vW-uLampPos; float dl=length(tp); float cone=smoothstep(.80,.93,dot(tp/dl,uLampDir));
+  lit+=vCol.rgb*vec3(1.,.82,.55)*uLamp*cone*(.25+.75*max(dot(n,-tp/dl),0.))/(1.+dl*dl*.0022);
+  lit=mix(lit,vCol.rgb*1.5,vCol.a);
+  vec3 v=vW-uCam; float dist=length(v); float f=1.-exp(-pow(dist*uFogD,2.));
+  vec3 fc=mix(uFog,uFogSun,pow(max(dot(v/dist,uSun),0.),5.));
+  o=vec4(mix(lit,fc,f*(1.-vCol.a*.55)),1.); }`;
+const VS_FULL = `#version 300 es
+out vec2 vP; void main(){ vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2))*2.-1.; vP=p; gl_Position=vec4(p,0.,1.); }`;
+const FS_SKY = `#version 300 es
+precision highp float;
+in vec2 vP; uniform vec3 uR,uU,uF,uZen,uMid,uHor,uSun,uSunCol,uDisc,uMtn,uFog; uniform float uTan,uAsp,uDiscCos,uGlow,uStars,uAurora,uT;
+out vec4 o;
+float h1(float n){return fract(sin(n*127.1)*43758.5453);}
+float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h1(i),h1(i+1.),f);}
+void main(){ vec3 d=normalize(uF+uR*vP.x*uTan*uAsp+uU*vP.y*uTan); float h=d.y;
+  vec3 c=h>0.?mix(mix(uHor,uMid,smoothstep(0.,.22,h)),uZen,smoothstep(.12,.75,h)):uHor;
+  float sd=dot(d,uSun);
+  c+=uSunCol*(pow(max(sd,0.),10.)*.5+pow(max(sd,0.),90.)*.9)*uGlow;
+  vec3 g=floor(d*110.); float st=fract(sin(dot(g,vec3(12.9898,78.233,37.719)))*43758.5453);
+  c+=vec3(.9,.92,1.)*step(.9972,st)*uStars*smoothstep(.04,.3,h)*(.5+.5*fract(st*91.7));
+  float az=atan(d.x,d.z);
+  if(uAurora>0.&&h>.06){ float w=az*3.+sin(az*7.+uT*.21)*.6; float cur=.34+.10*sin(w+uT*.13)+.05*sin(w*2.3-uT*.2);
+    float band=exp(-pow((h-cur)/.12,2.))*(.55+.45*sin(az*46.+sin(uT*.5+az*9.)*2.));
+    float b2=exp(-pow((h-cur-.16)/.2,2.))*.5;
+    c+=(vec3(.25,1.,.55)*band+vec3(.6,.3,.95)*b2*(.6+.4*sin(az*31.-uT*.3)))*uAurora*.8; }
+  c=mix(c,uDisc,smoothstep(uDiscCos,uDiscCos+.0006,sd));
+  float r1=.035+.06*n1(az*3.1+5.)+.025*n1(az*11.+2.), r2=.012+.045*n1(az*5.3+40.)+.02*n1(az*17.);
+  if(h<r1) c=mix(uMtn,uHor,.62);
+  if(h<r2) c=mix(uMtn,uHor,.34);
+  c=mix(c,mix(uFog,c,.25),smoothstep(.03,-.03,h));
+  o=vec4(c,1.); }`;
+const FS_POST = `#version 300 es
+precision mediump float;
+uniform sampler2D uTex; uniform float uLv,uDither,uFlash; out vec4 o;
+const int B[16]=int[16](0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5);
+void main(){ ivec2 p=ivec2(gl_FragCoord.xy); vec3 c=texelFetch(uTex,p,0).rgb;
+  vec2 uv=gl_FragCoord.xy/vec2(textureSize(uTex,0))-.5; c*=1.-dot(uv,uv)*.55; c+=uFlash;
+  float d=((float(B[(p.x&3)+((p.y&3)<<2)])+.5)/16.-.5)*uDither;
+  c=floor(c*uLv+d+.5)/uLv; o=vec4(c,1.); }`;
+const VS_PART = `#version 300 es
+layout(location=0) in vec2 aC; layout(location=1) in vec4 iP; layout(location=2) in vec4 iC;
+uniform mat4 uVP; uniform vec3 uPx; uniform vec2 uInv; out vec2 vC; out vec4 vCol;
+void main(){ vC=aC; vCol=iC; vec4 q=uVP*vec4(iP.xyz,1.);
+  float px=clamp(iP.w*uPx.x/max(q.w,.1),uPx.y,uPx.z);   // 屏幕上的半边长（渲染目标像素）：雪沫限制在 1–3 像素，近处不会糊成大方块
+  q.xy+=aC*px*uInv*q.w; gl_Position=q; }`;
+const VS_CLOUD = `#version 300 es
+layout(location=0) in vec2 aC; uniform mat4 uVP; uniform vec3 uC; uniform float uR; out vec3 vW;
+void main(){ vec3 p=vec3(uC.x+aC.x*uR,uC.y,uC.z+aC.y*uR); vW=p; gl_Position=uVP*vec4(p,1.); }`;
+const FS_CLOUD = `#version 300 es
+precision highp float; in vec3 vW; uniform vec3 uCam,uCol,uLit,uSun; uniform float uA,uR,uT,uS; out vec4 o;
+float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+void main(){ vec2 q=vW.xz*uS+vec2(uT*.012,uT*.005); float c=n2(q)*.55+n2(q*2.6)*.3+n2(q*6.8)*.15;
+  vec3 v=vW-uCam; float edge=1.-smoothstep(uR*.5,uR,length(vW.xz-uCam.xz));
+  float a=uA*(.55+.45*smoothstep(.3,.7,c))*edge; float s=pow(max(dot(normalize(v),uSun),0.),5.);
+  vec3 col=mix(uCol,uLit,smoothstep(.35,.85,c))+uLit*s*.45; o=vec4(col*a,a); }`;
+const FS_PART = `#version 300 es
+precision mediump float; in vec2 vC; in vec4 vCol; uniform float uSoft; out vec4 o;
+void main(){ float a=vCol.a; if(uSoft>0.){ float r=length(vC); a*=pow(max(1.-r,0.),1.6); } o=vec4(vCol.rgb*a,a); }`;
+const VS_TRAIL = `#version 300 es
+layout(location=0) in vec3 aC; layout(location=1) in vec3 aS; layout(location=2) in float aG;
+uniform mat4 uVP; uniform vec3 uEye; uniform float uW,uLift,uPxW; out float vG; out vec3 vW;
+// 宽度：近处按世界尺寸（uW 倍），远处至少保持 uPxW（每米距离对应的半宽）——结局在几公里外看，线也不会细到消失
+void main(){ float L=max(length(aS),1e-4), d=length(aC-uEye); vec3 p=aC+aS*max(uW,uPxW*d/L); p.y+=uLift+uPxW*d*.6; vW=p; vG=aG; gl_Position=uVP*vec4(p,1.); }`;
+const FS_TRAIL = `#version 300 es
+precision mediump float; in float vG; in vec3 vW;
+uniform vec3 uCam,uGroove,uGoldCol,uFog; uniform float uFogD,uGoldZ,uAlpha; out vec4 o;
+void main(){ float f=1.-exp(-pow(length(vW-uCam)*uFogD,2.)); float lit=step(vW.z,uGoldZ), head=exp(-pow((uGoldZ-vW.z)/90.,2.))*lit;
+  vec3 c=mix(mix(uGroove,uGoldCol,vG*.8),uFog,f); float a=uAlpha*(1.-f*.7);
+  c=mix(c,uGoldCol,lit)+vec3(1.,.95,.8)*head*.7; a=mix(a,1.,lit); o=vec4(c*a,a); }`;
+
+let R3 = null;
+function initRenderer() {
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error('着色器编译失败：' + gl.getShaderInfoLog(s)); return s; };
+  const prog = (vs, fs) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('着色器链接失败：' + gl.getProgramInfoLog(p)); p.u = {}; return p; };
+  const U = (p, n) => (n in p.u ? p.u[n] : (p.u[n] = gl.getUniformLocation(p, n)));
+  const pWorld = prog(VS_WORLD, FS_WORLD), pSky = prog(VS_FULL, FS_SKY), pPost = prog(VS_FULL, FS_POST), pPart = prog(VS_PART, FS_PART), pTrail = prog(VS_TRAIL, FS_TRAIL), pCloud = prog(VS_CLOUD, FS_CLOUD);
+  // 低分辨率渲染目标
+  const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, RW, RH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  const rb = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, rb); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, RW, RH);
+  const fbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rb);
+  const emptyVao = gl.createVertexArray();
+  gl.vertexAttrib4f(3, 0, 0, 0, 1); gl.vertexAttrib4f(4, 0, 1, 1, 1);          // 非实例化绘制时的默认实例属性
+
+  // —— 网格工具：顶点 = 位置 3 + 法线 3 + 颜色 4（a = 自发光）——
+  const worldVao = (buf) => { const v = gl.createVertexArray(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, buf); for (let i = 0; i < 3; i++) gl.enableVertexAttribArray(i); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 40, 0); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 40, 12); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 40, 24); return v; };
+  function MB() {                                                                 // 静态网格构造器
+    const a = [];
+    const tri = (p, q, r, col, hint) => { let nx = (q[1] - p[1]) * (r[2] - p[2]) - (q[2] - p[2]) * (r[1] - p[1]), ny = (q[2] - p[2]) * (r[0] - p[0]) - (q[0] - p[0]) * (r[2] - p[2]), nz = (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
+      const cx = (p[0] + q[0] + r[0]) / 3 - hint[0], cy = (p[1] + q[1] + r[1]) / 3 - hint[1], cz = (p[2] + q[2] + r[2]) / 3 - hint[2]; if (nx * cx + ny * cy + nz * cz < 0) { nx = -nx; ny = -ny; nz = -nz; }
+      const c = typeof col === 'function' ? col(nx, ny, nz) : col; for (const v of [p, q, r]) a.push(v[0], v[1], v[2], nx, ny, nz, c[0], c[1], c[2], c[3] || 0); };
+    const quad = (p, q, r, s, col, hint) => { tri(p, q, r, col, hint); tri(p, r, s, col, hint); };
+    const box = (cx, cy, cz, sx, sy, sz, col, top) => { const x0 = cx - sx / 2, x1 = cx + sx / 2, y0 = cy - sy / 2, y1 = cy + sy / 2, z0 = cz - sz / 2, z1 = cz + sz / 2, h = [cx, cy, cz];
+      quad([x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], col, h); quad([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], col, h);
+      quad([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], col, h); quad([x1, y0, z0], [x1, y0, z1], [x1, y1, z1], [x1, y1, z0], col, h);
+      quad([x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1], top || col, h); quad([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], col, h); };
+    return { a, tri, quad, box };
+  }
+  const SNOW = [0.93, 0.95, 1.0], PINE = [0.09, 0.2, 0.19], BARK = [0.2, 0.12, 0.09], ROCK = [0.3, 0.29, 0.37], WOOD = [0.27, 0.15, 0.09], ORANGE = [0.98, 0.45, 0.004], GOLD = [1, 0.76, 0.1], CREAM = [1, 0.97, 0.93];
+  function meshTree() {                                                           // 单位高度 1；三层锥，上半积雪
+    const m = MB(); m.box(0, 0.09, 0, 0.05, 0.2, 0.05, BARK);
+    const tiers = [[0.14, 0.56, 0.27, 0], [0.38, 0.8, 0.2, 0.6], [0.62, 1.0, 0.13, 1.2]];
+    for (const [y0, y1, rad, ph] of tiers) { const N = 5, ym = lerp(y0, y1, 0.42), rm = rad * 0.58, hint = [0, (y0 + y1) / 2, 0];
+      for (let i = 0; i < N; i++) { const a0 = ph + i / N * 6.2832, a1 = ph + (i + 1) / N * 6.2832, c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+        m.quad([c0 * rad, y0, s0 * rad], [c1 * rad, y0, s1 * rad], [c1 * rm, ym, s1 * rm], [c0 * rm, ym, s0 * rm], i % 2 ? PINE : [0.07, 0.17, 0.17], hint);
+        m.tri([c0 * rm, ym, s0 * rm], [c1 * rm, ym, s1 * rm], [0, y1, 0], i % 2 ? SNOW : [0.86, 0.89, 0.97], hint);
+        m.tri([0, y0 + 0.02, 0], [c0 * rad, y0, s0 * rad], [c1 * rad, y0, s1 * rad], [0.05, 0.11, 0.12], [0, y0 + 1, 0]); } }
+    return m.a;
+  }
+  function meshRock() {                                                           // 抖动过的八面体细分；朝上的面积雪
+    const m = MB(), rnd = PL.rng(77), P = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], F = [[0, 2, 4], [4, 2, 1], [1, 2, 5], [5, 2, 0], [4, 3, 0], [1, 3, 4], [5, 3, 1], [0, 3, 5]], cache = {};
+    const jit = (v) => { const k = v.map((x) => x.toFixed(3)).join(); if (!cache[k]) { const l = Math.hypot(v[0], v[1], v[2]), s = (0.78 + rnd() * 0.44) / l; cache[k] = [v[0] * s, v[1] * s * 0.72 + 0.25, v[2] * s]; } return cache[k]; };
+    const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], col = (nx, ny) => (ny > 0.5 ? SNOW : ny > 0.1 ? ROCK : [0.2, 0.19, 0.27]);
+    for (const f of F) { const a = P[f[0]], b = P[f[1]], c = P[f[2]], ab = mid(a, b), bc = mid(b, c), ca = mid(c, a);
+      for (const t of [[a, ab, ca], [ab, b, bc], [ca, bc, c], [ab, bc, ca]]) m.tri(jit(t[0]), jit(t[1]), jit(t[2]), col, [0, 0.2, 0]); }
+    return m.a;
+  }
+  function meshLog() { const m = MB(); m.box(0, 0.3, 0, 1, 0.62, 0.62, WOOD, SNOW); m.box(0.28, 0.62, 0.1, 0.035, 0.5, 0.06, BARK); return m.a; }   // 单位长度 1（实例按长度整体缩放，再用高度比 / 进深比 = 1/长度 把粗细压回 0.62 米）
+  function meshCabin() {                                                          // 米为单位；窗是暖橙自发光
+    const m = MB(), W = [1, 0.6, 0.16, 1], D = [0.16, 0.09, 0.06];
+    m.box(0, 1.5, 0, 6.4, 3, 5, WOOD); m.box(0, 0.2, 0, 6.8, 0.4, 5.4, [0.2, 0.19, 0.25]);
+    const hint = [0, 3.2, 0], e = 3.7, zz = 3.0, yr = 2.9, yt = 5.0;
+    m.quad([-e, yr, -zz], [0, yt, -zz], [0, yt, zz], [-e, yr, zz], SNOW, hint); m.quad([e, yr, -zz], [0, yt, -zz], [0, yt, zz], [e, yr, zz], [0.86, 0.89, 0.97], hint);
+    m.tri([-3.2, 3, -2.5], [3.2, 3, -2.5], [0, 4.8, -2.5], D, [0, 3.5, 0]); m.tri([-3.2, 3, 2.5], [3.2, 3, 2.5], [0, 4.8, 2.5], D, [0, 3.5, 0]);
+    for (const sz of SIDES) { const z = sz * 2.52, h = [0, 1.5, 0];
+      m.quad([-2.3, 1.2, z], [-1.2, 1.2, z], [-1.2, 2.2, z], [-2.3, 2.2, z], W, h); m.quad([1.2, 1.2, z], [2.3, 1.2, z], [2.3, 2.2, z], [1.2, 2.2, z], W, h); m.quad([-0.5, 0.4, z], [0.5, 0.4, z], [0.5, 2.1, z], [-0.5, 2.1, z], sz < 0 ? D : W, h); }
+    for (const sx of SIDES) { const x = sx * 3.22; m.quad([x, 1.2, -1.1], [x, 1.2, 1.1], [x, 2.2, 1.1], [x, 2.2, -1.1], W, [0, 1.5, 0]); }
+    m.box(1.7, 4.6, -1, 0.7, 1.6, 0.7, [0.24, 0.2, 0.22], SNOW);
+    return m.a;
+  }
+  function meshGate() {                                                           // 两根杆 + 橙色三角旗，门宽 9 米
+    const m = MB();
+    for (const sx of SIDES) { const x = sx * 4.5; m.box(x, 1.7, 0, 0.16, 3.4, 0.16, [0.16, 0.12, 0.14]); m.tri([x, 3.3, 0], [x, 2.3, 0], [x - sx * 1.5, 2.8, 0.05], ORANGE, [x, 2.8, -1]); m.tri([x, 3.3, 0], [x, 2.3, 0], [x - sx * 1.5, 2.8, -0.05], ORANGE, [x, 2.8, 1]); m.box(x, 0.12, 0, 0.7, 0.24, 0.7, SNOW); }
+    return m.a;
+  }
+  function makeProp(verts, cap) {                                                 // 实例化物件：实例 = (x, y, z, 缩放) + (绕 y 旋转, 高度比, 明暗, 进深比)
+    const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
+    const vao = worldVao(vb), ib = gl.createBuffer(), data = new Float32Array(cap * 8); gl.bindBuffer(gl.ARRAY_BUFFER, ib); gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(3); gl.enableVertexAttribArray(4); gl.vertexAttribPointer(3, 4, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(4, 4, gl.FLOAT, false, 32, 16); gl.vertexAttribDivisor(3, 1); gl.vertexAttribDivisor(4, 1);
+    return { vao, ib, data, cap, n: verts.length / 10, count: 0,
+      clear() { this.count = 0; }, add(x, y, z, s, rot, sy, tint, sz) { if (this.count >= cap) return; const o = this.count++ * 8; data[o] = x; data[o + 1] = y; data[o + 2] = z; data[o + 3] = s; data[o + 4] = rot; data[o + 5] = sy; data[o + 6] = tint; data[o + 7] = sz || 1; },
+      upload() { gl.bindBuffer(gl.ARRAY_BUFFER, ib); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, this.count * 8); },
+      draw() { if (!this.count) return; gl.bindVertexArray(vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, this.n, this.count); } };
+  }
+  const props = { tree: makeProp(meshTree(), 9000), rock: makeProp(meshRock(), 1600), log: makeProp(meshLog(), 64), cabin: makeProp(meshCabin(), 16), gate: makeProp(meshGate(), 32), rockFx: makeProp(meshRock(), 16) };
+
+  // —— 环形缓冲的地形网格 ——
+  const NU = (2 * XU) / CELL, NS = 9, COLS = NU + NS * 2, ROWS = 92, BACK = 12, RV = COLS * 60;
+  const colX = new Float32Array(COLS + 1); for (let i = 0; i <= COLS; i++) { const j = i - NS - NU / 2, a = Math.abs(j) - NU / 2; colX[i] = a <= 0 ? j * CELL : Math.sign(j) * (XU + CELL * (a + a * a * 0.85)); }
+  const terBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, terBuf); gl.bufferData(gl.ARRAY_BUFFER, ROWS * RV * 4, gl.DYNAMIC_DRAW);
+  const terVao = worldVao(terBuf), rowK = new Int32Array(ROWS).fill(-99999), rowData = new Float32Array(RV), hA = new Float32Array(COLS + 1), hB = new Float32Array(COLS + 1);
+  function terrCol(ny, x, z, out) { const j = hash2(Math.floor(x * 2), Math.floor(z * 2), 5) * 0.1 - 0.05, sf = W.sb.size ? surf(x, z) : 0;
+    if (sf === 2) { out[0] = 0.03 + j * 0.3; out[1] = 0.08 + j * 0.3; out[2] = 0.24 + j; return; }                    // 冰裂缝：深蓝的口子
+    if (sf === 3) { out[0] = 0.62 + j; out[1] = 0.86 + j; out[2] = 1.0; return; }                                    // 冰唇
+    if (ny < 0.62 + j * 2) { out[0] = 0.33 + j; out[1] = 0.31 + j; out[2] = 0.4 + j; }
+    else if (sf === 1) { out[0] = 0.6 + j; out[1] = 0.8 + j; out[2] = 0.97; }                                      // 蓝冰
+    else { out[0] = 0.92 + j; out[1] = 0.94 + j; out[2] = 1.0; } }
+  const tc = [0, 0, 0];
+  // 写一个三角面（朝上的法线 + 面色）到 arr 的 o 处，返回新的 o
+  function terTri(arr, o, ax, ay, az, bx, by, bz, cx, cy, cz) {
+    let nx = (by - ay) * (cz - az) - (bz - az) * (cy - ay), ny = (bz - az) * (cx - ax) - (bx - ax) * (cz - az), nz = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax); const l = Math.hypot(nx, ny, nz); nx /= l; ny /= l; nz /= l; if (ny < 0) { nx = -nx; ny = -ny; nz = -nz; }
+    terrCol(ny, (ax + bx + cx) / 3, (az + bz + cz) / 3, tc);
+    arr[o] = ax; arr[o + 1] = ay; arr[o + 2] = az; arr[o + 10] = bx; arr[o + 11] = by; arr[o + 12] = bz; arr[o + 20] = cx; arr[o + 21] = cy; arr[o + 22] = cz;
+    for (let k = 0; k < 3; k++) { const q = o + k * 10; arr[q + 3] = nx; arr[q + 4] = ny; arr[q + 5] = nz; arr[q + 6] = tc[0]; arr[q + 7] = tc[1]; arr[q + 8] = tc[2]; arr[q + 9] = 0; }
+    return o + 30;
+  }
+  function buildRow(k) {
+    const z0 = k * CELL, z1 = z0 + CELL; for (let i = 0; i <= COLS; i++) { hA[i] = H(colX[i], z0); hB[i] = H(colX[i], z1); }
+    let o = 0; for (let i = 0; i < COLS; i++) { const x0 = colX[i], x1 = colX[i + 1];
+      o = terTri(rowData, o, x0, hA[i], z0, x1, hA[i + 1], z0, x1, hB[i + 1], z1); o = terTri(rowData, o, x0, hA[i], z0, x0, hB[i], z1, x1, hB[i + 1], z1); }
+    const slot = ((k % ROWS) + ROWS) % ROWS; rowK[slot] = k; gl.bindBuffer(gl.ARRAY_BUFFER, terBuf); gl.bufferSubData(gl.ARRAY_BUFFER, slot * RV * 4, rowData);
+  }
+  function updateRing(z, budget) { const k0 = Math.floor(z / CELL) - BACK; for (let k = k0; k < k0 + ROWS && budget > 0; k++) { const slot = ((k % ROWS) + ROWS) % ROWS; if (rowK[slot] !== k) { buildRow(k); budget--; } } }
+
+  // —— 全山粗网格（结局镜头用；主线世界建一次）：中间密、两侧越往外越粗 ——
+  let ovVao = null, ovN = 0, ovBuf = gl.createBuffer();
+  function buildOverview() {
+    const C = 20, xs = []; for (let i = -40; i <= 40; i++) { const a = Math.abs(i); xs.push(Math.sign(i) * (a <= 12 ? a * 12 : 144 + (a - 12) * 28 + (a - 12) * (a - 12) * 2.6)); }
+    const cols = xs.length - 1, za = -896, zb = W.end + 700, rows = Math.ceil((zb - za) / C), arr = new Float32Array(rows * cols * 60); let o = 0, pa = xs.map((x) => H(x, za));
+    for (let r = 0; r < rows; r++) { const z0 = za + r * C, z1 = z0 + C, pb = xs.map((x) => H(x, z1));
+      for (let i = 0; i < cols; i++) { o = terTri(arr, o, xs[i], pa[i], z0, xs[i + 1], pa[i + 1], z0, xs[i + 1], pb[i + 1], z1); o = terTri(arr, o, xs[i], pa[i], z0, xs[i], pb[i], z1, xs[i + 1], pb[i + 1], z1); } pa = pb; }
+    const F = W.floor, X0 = xs[0], X1 = xs[cols], B = 30000;                       // 谷底雪原：网格外再铺一圈大平面，镜头拉多远都不露边
+    const fl = new Float32Array(8 * 60); let q = 0; const fq = (ax, az, bx, bz) => { q = terTri(fl, q, ax, F, az, bx, F, az, bx, F, bz); q = terTri(fl, q, ax, F, az, ax, F, bz, bx, F, bz); };
+    fq(-B, za - B, X0, zb + B); fq(X1, za - B, B, zb + B); fq(X0, za - B, X1, za); fq(X0, zb, X1, zb + B);
+    const all = new Float32Array(o + q); all.set(arr.subarray(0, o)); all.set(fl.subarray(0, q), o);
+    gl.bindBuffer(gl.ARRAY_BUFFER, ovBuf); gl.bufferData(gl.ARRAY_BUFFER, all, gl.STATIC_DRAW); if (!ovVao) ovVao = worldVao(ovBuf); ovN = all.length / 10;
+  }
+
+  // —— 物件实例：玩家所在块变了才重建 ——
+  let propCi = -9999, propAll = false;
+  function fillProps(c0, c1) {
+    props.tree.clear(); props.rock.clear(); props.log.clear();
+    for (let c = c0; c <= c1; c++) for (const o of getChunk(c)) {
+      if (o.type === 0) props.tree.add(o.x, o.y, o.z, o.s, o.rot, 0.85 + (o.rot % 1) * 0.4, 0.85 + (o.rot * 7 % 1) * 0.3);
+      else if (o.type === 1) props.rock.add(o.x, o.y, o.z, o.s, o.rot, 1, 1);
+      else props.log.add(o.x, o.y, o.z, o.s, o.rot, 1 / o.s, 1, 1 / o.s);
+    }
+    props.tree.upload(); props.rock.upload(); props.log.upload();
+  }
+  function fillBeacons() {
+    props.cabin.clear(); props.gate.clear();
+    for (const st of W.stages) { for (const b of st.gates) props.gate.add(b.x, H(b.x, b.z), b.z, 1, 0, 1, 1); if (st.cabin) props.cabin.add(st.cabin.x, H(st.cabin.x, st.cabin.z) - 0.2, st.cabin.z, 1, 0.25, 1, 1);
+      for (const v of st.village) props.cabin.add(v[0], H(v[0], v[1]) - 0.2, v[1], 0.8, v[2], 1, 0.9); }
+    props.cabin.upload(); props.gate.upload(); }
+
+  // —— 动态方块批（滑手、灯）——
+  const BCAP = 96, bData = new Float32Array(BCAP * 360), bBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bBuf); gl.bufferData(gl.ARRAY_BUFFER, bData.byteLength, gl.DYNAMIC_DRAW);
+  const bVao = worldVao(bBuf); let bN = 0; const cs = new Float32Array(24), FACES = [[1, 3, 7, 5, 0, 1], [0, 4, 6, 2, 0, -1], [2, 6, 7, 3, 1, 1], [0, 1, 5, 4, 1, -1], [4, 5, 7, 6, 2, 1], [0, 2, 3, 1, 2, -1]], FIDX = [0, 1, 2, 0, 2, 3];
+  function pushBox(m, sx, sy, sz, col, e) {
+    if (bN >= BCAP) return;
+    for (let i = 0; i < 8; i++) { const x = (i & 1 ? 0.5 : -0.5) * sx, y = (i & 2 ? 0.5 : -0.5) * sy, z = (i & 4 ? 0.5 : -0.5) * sz; cs[i * 3] = m[0] * x + m[4] * y + m[8] * z + m[12]; cs[i * 3 + 1] = m[1] * x + m[5] * y + m[9] * z + m[13]; cs[i * 3 + 2] = m[2] * x + m[6] * y + m[10] * z + m[14]; }
+    let o = bN++ * 360;
+    for (const f of FACES) { const nx = m[f[4] * 4] * f[5], ny = m[f[4] * 4 + 1] * f[5], nz = m[f[4] * 4 + 2] * f[5];
+      for (let q = 0; q < 6; q++) { const ci = f[FIDX[q]]; bData[o] = cs[ci * 3]; bData[o + 1] = cs[ci * 3 + 1]; bData[o + 2] = cs[ci * 3 + 2]; bData[o + 3] = nx; bData[o + 4] = ny; bData[o + 5] = nz; bData[o + 6] = col[0]; bData[o + 7] = col[1]; bData[o + 8] = col[2]; bData[o + 9] = e || 0; o += 10; } }
+  }
+  const NAVY = [0.12, 0.11, 0.2], BOARD = [1, 0.76, 0.1], SKIN = [0.95, 0.72, 0.56];
+  function drawRider() {
+    const r = S.r, K = 1.45, t = S.t;                                             // K：整体放大一点，低分辨率下读得清
+    const base = M4(); mT(base, r.x, r.y + 0.02, r.z); mRY(base, r.th + r.visYaw);
+    if (r.crash > 0) { mT(base, 0, 0.7, 0); mRX(base, r.tumble); mT(base, 0, -0.5, 0); } else mRX(base, r.air ? clamp(-r.vy * 0.03, -0.35, 0.35) : r.slopeP);
+    const lean = r.edge * 0.62 + Math.sin(t * 30) * r.stumble * 0.25, crouch = clamp(0.2 + Math.abs(r.edge) * 0.3 + r.tuck * 0.6 + r.squash * 0.8 + (r.air ? 0.3 : 0) + r.brk * 0.3, 0, 1);
+    const bd = M4(base); mRZ(bd, lean * 0.6); mRY(bd, r.brk * 1.1);  // 刹车时板子横过来
+    const b0 = M4(bd); mT(b0, 0, 0.05 * K, 0); pushBox(b0, 0.3 * K, 0.06 * K, 1.56 * K, BOARD, 0.25);
+    const b1 = M4(bd); mT(b1, 0, 0.09 * K, 0.7 * K); pushBox(b1, 0.3 * K, 0.05 * K, 0.2 * K, ORANGE, 0.2);
+    const root = M4(bd); mRZ(root, lean * 0.35);
+    const legH = 0.5 * (1 - 0.42 * crouch) * K;
+    for (const s of SIDES) { const l = M4(root); mT(l, 0, 0.08 * K + legH / 2, s * 0.36 * K); mRX(l, s * (0.3 + 0.3 * crouch)); pushBox(l, 0.2 * K, legH * 1.1, 0.22 * K, NAVY); }
+    const hip = 0.08 * K + legH, tor = M4(root); mT(tor, 0, hip, 0); mRY(tor, -1.05 - r.brk * 0.3); mRX(tor, 0.2 + 0.6 * crouch);
+    const tb = M4(tor); mT(tb, 0, 0.27 * K, 0); pushBox(tb, 0.42 * K, 0.54 * K, 0.32 * K, ORANGE, 0.5);
+    const bp = M4(tor); mT(bp, 0, 0.3 * K, -0.21 * K); pushBox(bp, 0.3 * K, 0.36 * K, 0.12 * K, NAVY, 0.1);
+    const hd = M4(tor); mT(hd, 0, 0.69 * K, 0.02); mRX(hd, -0.2 - 0.4 * crouch); pushBox(hd, 0.28 * K, 0.27 * K, 0.3 * K, CREAM, 0.4);
+    const gg = M4(hd); mT(gg, 0, 0.0, 0.15 * K); pushBox(gg, 0.25 * K, 0.09 * K, 0.04 * K, GOLD, 0.95); const gs = M4(hd); mT(gs, 0, 0.0, 0.02); pushBox(gs, 0.3 * K, 0.06 * K, 0.27 * K, NAVY);
+    const airArm = r.air ? 0.5 : 0;
+    for (const s of SIDES) { const a = M4(tor); mT(a, s * 0.27 * K, 0.5 * K, 0); mRZ(a, s * (1.0 + airArm + clamp(-s * lean * 1.1, -0.5, 1.0) - 0.5 * r.tuck)); mT(a, 0, -0.24 * K, 0); pushBox(a, 0.13 * K, 0.5 * K, 0.13 * K, ORANGE, 0.5); const h = M4(a); mT(h, 0, -0.29 * K, 0); pushBox(h, 0.14 * K, 0.12 * K, 0.14 * K, NAVY); }
+    const sp = clamp(r.v / 18, 0.15, 1);                                          // 围巾：三节，向后飘
+    for (let i = 0; i < 3; i++) { const sc = M4(root); mT(sc, 0, hip + (0.56 - (1 - sp) * i * 0.13) * K, (-0.24 - i * 0.3 * sp) * K); mRY(sc, Math.sin(t * 11 + i * 1.3) * 0.4 * sp); mRX(sc, -Math.sin(t * 8 + i) * 0.25); pushBox(sc, 0.12 * K, 0.07 * K, 0.34 * K, i ? GOLD : [1, 0.6, 0.05], 0.55); }
+  }
+  const LIT = [1, 0.72, 0.2], UNLIT = [0.3, 0.24, 0.3];
+  function drawLamps(far) {                                                       // 点亮的旗门两盏灯；小屋窗口的暖光
+    const rz = S.r.z, ek = endK();
+    for (const st of W.stages) {
+      if (!far && (st._O > rz + 900 || st._O + st.len < rz - 200)) continue;
+      for (let i = 0; i < st.gates.length; i++) { const b = st.gates[i]; if (!far && Math.abs(b.z - rz) > 700) continue; const y = H(b.x, b.z), on = S.lit[st.idx] && S.lit[st.idx][i];
+        if (far) { if (on) glow(b.x, y + 4, b.z, 26, 1, 0.62, 0.16, 0.6 * smooth(0.3, 0.8, ek)); continue; }
+        for (const sx of SIDES) { const m = M4(); mT(m, b.x + sx * 4.5, y + 3.55, b.z); pushBox(m, 0.36, 0.36, 0.36, on ? LIT : UNLIT, on ? 1 : 0); if (on) glow(b.x + sx * 4.5, y + 3.55, b.z, 2.6, 1, 0.6, 0.15, 0.55); } }
+      if (st.cabin) { const c = st.cabin, cy = H(c.x, c.z), k = far ? 5 : 1; glow(c.x, cy + 1.8, c.z, 7 * k, 1, 0.55, 0.12, far ? 0.4 : 0.5); if (S.cabins[st.idx]) glow(c.x, cy + 2, c.z, 13 * k, 1, 0.7, 0.2, far ? 0.25 : 0.35); }
+      for (const v of st.village) glow(v[0], H(v[0], v[1]) + 1.6, v[1], far ? 22 : 6, 1, 0.55, 0.14, 0.42);
+    }
+  }
+  // 雪崩：一堵翻滚的半透明雪雾墙（软边团块，普通混合）
+  const FCAP = 140, fD = new Float32Array(FCAP * 8); let fN = 0;
+  function puff(x, y, z, size, r, g, b, a) { if (fN >= FCAP) return; const o = fN++ * 8; fD[o] = x; fD[o + 1] = y; fD[o + 2] = z; fD[o + 3] = size; fD[o + 4] = r; fD[o + 5] = g; fD[o + 6] = b; fD[o + 7] = a; }
+  function drawAva() {
+    const A = S.ava; if (!A.on || A.fade >= 1 || Math.abs(A.z - CAM.eye[2]) > 500) return;
+    const ax = axisX(A.z), hw = halfWAt(A.z) + 34, al = (1 - A.fade), t = S.t;
+    for (let i = 0; i < 110; i++) { const u = hash2(i, 1, 9), v = hash2(i, 2, 9), w = hash2(i, 3, 9), x = ax + (u * 2 - 1) * hw, ph = t * (0.8 + w) + u * 20;
+      const z = A.z - v * 40 + Math.sin(ph) * 5, y = H(x, Math.max(z, A.z - 60)) + 2 + w * 28 * (0.4 + 0.6 * v) + Math.sin(ph * 0.7) * 3, c = 0.78 + w * 0.18;
+      puff(x, y, z, 9 + w * 16, c, c + 0.02, c + 0.08, 0.5 * al); }
+  }
+  // 风雪：围着镜头的一盒雪花，按时间斜着飘（无状态，不分配）
+  function flakes(pd, n0) {
+    const st = W.stages[stageIdx(S.r.z)], k = (st.snow || 0.07) * (S.phase === 'ending' ? 0 : 1); if (k <= 0) return n0;
+    const N = Math.round(k * 520), L = 46, e = CAM.eye, t = S.t, wx = st.ava ? -9 : -2.5, wy = st.ava ? -5 : -2.2, wz = st.ava ? -7 : 1;
+    const md = (v) => ((v % L) + L) % L - L / 2;
+    for (let i = 0; i < N; i++) { const o = (n0 + i) * 8; pd[o] = e[0] + md(hash2(i, 7, 3) * L + t * wx * (0.8 + hash2(i, 8, 3) * 0.4)); pd[o + 1] = e[1] + md(hash2(i, 9, 3) * L + t * wy); pd[o + 2] = e[2] + md(hash2(i, 10, 3) * L + t * wz) + 8;
+      pd[o + 3] = 0.03; pd[o + 4] = 0.95; pd[o + 5] = 0.96; pd[o + 6] = 1; pd[o + 7] = 0.55 + hash2(i, 11, 3) * 0.45; }
+    return n0 + N;
+  }
+
+  // —— 粒子（雪沫：硬边方片）与光斑（柔边、加色）——
+  const PCAP = TUNE.fx.pool, pD = new Float32Array((PCAP + 600) * 8), GCAP = 160, gD = new Float32Array(GCAP * 8); let gN = 0;
+  const quadBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1]), gl.STATIC_DRAW);
+  const mkPart = (cap) => { const vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const ib = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, ib); gl.bufferData(gl.ARRAY_BUFFER, cap * 32, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(1); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 32, 0); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 32, 16); gl.vertexAttribDivisor(1, 1); gl.vertexAttribDivisor(2, 1); return { vao, ib }; };
+  const pGL = mkPart(PCAP + 600), gGL = mkPart(GCAP), fGL = mkPart(FCAP);
+  const cloudVao = gl.createVertexArray(); gl.bindVertexArray(cloudVao); gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  function glow(x, y, z, size, r, g, b, a) { if (gN >= GCAP) return; const o = gN++ * 8; gD[o] = x; gD[o + 1] = y; gD[o + 2] = z; gD[o + 3] = size; gD[o + 4] = r; gD[o + 5] = g; gD[o + 6] = b; gD[o + 7] = a; }
+
+  // —— 线 ——
+  const tBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, tBuf); gl.bufferData(gl.ARRAY_BUFFER, TV.byteLength, gl.DYNAMIC_DRAW);
+  const tVao = gl.createVertexArray(); gl.bindVertexArray(tVao); for (let i = 0; i < 3; i++) gl.enableVertexAttribArray(i); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 28, 12); gl.vertexAttribPointer(2, 1, gl.FLOAT, false, 28, 24);
+
+  const vp = new Float32Array(16), cR = [1, 0, 0], cU = [0, 1, 0], cF = [0, 0, 1]; let tanH = 1;
+  function setCamera() {
+    const e = CAM.eye, t = CAM.tgt; let fx = t[0] - e[0], fy = t[1] - e[1], fz = t[2] - e[2], l = Math.hypot(fx, fy, fz); fx /= l; fy /= l; fz /= l;
+    let rx = fz, rz = -fx; l = Math.hypot(rx, rz) || 1; rx /= l; rz /= l;                 // right = up × fwd（up = y）
+    let ux = fy * rz, uy = fz * rx - fx * rz, uz = -fy * rx;                             // up' = fwd × right
+    const cr = Math.cos(CAM.roll), sr = Math.sin(CAM.roll), Rx = rx * cr + ux * sr, Ry = uy * sr, Rz = rz * cr + uz * sr; ux = ux * cr - rx * sr; uy = uy * cr; uz = uz * cr - rz * sr;
+    cR[0] = Rx; cR[1] = Ry; cR[2] = Rz; cU[0] = ux; cU[1] = uy; cU[2] = uz; cF[0] = fx; cF[1] = fy; cF[2] = fz;
+    tanH = Math.tan(CAM.fov * Math.PI / 360); const far = S.phase === 'ending' && S.end.t > TUNE.ending.settle, f = 1 / tanH, asp = RW / RH, n = far ? 6 : 0.4, fa = far ? 16000 : 2600, A = (fa + n) / (fa - n), B = -2 * fa * n / (fa - n), X = [Rx, Ry, Rz], Y = [ux, uy, uz], Z = [fx, fy, fz];
+    for (let c = 0; c < 3; c++) { vp[c * 4] = f / asp * X[c]; vp[c * 4 + 1] = f * Y[c]; vp[c * 4 + 2] = A * Z[c]; vp[c * 4 + 3] = Z[c]; }
+    const dx = Rx * e[0] + Ry * e[1] + Rz * e[2], dy = ux * e[0] + uy * e[1] + uz * e[2], dz = fx * e[0] + fy * e[1] + fz * e[2];
+    vp[12] = -f / asp * dx; vp[13] = -f * dy; vp[14] = -A * dz + B; vp[15] = -dz;
+  }
+  const fogSun = [0, 0, 0];
+  function render() {
+    mpi = 0; bN = 0; gN = 0; setCamera();
+    const r = S.r, ending = S.phase === 'ending', ek = endK(), overview = ending && S.end.t > TUNE.ending.settle;
+    if (!overview) updateRing(r.z, 6);
+    const ci = Math.floor(r.z / CHUNK); if (!propAll && ci !== propCi) { propCi = ci; fillProps(ci - 1, ci + (QLOW ? 5 : 7)); }
+    if (!overview || ek < 0.3) drawRider(); drawLamps(overview && ek > 0.2); fN = 0; drawAva();
+    props.rockFx.clear(); for (const k of ROCKS) if (k.on) props.rockFx.add(k.x, k.y - k.s * 0.6, k.z, k.s, k.rot, 1, 0.9); props.rockFx.upload();
+    for (let i = 0; i < 3; i++) fogSun[i] = SKY.fog[i] + SKY.sunCol[i] * SKY.glow * 0.5;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, RW, RH); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.depthMask(false);
+    // 天空
+    gl.useProgram(pSky); gl.bindVertexArray(emptyVao);
+    gl.uniform3fv(U(pSky, 'uR'), cR); gl.uniform3fv(U(pSky, 'uU'), cU); gl.uniform3fv(U(pSky, 'uF'), cF); gl.uniform1f(U(pSky, 'uTan'), tanH); gl.uniform1f(U(pSky, 'uAsp'), RW / RH);
+    gl.uniform3fv(U(pSky, 'uZen'), SKY.zen); gl.uniform3fv(U(pSky, 'uMid'), SKY.mid); gl.uniform3fv(U(pSky, 'uHor'), SKY.hor); gl.uniform3fv(U(pSky, 'uSun'), SKY.sun); gl.uniform3fv(U(pSky, 'uSunCol'), SKY.sunCol); gl.uniform3fv(U(pSky, 'uDisc'), SKY.disc); gl.uniform3fv(U(pSky, 'uMtn'), SKY.mtn); gl.uniform3fv(U(pSky, 'uFog'), SKY.fog);
+    gl.uniform1f(U(pSky, 'uDiscCos'), SKY.discCos); gl.uniform1f(U(pSky, 'uGlow'), SKY.glow); gl.uniform1f(U(pSky, 'uStars'), SKY.stars); gl.uniform1f(U(pSky, 'uAurora'), SKY.aurora); gl.uniform1f(U(pSky, 'uT'), S.t);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    // 世界
+    gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(pWorld);
+    gl.uniformMatrix4fv(U(pWorld, 'uVP'), false, vp); gl.uniform2f(U(pWorld, 'uSnap'), RW / 2, RH / 2); gl.uniform3fv(U(pWorld, 'uCam'), CAM.eye);
+    gl.uniform3fv(U(pWorld, 'uSun'), SKY.sun); gl.uniform3fv(U(pWorld, 'uSunCol'), SKY.sunCol); gl.uniform3fv(U(pWorld, 'uAmb'), SKY.amb); gl.uniform3fv(U(pWorld, 'uFog'), SKY.fog); gl.uniform3fv(U(pWorld, 'uFogSun'), fogSun); gl.uniform1f(U(pWorld, 'uFogD'), CAM.fogD);
+    gl.uniform1f(U(pWorld, 'uLamp'), SKY.lamp * 1.4); gl.uniform3f(U(pWorld, 'uLampPos'), r.x, r.y + 1.7, r.z); gl.uniform3f(U(pWorld, 'uLampDir'), Math.sin(r.th) * 0.97, -0.22, Math.cos(r.th) * 0.97);
+    gl.uniform1f(U(pWorld, 'uYOff'), 0); gl.uniform1f(U(pWorld, 'uNK'), 2.6);
+    if (overview) { gl.bindVertexArray(ovVao); gl.drawArrays(gl.TRIANGLES, 0, ovN); } else { gl.bindVertexArray(terVao); gl.drawArrays(gl.TRIANGLES, 0, ROWS * COLS * 6); }
+    gl.uniform1f(U(pWorld, 'uNK'), 1); for (const k in props) props[k].draw();
+    gl.bindVertexArray(bVao); gl.bindBuffer(gl.ARRAY_BUFFER, bBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, bData, 0, bN * 360); gl.drawArrays(gl.TRIANGLES, 0, bN * 36);
+    // 云海：山脊段在脊下 48 米铺一层，冲下终点跳台时穿过它；结局全景里山是从云海里长出来的
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    const rst = W.stages[stageIdx(r.z)]; let ca = 0, cy = 0, cr = 1800, cs = 0.004;
+    if (overview) { ca = 0.88 * smooth(0.05, 0.4, ek); cy = W.floor + 32; cr = 14000; cs = 0.0011; }
+    else if (rst.ridge && S.mode === 'main') { ca = 0.9 * smooth(rst._O - 60, rst._O + 120, r.z) * (1 - smooth(rst.ridge - 10, rst.ridge + 45, r.z)); cy = H(axisX(Math.min(r.z, rst.ridge)), Math.min(r.z, rst.ridge)) - 85; }
+    if (ca > 0.01) { gl.useProgram(pCloud); gl.bindVertexArray(cloudVao); gl.uniformMatrix4fv(U(pCloud, 'uVP'), false, vp); gl.uniform3f(U(pCloud, 'uC'), CAM.eye[0], cy, CAM.eye[2]); gl.uniform1f(U(pCloud, 'uR'), cr);
+      gl.uniform3fv(U(pCloud, 'uCam'), CAM.eye); gl.uniform3f(U(pCloud, 'uCol'), lerp(SKY.fog[0], SKY.amb[0], 0.6) * 0.85, lerp(SKY.fog[1], SKY.amb[1], 0.6) * 0.85, lerp(SKY.fog[2], SKY.amb[2], 0.6) * 0.95);
+      gl.uniform3f(U(pCloud, 'uLit'), lerp(SKY.hor[0], 1, 0.55), lerp(SKY.hor[1], 0.9, 0.55), lerp(SKY.hor[2], 0.92, 0.55));
+      gl.uniform3fv(U(pCloud, 'uSun'), SKY.sun); gl.uniform1f(U(pCloud, 'uA'), ca); gl.uniform1f(U(pCloud, 'uT'), S.t); gl.uniform1f(U(pCloud, 'uS'), cs); gl.drawArrays(gl.TRIANGLES, 0, 6); }
+    // 线
+    if (trailN > 0) {
+      gl.useProgram(pTrail); gl.bindVertexArray(tVao); gl.bindBuffer(gl.ARRAY_BUFFER, tBuf);
+      if (trailDirty > trailN) trailDirty = 0; if (trailDirty < trailN) { gl.bufferSubData(gl.ARRAY_BUFFER, trailDirty * 168, TV, trailDirty * 42, (trailN - trailDirty) * 42); trailDirty = trailN; }
+      const wide = smooth(0.05, 0.6, ek);
+      gl.uniformMatrix4fv(U(pTrail, 'uVP'), false, vp); gl.uniform3fv(U(pTrail, 'uCam'), CAM.eye); gl.uniform3fv(U(pTrail, 'uEye'), CAM.eye); gl.uniform1f(U(pTrail, 'uPxW'), wide * TUNE.ending.linePx * tanH * 2 / RH); gl.uniform3fv(U(pTrail, 'uFog'), SKY.fog); gl.uniform1f(U(pTrail, 'uFogD'), CAM.fogD);
+      gl.uniform3f(U(pTrail, 'uGroove'), (SKY.amb[0] + SKY.sunCol[0] * 0.4) * 0.56, (SKY.amb[1] + SKY.sunCol[1] * 0.4) * 0.66, (SKY.amb[2] + SKY.sunCol[2] * 0.4) * 1.05); gl.uniform3f(U(pTrail, 'uGoldCol'), 1, 0.78, 0.16);
+      gl.uniform1f(U(pTrail, 'uW'), 1 + wide * 3); gl.uniform1f(U(pTrail, 'uLift'), 0.05 + wide * 1.2); gl.uniform1f(U(pTrail, 'uAlpha'), 0.85);
+      gl.uniform1f(U(pTrail, 'uGoldZ'), overview ? lerp(-60, W.end + 80, smooth(0.2, 0.86, ek)) : -1e6);
+      if (overview) gl.disable(gl.DEPTH_TEST); else { gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-2, -3); }
+      gl.drawArrays(gl.TRIANGLES, 0, trailN * 6); gl.disable(gl.POLYGON_OFFSET_FILL); gl.enable(gl.DEPTH_TEST);
+    }
+    if (overview) for (let i = 0; i < S.crashPts.length; i += 3) glow(S.crashPts[i], S.crashPts[i + 1] + 2, S.crashPts[i + 2], 30, 0.95, 0.45, 0.58, 0.9 * smooth(0.5, 0.9, ek));
+    if (fN) { gl.useProgram(pPart); gl.uniformMatrix4fv(U(pPart, 'uVP'), false, vp); gl.uniform2f(U(pPart, 'uInv'), 2 / RW, 2 / RH); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1f(U(pPart, 'uSoft'), 1); gl.uniform3f(U(pPart, 'uPx'), RH / 2 / tanH, 0, 1e5);
+      gl.bindVertexArray(fGL.vao); gl.bindBuffer(gl.ARRAY_BUFFER, fGL.ib); gl.bufferSubData(gl.ARRAY_BUFFER, 0, fD, 0, fN * 8); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, fN); }
+    // 粒子
+    gl.useProgram(pPart); gl.uniformMatrix4fv(U(pPart, 'uVP'), false, vp); gl.uniform2f(U(pPart, 'uInv'), 2 / RW, 2 / RH); gl.uniform3f(U(pPart, 'uPx'), RH / 2 / tanH, 0.8, QLOW ? 2 : 3);
+    let n = 0; const sr = Math.min(1, SKY.amb[0] + SKY.sunCol[0] * 0.75), sg = Math.min(1, SKY.amb[1] + SKY.sunCol[1] * 0.75), sb = Math.min(1, SKY.amb[2] + SKY.sunCol[2] * 0.75);
+    for (let i = 0; i < PCAP; i++) { if (P.life[i] <= 0) continue; const o = n++ * 8, k = P.life[i] / P.max[i]; pD[o] = P.x[i]; pD[o + 1] = P.y[i]; pD[o + 2] = P.z[i]; pD[o + 3] = P.size[i]; pD[o + 4] = sr; pD[o + 5] = sg; pD[o + 6] = sb; pD[o + 7] = k > 0.25 ? 1 : 0.5; }
+    n = flakes(pD, n);
+    if (n) { gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1f(U(pPart, 'uSoft'), 0); gl.bindVertexArray(pGL.vao); gl.bindBuffer(gl.ARRAY_BUFFER, pGL.ib); gl.bufferSubData(gl.ARRAY_BUFFER, 0, pD, 0, n * 8); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, n); }
+    if (gN) { gl.blendFunc(gl.ONE, gl.ONE); gl.uniform1f(U(pPart, 'uSoft'), 1); gl.uniform3f(U(pPart, 'uPx'), RH / 2 / tanH, 0, 1e5); gl.bindVertexArray(gGL.vao); gl.bindBuffer(gl.ARRAY_BUFFER, gGL.ib); gl.bufferSubData(gl.ARRAY_BUFFER, 0, gD, 0, gN * 8); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, gN); }
+    gl.depthMask(true); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
+    // 后期：抖动 + 色阶量化，写到画布（画布本身就是低分辨率，由 CSS 最近邻放大）
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, RW, RH); gl.useProgram(pPost); gl.bindVertexArray(emptyVao); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.uniform1i(U(pPost, 'uTex'), 0); gl.uniform1f(U(pPost, 'uLv'), QLOW ? 31 : 18); gl.uniform1f(U(pPost, 'uDither'), QLOW ? 0 : 1); gl.uniform1f(U(pPost, 'uFlash'), CAM.flash);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  // 画质降档：渲染目标换成 320×180，关抖动
+  function setLow() { RW = 320; RH = 180; glc.width = RW; glc.height = RH; gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, RW, RH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.bindRenderbuffer(gl.RENDERBUFFER, rb); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, RW, RH); propCi = -9999; }
+  return { render, glow, setLow,
+    newWorld() { rowK.fill(-99999); updateRing(S.r.z, 9999); propCi = -9999; propAll = false; fillBeacons(); if (W.kind === 'main' && !W.ov) { buildOverview(); W.ov = true; } },
+    resetView() { updateRing(S.r.z, 9999); propCi = -9999; propAll = false; },
+    // 结局全景：整座山的树一次填满（太多时按哈希均匀抽掉一部分）
+    loadAllProps() { propAll = true; props.tree.clear(); props.rock.clear(); props.log.clear(); let n = 0; const c1 = Math.floor((W.end + 300) / CHUNK);
+      for (let c = Math.floor(-420 / CHUNK); c <= c1; c++) n += getChunk(c).length; const keep = Math.min(1, props.tree.cap / Math.max(1, n));
+      for (let c = Math.floor(-420 / CHUNK); c <= c1; c++) for (const o of getChunk(c)) { if (o.type === 0 && hash2(Math.floor(o.x), Math.floor(o.z), 3) < keep) props.tree.add(o.x, o.y, o.z, o.s * 1.3, o.rot, 0.85 + (o.rot % 1) * 0.4, 0.85 + (o.rot * 7 % 1) * 0.3); else if (o.type === 1 && o.s > 4) props.rock.add(o.x, o.y, o.z, o.s, o.rot, 1, 1); }
+      props.tree.upload(); props.rock.upload(); props.log.upload(); } };
+}
+function glow(x, y, z, s, r, g, b, a) { if (R3) R3.glow(x, y, z, s, r, g, b, a); }
+
+// —— 粒子池（模拟在固定步长里）——
+const P = { x: new Float32Array(TUNE.fx.pool), y: new Float32Array(TUNE.fx.pool), z: new Float32Array(TUNE.fx.pool), vx: new Float32Array(TUNE.fx.pool), vy: new Float32Array(TUNE.fx.pool), vz: new Float32Array(TUNE.fx.pool), life: new Float32Array(TUNE.fx.pool), max: new Float32Array(TUNE.fx.pool), size: new Float32Array(TUNE.fx.pool), next: 0 };
+function spray(x, y, z, vx, vy, vz, life, size) { const i = P.next; P.next = (i + 1) % TUNE.fx.pool; P.x[i] = x; P.y[i] = y; P.z[i] = z; P.vx[i] = vx; P.vy[i] = vy; P.vz[i] = vz; P.life[i] = P.max[i] = life; P.size[i] = size; }
+function stepParticles(dt) { const n = TUNE.fx.pool, k = Math.exp(-dt * 1.6); for (let i = 0; i < n; i++) { if (P.life[i] <= 0) continue; P.life[i] -= dt; P.vy[i] -= 9 * dt; P.vx[i] *= k; P.vz[i] *= k; P.x[i] += P.vx[i] * dt; P.y[i] += P.vy[i] * dt; P.z[i] += P.vz[i] * dt; } }
+
+// ============================== 镜头 ==============================
+const CAM = { eye: [0, 5, -8], tgt: [0, 0, 10], yaw: 0, dist: 7, gy: 0, fov: 60, roll: 0, fogD: 0.004, flash: 0, e0: [0, 0, 0], t0: [0, 0, 0], f0: 60, shx: 0, shy: 0, lb: 0, dip: 0, dipV: 0, ty: 0, side: 0 };
+function endK() { return S.phase === 'ending' ? clamp((S.end.t - TUNE.ending.settle) / TUNE.ending.lift, 0, 1) : 0; }
+function camSnap() { const r = S.r; CAM.yaw = r.th; CAM.gy = r.y; CAM.dist = TUNE.cam.dist0; CAM.roll = 0; CAM.lb = 0; camStep(1); }
+// 天色随所在位置走：段首 → 段尾两套之间插值；过段线之后的 160 米从上一段的段尾天色过渡过来
+function skyBlend(b, t) { for (const k in b) { const y = b[k]; if (typeof y === 'number') SKY[k] = lerp(SKY[k], y, t); else for (let i = 0; i < 3; i++) SKY[k][i] = lerp(SKY[k][i], y[i], t); } const s = SKY.sun, l = Math.hypot(s[0], s[1], s[2]); s[0] /= l; s[1] /= l; s[2] /= l; }
+function skyAt(z) {
+  if (SKY_OVERRIDE && SKIES[SKY_OVERRIDE]) { mixSky(SKIES[SKY_OVERRIDE], SKIES[SKY_OVERRIDE], 0); return; }
+  const i = stageIdx(z), st = W.stages[i], p = clamp((z - st._O) / st.len, 0, 1);
+  mixSky(SKIES[st.sky[0]], SKIES[st.sky[1]], smooth(0.08, 0.95, p));
+  if (i > 0) { const pv = W.stages[i - 1], z0 = Math.min(pv.finishZ, st._O), k = smooth(z0, st._O + 90, z); if (k < 1) skyBlend(SKIES[pv.sky[1]], 1 - k); }
+}
+function k1(rate) { return 1 - Math.exp(-CAM.dt * rate); }
+function camStep(dt) {
+  const r = S.r, C = TUNE.cam; CAM.dt = dt;
+  CAM.flash = Math.max(0, CAM.flash - dt * 2);
+  if (S.phase === 'title') {                                                      // 标题：机器人在坡上刻滑，镜头在它右后方慢慢摆
+    const yaw = CAM.yaw += wrapPi(r.th - CAM.yaw) * k1(1.2), a = yaw + 0.55 + Math.sin(S.t * 0.09) * 0.25, d = 11, sx = Math.sin(a), cz = Math.cos(a);
+    const ex = r.x - sx * d, ez = r.z - cz * d, ey = Math.max(hMesh(ex, ez) + 1.6, r.y + 3.2), rx = cz, rz = -sx, kk = dt >= 1 ? 1 : k1(3);
+    CAM.eye[0] += (ex - CAM.eye[0]) * kk; CAM.eye[1] += (ey - CAM.eye[1]) * kk; CAM.eye[2] += (ez - CAM.eye[2]) * kk;
+    const tx = r.x + sx * 14 - rx * 5.5, tz = r.z + cz * 14 - rz * 5.5; CAM.tgt[0] += (tx - CAM.tgt[0]) * kk; CAM.tgt[1] += (r.y + 2.2 - CAM.tgt[1]) * kk; CAM.tgt[2] += (tz - CAM.tgt[2]) * kk;
+    CAM.fov = 52; CAM.roll = r.edge * 0.06; skyAt(r.z); CAM.fogD = SKY.fogD; return;
+  }
+  if (S.phase === 'ending' && S.end.t > TUNE.ending.settle && S.mode === 'main') {   // 结局：向后、向上拉到整座山入画
+    const E = TUNE.ending, k = endK(), e = k * k * k * (k * (k * 6 - 15) + 10), vz = W.stages[W.stages.length - 1].finishZ, vy = H(axisX(vz), vz);
+    const tz = lerp(0, vz, E.tgtK), tx = axisX(tz), ty = H(tx, tz), ex = axisX(vz) + E.eye[0], ey = vy + E.eye[1] + Math.sin(S.t * 0.05) * 20, ez = vz + E.eye[2] + Math.sin(S.t * 0.04) * 60, eu = 1 - Math.pow(1 - e, 2.2);
+    CAM.eye[0] = lerp(CAM.e0[0], ex, e); CAM.eye[1] = lerp(CAM.e0[1], ey, eu); CAM.eye[2] = lerp(CAM.e0[2], ez, e);
+    CAM.tgt[0] = lerp(CAM.t0[0], axisX(tz), e); CAM.tgt[1] = lerp(CAM.t0[1], H(axisX(tz), tz), e); CAM.tgt[2] = lerp(CAM.t0[2], tz, e);
+    CAM.fov = lerp(CAM.f0, E.fov, e); CAM.roll *= 0.95; skyAt(r.z); const fd = SKY.fogD; skyBlend(SKIES.summit, smooth(0.05, 0.75, k)); CAM.fogD = lerp(fd, 0.00011, smooth(0, 0.35, k)); return;
+  }
+  if (S.phase === 'over') { CAM.eye[1] += dt * 1.5; skyAt(r.z); CAM.fogD = SKY.fogD * (S.mode === 'main' && S.ava.on ? 1 + S.overT * 2 : 1); return; }
+  skyAt(r.z); CAM.fogD = SKY.fogD;
+  const tgtYaw = r.air ? Math.atan2(r.vx, r.vz) : r.th; CAM.yaw += wrapPi(tgtYaw - CAM.yaw) * k1(C.yawRate);
+  const k = clamp(r.v / 30, 0, 1), sy = Math.sin(CAM.yaw), cy = Math.cos(CAM.yaw), giant = r.air && r.airT > TUNE.ride.giantAir;
+  CAM.dist += (lerp(C.dist0, C.dist1, k) + (r.air ? C.airDist : 0) + (giant ? 6 : 0) - CAM.dist) * k1(giant ? 1.2 : 3);
+  CAM.gy += (r.y - CAM.gy) * k1(r.air ? 5 : 12);
+  const up = (W.stages[stageIdx(r.z)].camUp || 0) * (r.air ? 0 : 1); CAM.side += ((giant ? 0.75 : 0) - CAM.side) * k1(1.5); const sa = Math.sin(CAM.yaw + CAM.side), ca = Math.cos(CAM.yaw + CAM.side);
+  let ex = r.x - sa * CAM.dist, ez = r.z - ca * CAM.dist, ey = CAM.gy + lerp(C.h0, C.h1, k) + up - CAM.side * 2; const g = hMesh(ex, ez) + C.minClear; if (ey < g) ey = g;
+  S.shake = Math.max(0, S.shake - dt * 2.4); if (dt < 1) { CAM.shx = (Math.random() - 0.5) * S.shake * 0.5; CAM.shy = (Math.random() - 0.5) * S.shake * 0.5; }
+  const ax = r.x + sy * C.look, az = r.z + cy * C.look;
+  let tx = ax, tz = az, ty = CAM.gy + C.lookUp + (H(ax, az) - r.y) * C.slopeFollow * (1 - CAM.side) + up * 0.3;
+  if (CAM.side > 0.01) { const b = CAM.side / 0.75; tx = lerp(tx, r.x + sy * 18, b); tz = lerp(tz, r.z + cy * 18, b); ty = lerp(ty, r.y + 1, b); }
+  // 雪崩塌下来的那一刻：镜头转到前面回望山上
+  CAM.lb += ((S.lookBack > 0.5 ? 1 : 0) - CAM.lb) * k1(S.lookBack > 0.5 ? 3 : 2.2);
+  if (CAM.lb > 0.001) { const b = smooth(0, 1, CAM.lb), bx = r.x + sy * 13 + cy * 3, bz = r.z + cy * 13 - sy * 3, by = Math.max(hMesh(bx, bz) + 2, r.y + 2.6);
+    ex = lerp(ex, bx, b); ez = lerp(ez, bz, b); ey = lerp(ey, by, b); tx = lerp(tx, r.x - sy * 60, b); tz = lerp(tz, r.z - cy * 60, b); ty = lerp(ty, r.y + 14, b); }
+  CAM.dipV += (-CAM.dip * 90 - CAM.dipV * 11) * dt; CAM.dip += CAM.dipV * dt; ey = Math.max(ey + CAM.dip * 0.35, hMesh(ex, ez) + 0.5);
+  CAM.eye[0] = ex + CAM.shx; CAM.eye[1] = ey + CAM.shy; CAM.eye[2] = ez;
+  CAM.tgt[0] = tx; CAM.tgt[1] = ty; CAM.tgt[2] = tz;
+  CAM.fov += (lerp(C.fov0, C.fov1, k * k) + (r.tuck > 0.5 ? 3 : 0) + (giant ? -8 : 0) - CAM.fov) * k1(4);
+  CAM.roll += (r.edge * C.roll * (1 - CAM.lb) - CAM.roll) * k1(6);
+  CAM.e0[0] = CAM.eye[0]; CAM.e0[1] = CAM.eye[1]; CAM.e0[2] = CAM.eye[2]; CAM.t0[0] = CAM.tgt[0]; CAM.t0[1] = CAM.tgt[1]; CAM.t0[2] = CAM.tgt[2]; CAM.f0 = CAM.fov;
+}
+
+// ============================== 界面（上层 2D 画布，原生分辨率）==============================
+let uiK = 1, cssK = 1;                                                        // cssK：每个设计像素对应多少 CSS 像素（手机横屏约 0.5）
+function resize() {
+  const k = Math.min(innerWidth / DW, innerHeight / DH), w = Math.max(1, Math.floor(DW * k)), h = Math.max(1, Math.floor(DH * k));
+  wrap.style.width = w + 'px'; wrap.style.height = h + 'px'; const dpr = Math.min(2, devicePixelRatio || 1); ui.width = Math.round(w * dpr); ui.height = Math.round(h * dpr); uiK = ui.width / DW; cssK = w / DW;
+}
+addEventListener('resize', resize); resize();
+const FONT = '"Microsoft YaHei","PingFang SC",sans-serif';
+// 手机上字不小于 12 CSS 像素
+function txt(s, x, y, size, col, align, weight) { size = Math.max(size, 12 / cssK); g2.font = (weight || 700) + ' ' + size + 'px ' + FONT; g2.textAlign = align || 'left'; g2.fillStyle = col; g2.fillText(s, x, y); }
+const fmtT = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+// —— 菜单（标题 / 暂停 / 失败 / 结局共用）——
+function menuDef() {
+  if (S.phase === 'paused') return { key: 'pause', x: 640, y: 300, items: [{ t: '继续', fn: togglePause }, { t: S.mode === 'endless' ? '重新滑' : '重来本段', fn: restartStage }, { t: '回标题', fn: toTitle }] };
+  if (S.phase === 'title') {
+    const sv = S.save, d = sv.data; if (S.titleT < 0.25 || sv.status === 'loading') return null;
+    if (sv.status === 'fail') return { key: 'tf', x: 100, y: 470, items: [{ t: '存档读取失败，重试', fn: loadSave }] };
+    if (sv.status === 'bad') return { key: 'tb', x: 100, y: 470, items: [{ t: '存档读不懂，重试读取', fn: loadSave }, { t: '放弃旧存档，从头滑', fn: () => beginRun(0) }] };
+    if (AUTO || DEBUG_STAGE) return { key: 't0', x: 100, y: 470, items: [{ t: DEBUG_STAGE ? '调试：从第' + CN[DEBUG_STAGE] + '段出发' : '出发', fn: () => beginRun(DEBUG_STAGE ? DEBUG_STAGE - 1 : 0) }] };
+    const items = [];
+    if (d && d.stage > 0) items.push({ t: '继续 · 第' + CN[d.stage + 1] + '段 ' + DATA.stages[d.stage].name, fn: () => beginRun(d.stage, { ms: d.runMs || 0, crashes: d.runCrashes || 0, style: d.runStyle || 0 }) });
+    items.push({ t: items.length ? '从头开始' : d && d.endlessUnlocked ? '再滑一夜' : '出发', fn: () => beginRun(0) });
+    if (d && d.endlessUnlocked) items.push({ t: '无尽野雪' + (d.bestDistance ? ' · 最远 ' + d.bestDistance + ' 米' : ''), fn: beginEndless });
+    return { key: 't' + items.length + (d ? d.stage : ''), x: 100, y: 470 - (items.length - 1) * 40, items };
+  }
+  if (S.phase === 'over' && S.overT > 0.9) {
+    if (S.mode === 'endless') return { key: 'oe', x: 640, y: 420, row: true, items: [{ t: '再滑一次', fn: beginEndless }, { t: '回标题', fn: toTitle }] };
+    return { key: 'om', x: 640, y: 330, items: [{ t: '从灯标重来', fn: retryBeacon }, { t: '重来本段', fn: restartStage }, { t: '回标题', fn: toTitle }] };
+  }
+  if (S.phase === 'ending' && S.end.t > TUNE.ending.settle + TUNE.ending.lift + 1.4) return { key: 'end', x: 640, y: 616, row: true, items: [{ t: '再滑一夜', fn: () => beginRun(0) }, { t: '无尽野雪', fn: beginEndless }, { t: '回标题', fn: toTitle }] };
+  return null;
+}
+function activeMenu() { const d = menuDef(); if (!d) { S.menu = null; S.menuKey = ''; return null; } if (d.key !== S.menuKey) { S.menu = d; d.sel = 0; S.menuKey = d.key; } else { const s = S.menu.sel; S.menu = d; d.sel = s; } return S.menu; }
+function menuRects(mn) {
+  const n = mn.items.length, w = mn.row ? 300 : 460, h = Math.max(mn.row ? 64 : 70, 48 / cssK), g = mn.row ? 22 : 14, y0 = mn.row ? Math.min(mn.y, DH - 24 - h) : Math.min(mn.y, DH - 64 - n * (h + g));   // 手机上按钮不矮于 48 CSS 像素
+  return mn.items.map((_, i) => mn.row ? { x: mn.x - (n * w + (n - 1) * g) / 2 + i * (w + g), y: y0, w, h } : { x: mn.x === 640 ? 640 - w / 2 : mn.x, y: y0 + i * (h + g), w, h });
+}
+function menuHit(mn, x, y) { const rs = menuRects(mn); for (let i = 0; i < rs.length; i++) { const r = rs[i]; if (x > r.x && x < r.x + r.w && y > r.y && y < r.y + r.h) return i; } return -1; }
+function menuPick(mn, i) { const it = mn.items[i]; if (!it) return; S.menuKey = ''; PL.beep(660, 0.06, 'triangle', 0.04); it.fn(); }
+function menuMove(mn, d) { mn.sel = (mn.sel + d + mn.items.length) % mn.items.length; PL.beep(440, 0.04, 'triangle', 0.03); }
+function drawMenu(mn) {
+  const rs = menuRects(mn);
+  for (let i = 0; i < rs.length; i++) { const r = rs[i], on = i === mn.sel;
+    g2.save(); g2.translate(r.x, r.y); g2.transform(1, 0, -0.12, 1, r.h * 0.06, 0);
+    if (on) { const gr = g2.createLinearGradient(0, 0, r.w, 0); gr.addColorStop(0, '#FA7301'); gr.addColorStop(1, '#FFC21A'); g2.fillStyle = gr; } else g2.fillStyle = 'rgba(19,17,16,0.62)';
+    g2.beginPath(); g2.roundRect(0, 0, r.w, r.h, 8); g2.fill(); if (!on) { g2.strokeStyle = 'rgba(255,248,238,0.35)'; g2.lineWidth = 2; g2.stroke(); }
+    g2.restore();
+    txt(mn.items[i].t, r.x + r.w / 2, r.y + r.h / 2 + 1, mn.row ? 24 : 26, on ? '#2A1709' : '#FFF8EE', 'center', on ? 900 : 700); }
+}
+function card() {
+  const c = S.card, T = TUNE.stage.card, t = T - S.cardT; if (!c || S.cardT <= 0) return;
+  const a = clamp(Math.min(t * 3, S.cardT * 1.6), 0, 1), slide = (1 - smooth(0, 0.45, t)) * 120;
+  g2.save(); g2.globalAlpha = a; g2.translate(DW / 2 - slide, 214);
+  const gr = g2.createLinearGradient(-420, 0, 420, 0); gr.addColorStop(0, 'rgba(19,17,16,0)'); gr.addColorStop(0.5, 'rgba(19,17,16,0.5)'); gr.addColorStop(1, 'rgba(19,17,16,0)'); g2.fillStyle = gr; g2.fillRect(-420, -82, 840, 168);
+  txt(c.small, 0, -48, 24, '#FFC21A', 'center', 700);
+  g2.save(); g2.transform(1, 0, -0.14, 1, 0, 0); txt(c.big, 4, 10, 76, 'rgba(42,23,9,0.8)', 'center', 900); txt(c.big, 0, 4, 76, '#FFF8EE', 'center', 900); g2.restore();
+  const w = smooth(0.15, 0.8, t) * 300; g2.strokeStyle = '#FFC21A'; g2.lineWidth = 4; g2.lineCap = 'round'; g2.beginPath(); g2.moveTo(-150, 56);
+  for (let i = 0; i <= 40; i++) { const x = -150 + w * i / 40; g2.lineTo(x, 56 + Math.sin(i * 0.5 + S.t * 2) * 5 * (i / 40)); } g2.stroke();
+  if (c.sub) txt(c.sub, 0, 92, 22, 'rgba(255,248,238,0.85)', 'center', 400);
+  g2.restore();
+}
+function drawUI() {
+  g2.setTransform(uiK, 0, 0, uiK, 0, 0); g2.clearRect(0, 0, DW, DH); g2.textBaseline = 'middle';
+  if (glFail) { g2.fillStyle = '#131110'; g2.fillRect(0, 0, DW, DH); txt('这台设备打不开 3D 画面（WebGL2 不可用）', DW / 2, DH / 2 - 16, 30, '#FFF8EE', 'center'); txt('换一个新一点的浏览器再试', DW / 2, DH / 2 + 30, 22, '#FFC21A', 'center', 400); return; }
+  if (DEBUG_TOP) drawTop();
+  const r = S.r, st = curStage(), mn = activeMenu();
+  if (S.phase === 'title') {
+    const gr = g2.createLinearGradient(0, 380, 0, DH); gr.addColorStop(0, 'rgba(19,17,16,0)'); gr.addColorStop(1, 'rgba(19,17,16,0.78)'); g2.fillStyle = gr; g2.fillRect(0, 380, DW, 340);
+    g2.save(); g2.translate(96, 210); g2.transform(1, 0, -0.16, 1, 0, 0);
+    g2.font = '900 150px ' + FONT; g2.textAlign = 'left'; g2.lineJoin = 'round';
+    g2.fillStyle = 'rgba(42,23,9,0.85)'; g2.fillText('雪线', 9, 10);
+    const tg = g2.createLinearGradient(0, -70, 0, 70); tg.addColorStop(0, '#FFF8EE'); tg.addColorStop(0.55, '#FFF8EE'); tg.addColorStop(0.56, '#FFC21A'); tg.addColorStop(1, '#FA7301'); g2.fillStyle = tg; g2.fillText('雪线', 0, 0);
+    g2.fillStyle = 'rgba(42,23,9,0.85)'; g2.fillText('64', 339, 10); g2.fillStyle = '#FA7301'; g2.fillText('64', 330, 0);
+    g2.strokeStyle = '#FFC21A'; g2.lineWidth = 5; g2.lineCap = 'round'; g2.beginPath(); g2.moveTo(4, 92);
+    for (let i = 0; i <= 60; i++) g2.lineTo(4 + i * 8.6, 92 + Math.sin(i * 0.33 + S.t * 1.4) * 9 * (i / 60)); g2.stroke(); g2.restore();
+    txt('一块板，一整座雪山，没有赛道。从黄昏滑到日出，线会留在雪上。', 100, 372, 24, '#FFF8EE', 'left', 400);
+    if (mn) drawMenu(mn); else if (S.save.status === 'loading') txt('读取存档…', 100, 500, 22, 'rgba(255,248,238,0.7)', 'left', 400);
+    txt(touchSeen ? '按住左半 / 右半 立刃　双手 团身　「跳」「刹」按钮' : '← → 立刃　↑ 团身　↓ 刹车　空格 跳　Esc 暂停', 100, 676, 19, 'rgba(255,248,238,0.68)', 'left', 400);
+    return;
+  }
+  if (S.phase === 'ending') { drawEnding(mn); return; }
+  // —— 游玩中的 HUD ——
+  if (S.mode === 'main') {
+    const tgt = S.next < st.gates.length ? st.gates[S.next] : st.cabin || st.spawn, dx = tgt.x - r.x, dz = tgt.z - r.z, dist = Math.hypot(dx, dz), rel = clamp(wrapPi(Math.atan2(dx, dz) - CAM.yaw), -1.2, 1.2);
+    g2.save(); g2.translate(DW / 2 + rel * 240, 46); g2.fillStyle = 'rgba(19,17,16,0.5)'; g2.beginPath(); g2.roundRect(-62, -19, 124, 38, 19); g2.fill();
+    g2.fillStyle = S.next < st.gates.length ? '#FFC21A' : '#FA7301'; g2.beginPath(); g2.moveTo(-44, -7); g2.lineTo(-30, -7); g2.lineTo(-37, 8); g2.closePath(); g2.fill(); txt(Math.round(dist) + ' 米', 10, 1, 20, '#FFF8EE', 'center'); g2.restore();
+    // 一夜五段的进度条：已过的段金色，当前段按进度填
+    const bx = DW - 330, by = 84, bw = 56; for (let i = 0; i < W.stages.length; i++) { const s2 = W.stages[i], p = i < S.si ? 1 : i > S.si ? 0 : clamp((r.z - s2._O) / (s2.finishZ - s2._O), 0, 1);
+      g2.fillStyle = 'rgba(19,17,16,0.45)'; g2.fillRect(bx + i * (bw + 6), by, bw, 6); g2.fillStyle = i < S.si ? '#FFC21A' : '#FA7301'; g2.fillRect(bx + i * (bw + 6), by, bw * p, 6); }
+    txt('第' + CN[S.si + 1] + '段 · ' + st.name, DW - 40, 58, 20, 'rgba(255,248,238,0.85)', 'right');
+    txt('风格 ' + (S.carry.style + S.style), DW - 40, 112, 18, 'rgba(255,248,238,0.7)', 'right', 400);
+  } else {
+    txt(Math.floor(S.dist) + ' 米', DW / 2, 52, 40, '#FFF8EE', 'center', 900);
+    const d = S.save.data; if (d && d.bestDistance) txt('最远 ' + d.bestDistance + ' 米', DW / 2, 90, 18, '#FFC21A', 'center', 400);
+  }
+  txt(String(Math.round(r.v * 3.6)), 148, DH - 60, 54, '#FFF8EE', 'right', 900); txt('km/h', 156, DH - 50, 18, 'rgba(255,248,238,0.7)', 'left', 400);
+  // 暂停键（触屏也能按到；键盘是 Esc / P）
+  g2.fillStyle = 'rgba(19,17,16,0.4)'; g2.beginPath(); g2.arc(PAUSE_BTN.x, PAUSE_BTN.y, 34, 0, 6.3); g2.fill(); g2.fillStyle = 'rgba(255,248,238,0.85)'; g2.fillRect(PAUSE_BTN.x - 9, PAUSE_BTN.y - 11, 6, 22); g2.fillRect(PAUSE_BTN.x + 3, PAUSE_BTN.y - 11, 6, 22);
+  // 雪崩：离你多远
+  const A = S.ava; if (A.on && A.fade < 1 && S.mode === 'main') { const gap = Math.max(0, r.z - A.z), danger = clamp(1 - gap / 90, 0, 1), pulse = 0.5 + 0.5 * Math.sin(S.t * (6 + danger * 10));
+    if (danger > 0) { const vg = g2.createRadialGradient(DW / 2, DH / 2, 260, DW / 2, DH / 2, 760); vg.addColorStop(0, 'rgba(240,244,255,0)'); vg.addColorStop(1, 'rgba(240,244,255,' + (danger * 0.75 * (0.8 + 0.2 * pulse)).toFixed(3) + ')'); g2.fillStyle = vg; g2.fillRect(0, 0, DW, DH); }
+    g2.globalAlpha = 1 - A.fade; const w = 360, x0 = DW / 2 - w / 2, y0 = DH - 40; g2.fillStyle = 'rgba(19,17,16,0.55)'; g2.beginPath(); g2.roundRect(x0 - 12, y0 - 26, w + 24, 46, 12); g2.fill();
+    g2.fillStyle = danger > 0.5 && pulse > 0.5 ? '#F27294' : '#FFF8EE'; txt('雪崩 ' + Math.round(gap) + ' 米', x0, y0 - 9, 18, g2.fillStyle, 'left', 700);
+    g2.fillStyle = 'rgba(255,248,238,0.2)'; g2.fillRect(x0 + 120, y0 - 13, w - 120, 8); g2.fillStyle = danger > 0.5 ? '#F27294' : '#49C2F2'; g2.fillRect(x0 + 120, y0 - 13, (w - 120) * clamp(gap / TUNE.ava.leash, 0, 1), 8); g2.globalAlpha = 1; }
+  if (S.fade > 0) { g2.fillStyle = 'rgba(19,17,16,' + (S.fade * S.fade).toFixed(3) + ')'; g2.fillRect(0, 0, DW, DH); }
+  card();
+  if (S.cardT <= 0.3 && S.phase === 'play') for (const h of st.hints) if (r.z >= h[0] && r.z < h[1]) { txt(touchSeen ? h[3] : h[2], DW / 2, DH - 104, 24, 'rgba(255,248,238,0.92)', 'center', 400); break; }
+  if (S.sayT > 0) { g2.globalAlpha = clamp(S.sayT * 2.5, 0, 1); txt(S.say, DW / 2, 150 - (1.6 - S.sayT) * 14, 30, S.sayGold ? '#FFC21A' : '#FFF8EE', 'center'); g2.globalAlpha = 1; }
+  if (touchSeen && S.phase === 'play') for (const k in BTN) { const b = BTN[k]; g2.fillStyle = 'rgba(19,17,16,0.36)'; g2.strokeStyle = 'rgba(255,248,238,0.6)'; g2.lineWidth = 3; g2.beginPath(); g2.arc(b.x, b.y, b.r, 0, 6.3); g2.fill(); g2.stroke(); txt(k === 'jump' ? '跳' : '刹', b.x, b.y + 2, 36, '#FFF8EE', 'center'); }
+  if (S.phase === 'paused') { g2.fillStyle = 'rgba(19,17,16,0.62)'; g2.fillRect(0, 0, DW, DH); txt('暂停', DW / 2, 210, 64, '#FFF8EE', 'center', 900); if (mn) drawMenu(mn); }
+  if (S.phase === 'over') {
+    const a = clamp(S.overT * 1.5, 0, 1); g2.fillStyle = S.mode === 'main' ? 'rgba(236,240,250,' + (0.86 * a).toFixed(3) + ')' : 'rgba(19,17,16,' + (0.6 * a).toFixed(3) + ')'; g2.fillRect(0, 0, DW, DH);
+    const dark = S.mode === 'main'; g2.globalAlpha = a;
+    if (S.mode === 'main') { txt(S.overWhy, DW / 2, 200, 60, '#2A1709', 'center', 900); txt('从上一个灯标重来，雪崩会退回去一点', DW / 2, 262, 22, '#3B1F0A', 'center', 400); }
+    else { const R = S.result; txt('滑了 ' + R.dist + ' 米', DW / 2, 230, 64, '#FFF8EE', 'center', 900); txt(R.newBest ? '新纪录！' : '最远 ' + R.best + ' 米', DW / 2, 300, 26, '#FFC21A', 'center', 700); txt(S.overWhy, DW / 2, 345, 20, 'rgba(255,248,238,0.75)', 'center', 400); }
+    g2.globalAlpha = 1; if (mn) drawMenu(mn); void dark;
+  }
+}
+function drawEnding(mn) {
+  const k = endK(), R = S.result; if (!R) return;
+  if (k > 0.8) { const a = smooth(0.8, 1, k); g2.globalAlpha = a;
+    const gr = g2.createLinearGradient(0, 470, 0, DH); gr.addColorStop(0, 'rgba(42,23,9,0)'); gr.addColorStop(1, 'rgba(42,23,9,0.78)'); g2.fillStyle = gr; g2.fillRect(0, 470, DW, 250);
+    g2.save(); g2.translate(70, 520); g2.transform(1, 0, -0.14, 1, 0, 0); txt('这是你的线', 4, 4, 52, 'rgba(42,23,9,0.7)', 'left', 900); txt('这是你的线', 0, 0, 52, '#FFC21A', 'left', 900); g2.restore();
+    txt('用时 ' + fmtT(R.total) + (R.best ? '（最好）' : '') + '　摔倒 ' + R.crashes + '　风格 ' + R.style + '　最长滞空 ' + R.air.toFixed(1) + ' 秒' + (R.debug ? '　· 调试' : ''), 72, 572, 22, '#FFF8EE', 'left', 400);
+    txt(R.rank[0], DW - 70, 512, 56, '#FFF8EE', 'right', 900); txt(R.rank[1], DW - 70, 562, 22, '#FFC21A', 'right', 700);
+    g2.globalAlpha = 1; }
+  if (mn) drawMenu(mn);
+}
+// 2D 俯视调试图（?debug=top）：等高色带 + 障碍 + 灯标 + 线。调手感用，不走 WebGL。
+function drawTop() {
+  const r = S.r, st = curStage(), s = DH / 380, ox = DW / 2 - axisX(r.z) * s, oz = r.z - 250, X = (x) => ox + x * s, Z = (z) => (z - oz) * s, C = 5;
+  g2.fillStyle = '#131110'; g2.fillRect(0, 0, DW, DH);
+  for (let z = Math.floor(oz / C) * C; z < oz + 380; z += C) for (let x = -200; x < 200; x += C) { const h = H(x + C / 2, z + C / 2), b = Math.floor(h / 1.5) & 1, wall = edgeA(x, z) > 0, sf = surf(x, z); g2.fillStyle = sf === 2 ? '#0A1430' : sf === 1 ? (b ? '#4E7FB0' : '#46729E') : wall ? (b ? '#2A2630' : '#231F29') : (b ? '#39415E' : '#313853'); g2.fillRect(X(x), Z(z), C * s + 1, C * s + 1); }
+  const c0 = Math.floor(oz / CHUNK), c1 = Math.floor((oz + 380) / CHUNK);
+  for (let c = c0; c <= c1; c++) for (const o of getChunk(c)) { if (o.type >= 2) { g2.strokeStyle = o.type === 3 ? '#49C2F2' : '#C98A4A'; g2.lineWidth = 3; g2.beginPath(); g2.moveTo(X(o.x - o.hx), Z(o.z - o.hz)); g2.lineTo(X(o.x + o.hx), Z(o.z + o.hz)); g2.stroke(); continue; } g2.fillStyle = o.type ? '#8A8796' : '#3E8F6A'; g2.beginPath(); g2.arc(X(o.x), Z(o.z), Math.max(2, o.r * s * (o.type ? 1 : 2.2)), 0, 6.3); g2.fill(); }
+  if (S.mode === 'main') st.gates.forEach((b, i) => { g2.strokeStyle = S.lit[st.idx][i] ? '#FFC21A' : '#8a6a20'; g2.lineWidth = 2; g2.beginPath(); g2.arc(X(b.x), Z(b.z), 4.5 * s, 0, 6.3); g2.stroke(); });
+  if (S.ava.on) { g2.fillStyle = 'rgba(240,244,255,0.5)'; g2.fillRect(0, 0, DW, Z(S.ava.z)); }
+  g2.lineWidth = 2; g2.lineCap = 'round';
+  for (let i = 1; i < trailPts; i++) { if (TP[i * 3 + 2]) continue; g2.strokeStyle = '#8FD0FF'; g2.beginPath(); g2.moveTo(X(TP[i * 3 - 3]), Z(TP[i * 3 - 2])); g2.lineTo(X(TP[i * 3]), Z(TP[i * 3 + 1])); g2.stroke(); }
+  g2.save(); g2.translate(X(r.x), Z(r.z)); g2.rotate(-r.th); g2.fillStyle = r.air ? '#FFC21A' : '#FA7301'; g2.beginPath(); g2.moveTo(0, 9); g2.lineTo(-5, -6); g2.lineTo(5, -6); g2.closePath(); g2.fill(); g2.restore();
+  txt('俯视调试图　速度 ' + r.v.toFixed(1) + ' m/s　刃 ' + r.edge.toFixed(2) + (r.air ? '　腾空 ' + r.airT.toFixed(2) + 's' : '') + '　z ' + r.z.toFixed(0), 120, 24, 18, '#FFF8EE', 'left', 400);
+}
+
+// ============================== 主循环 ==============================
+function step(dt) {
+  S.t += dt; S.fade = Math.max(0, S.fade - dt * 1.4); S.sayT = Math.max(0, S.sayT - dt); S.cardT = Math.max(0, S.cardT - dt); S.clearT = Math.max(0, S.clearT - dt); S.lookBack = Math.max(0, S.lookBack - dt);
+  if (S.phase === 'title') { S.titleT += dt; titleDemo(dt); }
+  else if (S.phase === 'play') { S.playT += dt; stepRide(dt); if (S.phase === 'play') { stepBeacons(); stepAva(dt); stepRocks(dt); } }
+  else if (S.phase === 'ending') { S.end.t += dt; stepRide(dt);                        // 金线扫过每一座小屋时，响起那一段的旋律
+    const gz = lerp(-60, W.end + 80, smooth(0.2, 0.86, endK())); while (S.end.ch < W.stages.length && W.stages[S.end.ch].cabin.z < gz) { const m = W.stages[S.end.ch].melody; chime(m[0] * 0.5); chime(m[2], 0.12); chime(m[4], 0.24); S.end.ch++; } }
+  else if (S.phase === 'over') S.overT += dt;
+  if (S.phase === 'play' && S.ava.on) avaFx(dt);
+  stepParticles(dt); camStep(dt);
+}
+// 雪崩快追上时：雪块从身后超过你
+function avaFx(dt) { const r = S.r, gap = r.z - S.ava.z; if (gap > 70) return; const n = (70 - gap) / 70 * 160 * dt + Math.random();
+  for (let i = 1; i < n; i++) spray(r.x + (Math.random() - 0.5) * 18, r.y + Math.random() * 5, r.z - 4 - Math.random() * 6, (Math.random() - 0.5) * 3, Math.random() * 2, r.v + 6 + Math.random() * 8, 0.7 + Math.random() * 0.5, 0.06 + Math.random() * 0.12); }
+// 标题背景：机器人在第一段上刻滑，滑到 520 米处回到起点
+function titleDemo(dt) {
+  const st = MAIN.stages[0]; if (W !== MAIN) return;
+  if (S.r.z > st._O + 520 || S.r.crash > 0) { S.r = newRider(st.spawn.x, st.spawn.z + 30); S.r.v = 9; trailReset(); if (R3) R3.resetView(); }
+  botSteer(S.inp, st); stepRide(dt);
+}
+function simSteps(dt) {
+  if (S.hitstop > 0) { S.hitstop -= dt; return; }                                // 落地顿帧：模拟停几十毫秒，画面照画
+  const r = S.r, T = TUNE.ride, slowT = S.lookBack > 0.6 ? 0.5 : S.clearT > 0 ? TUNE.stage.clearSlow : r.air && r.airT > T.giantAir ? T.giantSlow : r.air && r.airT > 0.3 ? T.airSlow : 1;
+  S.slow += (slowT - S.slow) * Math.min(1, dt * 6);
+  acc += dt * S.slow; let n = 0; const h = TUNE.sim.step;
+  while (acc >= h && n < TUNE.sim.maxSteps) { step(h); acc -= h; n++; if (AUTO) bot(S.inp); }
+  if (n >= TUNE.sim.maxSteps) acc = 0;
+}
+let acc = 0, lastNow = 0, slowSec = 0;
+function frame(now) {
+  const dt = PL.dt(now), real = lastNow ? now - lastNow : 16; lastNow = now;
+  readInput();
+  if (S.phase !== 'paused' && !S.panel) simSteps(dt);
+  // 画质自动降档：连续掉帧（真实帧间隔 > 40 毫秒累计 3 秒）就降到低档。只在没指定 ?q= 且不是自动化测试时
+  if (!QPARAM && !QLOW && !navigator.webdriver && R3) { slowSec = real > TUNE.quality.slowMs ? slowSec + real / 1000 : Math.max(0, slowSec - real / 2000); if (slowSec > TUNE.quality.slowSec) { QLOW = true; R3.setLow(); } }
+  AU.update();
+  if (R3) { try { R3.render(); } catch (e) { console.error(e); R3 = null; glFail = true; } }
+  drawUI();
+  requestAnimationFrame(frame);
+}
+MAIN = buildWorld(DATA.stages, 'main'); W = MAIN;
+S.r = newRider(MAIN.stages[0].spawn.x, MAIN.stages[0].spawn.z); S.lit = MAIN.stages.map((st) => st.gates.map(() => false)); S.cabins = MAIN.stages.map(() => false);
+if (gl) { try { R3 = initRenderer(); } catch (e) { console.error(e); glFail = true; } }
+camSnap(); if (R3) R3.newWorld();
+PL.boot({ canvas: ui, container: wrap });
+loadSave();
+// 开发用快进：?autoplay=1&fast=1 时脚本调 __fast(秒) 同步跑完这么多游戏内秒数（不渲染），用来量各段时长
+if (FAST) window.__fast = (sec) => { const h = TUNE.sim.step; for (let i = 0; i < sec / h; i++) { step(h); if (AUTO) bot(S.inp); } return { phase: S.phase, z: S.r.z, playT: S.playT, si: S.si, timeline: S.timeline }; };
+PL.expose(() => { const r = S.r, st = curStage(); return {
+  phase: S.phase, mode: S.mode, stage: S.si + 1,
+  progress: S.mode === 'endless' ? 0 : S.phase === 'ending' ? 1 : S.phase === 'title' ? 0 : clamp((S.si + clamp((r.z - st._O) / (st.finishZ - st._O), 0, 1)) / W.stages.length, 0, 1),
+  elapsed: S.playT, timeline: S.timeline.slice(),
+  speed: +r.v.toFixed(2), edge: +r.edge.toFixed(2), air: r.air, x: +r.x.toFixed(1), z: +r.z.toFixed(1), heading: +r.th.toFixed(2), crashes: S.crashes, style: S.style, bestAir: +S.bestAir.toFixed(2),
+  endK: +endK().toFixed(3), trail: trailN, lit: S.lit.reduce((a, l) => a + l.filter(Boolean).length, 0), ava: S.ava.on ? +(r.z - S.ava.z).toFixed(1) : null, dist: Math.floor(S.dist),
+  save: S.save.status, saveData: S.save.data, menu: S.menu ? S.menu.items.map((x) => x.t) : null, debug: S.debug, result: S.result,
+  renderer: R3 ? 'webgl2' : (DEBUG_TOP ? 'top' : 'none'), quality: QLOW ? (QPARAM === 'low' ? 'low' : 'auto-low') : 'high' }; });
+requestAnimationFrame(frame);
+</script></body></html>

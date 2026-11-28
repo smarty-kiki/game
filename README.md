@@ -173,6 +173,42 @@ game/
         │   ├── CREDITS.md      # 原作信息、汉化与镜像说明
         │   ├── site.json
         │   └── licenses/       # 第三方许可证（three.js MIT）
+        ├── petalwake/          # 花瓣尾流 中文静态镜像（ES modules + three.js r187）
+        │   ├── index.html
+        │   ├── src/            # 未打包的游戏源码（可直接汉化）
+        │   ├── assets/         # 地形、城镇、模型、贴图与音频
+        │   ├── vendor/         # three.js r187 / GLTFLoader
+        │   ├── fonts/          # 本地化后的 Fraunces 与 Karla（OFL）
+        │   ├── LICENSE         # 原项目 MIT 许可
+        │   ├── CREDITS.md      # 原作信息、汉化与镜像说明
+        │   ├── site.json
+        │   └── licenses/       # 第三方与字体许可证
+        ├── xuelian-64/         # 雪线 64（单文件 WebGL 2）
+        ├── abyssal-garden/     # 深渊花园（单文件 WebGPU）
+        ├── papertrails/        # 纸径（Vite 构建 + three.js）
+        ├── firefly-jar/        # 萤火瓶（three.js / WebGPU）
+        ├── sky-islands/        # 天空群岛（three.js）
+        ├── paper-snow/         # 纸雪（单文件 WebGL）
+        ├── ink-flight/         # 墨航（three.js + 本地字体）
+        ├── cloud-pass/         # 云关（互动展示页 + assets/）
+        ├── chongqing/          # 重庆（试玩版，assets/ 与运行时）
+        ├── cinderwatch/        # 烬望（单文件塔防 + 中文字体子集）
+        ├── bilibili-theft-auto/  # B站侠盗飞车 1（assets/ + vendor/）
+        ├── deep-space/         # 深空（ES modules + vendor/three-addons）
+        ├── dusk-patrol/        # 暮色巡逻（单文件 + fonts/）
+        ├── cloud-garden/       # 云上花园（单文件 WebGL）
+        ├── duskward/           # 向暮之境（单文件 WebGPU）
+        ├── deep-sea-echo/      # 深海回响（src/ + assets/ + vendor/ + licenses/）
+        ├── guilin-river-drift/ # 漓江 · 筏上慢行（assets/ + licenses/）
+        ├── modu-city/          # 魔都 City（assets/ + map/ + packs/ + ui/）
+        ├── marble-descent/     # 珠落山径（assets/ + obstacles/）
+        ├── oudezijds/          # 旧岸前运河（assets/ + licenses/）
+        ├── lumina/             # 流明工坊（游戏与编辑器双入口）
+        ├── summer-cycle-vr/    # 盛夏骑行（three.js，支持 VR）
+        ├── skate-park/         # 黄金时刻滑板公园（assets/ + vendor/）
+        ├── fishing-3d/         # 静水垂钓（assets/ + fonts/ + licenses/）
+        ├── frost-hoard/        # 极寒末世囤货模拟器（lib/ + assets/img/）
+        ├── eight-fronts/        # 八关战役（单文件 Three.js，Apache-2.0）
         └── xingyun-moba/       # 星陨战纪 原创中文静态镜像（单文件 WebGL）
             ├── index.html
             ├── CREDITS.md       # 原作信息与镜像说明
@@ -227,6 +263,60 @@ game/
 
 `small-magic/` 是 [Small Magic](https://patch.gg/play/blendi/small-magic)（blendi 制作，Patch 支持）的非商业汉化静态镜像：标题、主菜单、操作说明、设置、暂停菜单、鸣谢页、决斗 HUD、状态提示与九种法术名称均已汉化；Patch 的宿主脚本已移除，联机决斗在镜像中不可用，菜单会说明联机需在 Patch 上进行，沙盒与练习模式可离线游玩。原作是 three.js + three-avbd 的巫师决斗，含九种元素法术、可破坏的草甸与道具；全部依赖（JavaScript、巫师模型、三首音乐、105 个音效、图片与字体回退）均已本地化，完整约 24 MB，不向任何外部地址发送请求；设置与规则只写入浏览器 `localStorage`。音乐由 Kevin MacLeod 以 CC BY 4.0 授权；巫师模型与动作来自 Mixamo，录音来自 Sonniss GDC Game Audio Bundles；原页面未声明游戏代码的再分发许可，按本站非商业、署名与联系即删原则收录。随附 `CREDITS.md` 与 `licenses/`（three.js MIT）。支持键鼠与触屏。
 
+`petalwake/` 是 [Petalwake](https://github.com/jjcm/petalwake)（作者 Jacob Miller，MIT 许可）的非商业静态镜像，采用简体中文分支 [LouisYang841/petalwake](https://github.com/LouisYang841/petalwake)：界面默认中文，标题页与设置面板可在「中文 / English」之间切换，选择记在浏览器本地；标题、键位、HUD、包裹与降落提示、设置、手记、全部地名、塔名、宝藏名称与描述均已汉化。原作是未打包的 ES modules + three.js r187 低空飞行游戏：扫帚在身后留下模拟的翼尖涡流，卷起花瓣、压低草浪、撕起海水；可以向云雀港与石冢村的高处降落送包裹、收集风之种，寻找十二处隐秘之地。全部依赖（模型、地形、贴图、音频与字体）均已本地化，原站引用的 Google Fonts 已改为本地字体，页面不向任何外部地址发送请求；完整约 180 MB，首次载入约 95 MB。支持键鼠、触屏与手柄。随附 `LICENSE`、`CREDITS.md` 与 `licenses/`（three.js MIT、Fraunces / Karla OFL）。
+
+
+`xuelian-64/` 是 PLAIERS（玩造）社区作品《雪线 64》（作者 玩造机）的非商业静态收录：一块板、一整座雪山，没有赛道，从黄昏滑到日出，自己选线，身后留下整条雪痕。游戏为手写 WebGL2 的像素低模野雪滑降，全部地形、模型、粒子、着色器与声音均由代码实时生成；镜像移除了 PLAIERS / SageIn 的 iframe 桥接与资源缓存代理，游戏本体未改动。单文件约 0.15 MB，不向任何外部地址发送请求，最高分与进度只写入浏览器 `localStorage`，支持键鼠与触屏。原作页面标注「保留所有权利，转载、改编或商用前先征得作者同意」，本页按非商业、署名与联系即删原则收录。随附 `CREDITS.md`。
+
+`abyssal-garden/` 是 [Abyssal Garden](https://github.com/Noniv/abyssal-garden)（作者 Noniv，MIT 许可）的非商业汉化静态镜像：菜单、载入、细节档位、操作说明与触屏提示均已汉化。原作是一段用鼠标游过的海底梦境：巨藻林、光柱、沉船、石鲸尾与蝠鲼，全部画面、模型与声音都由代码在 WebGPU 中生成，不附带任何贴图、模型或音频文件。单文件约 0.1 MB，不向任何外部地址发送请求；需要支持 WebGPU 的浏览器（推荐桌面版 Chrome / Edge），仅支持键鼠。随附 `LICENSE`、`CREDITS.md` 与 `licenses/`。
+
+`papertrails/` 是 [Papertrails](https://xikhar.github.io/papertrails)（作者 Shikhar，MIT 许可）的非商业汉化静态镜像：一本无限展开的立体纸书，穿过纸艺村庄与森林，收集纸片、点亮灯笼。底部操作提示、地图图例与藏品名已汉化，汉化在源码层完成并以 `--base=./` 重新构建；玩法、世界与画面未改动。完整约 21 MB，全部依赖（three.js、模型、贴图与音频）均已本地化，页面不向任何外部地址发送请求；进度只写入浏览器 `localStorage`。支持键鼠与触屏。随附 `LICENSE`、`CREDITS.md` 与 `licenses/`（three.js MIT）。
+
+`firefly-jar/` 是 [Firefly Jar](https://starknightt.github.io/firefly-jar)（作者 StarKnightt）的非商业汉化静态镜像：八岁那年的夏夜，提着玻璃罐走进草甸，在入夜前捉满二十只萤火虫，再放它们飞向星空。载入页、标题页、HUD 计数、全部提示与结局均已汉化；原作未附许可证，按本站非商业、署名与联系即删原则收录。首次载入约 9 MB，WebGPU 优先、可回退 WebGL 2；页面不向任何外部地址发送请求，支持键鼠与触屏。随附 `CREDITS.md` 与 `licenses/`（three.js MIT、字体 OFL 等）。
+
+`sky-islands/` 是 [Sky Islands](https://starknightt.github.io/sky-islands)（作者 StarKnightt）的非商业汉化静态镜像：落日沉入云海，长满草甸与树木的浮岛漂在暮色中；点击起飞，掠过瀑布与风，自由飞行，没有目标与失败。标题覆盖层、点击起飞与全部操作说明已汉化。原作未附许可证，按本站非商业、署名与联系即删原则收录；完整约 0.8 MB，three.js 已本地化，页面不向任何外部地址发送请求，仅支持桌面键鼠。随附 `CREDITS.md` 与 `licenses/`（three.js MIT）。
+
+`paper-snow/` 是 [Paper Snow](https://github.com/StarKnightt/paper-snow)（作者 StarKnightt）的非商业汉化静态镜像：初雪后的纸做小镇，踩出脚印、滚雪球、堆雪人，和纸狗一起等小镇醒来。标题页、操作与结局提示、HUD 按钮与无障碍标签均已汉化。原作未附许可证，按本站非商业、署名与联系即删原则收录；单文件约 0.11 MB，页面不向任何外部地址发送请求，支持键鼠与触屏。随附 `CREDITS.md` 与说明文件。
+
+`ink-flight/` 是 [Ink Flight](https://github.com/StarKnightt/ink-flight)（作者 Prasenjit Nayak，MIT 许可）的非商业汉化静态镜像：折一只白纸飞机，掠过墨线山峰、水彩河谷与钢笔小镇，没有分数，也不会失败。开始按钮、操作提示与暂停提示已汉化，three.js 与 Kristi / Caveat 字体均已本地化；原 Wavedash 平台钩子在静态托管下为空操作。完整约 1.1 MB，不向任何外部地址发送请求，仅支持键鼠。随附 `LICENSE`、`CREDITS.md` 与 `licenses/`。
+
+`cloud-pass/` 是 [Cloud Pass](https://threeui.com/cloud-pass)（Meng To / ThreeUI 制作，页面代码 MIT）的非商业汉化静态镜像；需要说明的是，它是一个互动三维展示页，并非有目标与失败条件的游戏：骑摩托穿行云关、切换天色、在放映室看骑行。ThreeUI 站点外壳、Google Analytics 与 PromoteKit 已移除，页面本体、40 个素材与放映室完整保留并全部本地化；光照选择写入 `localStorage`。完整约 4.8 MB，不向任何外部地址发送请求，支持键鼠。随附 `LICENSE`、`CREDITS.md` 与 `licenses/`（three.js MIT、fflate MIT、Geist OFL、Poly Haven CC0、Solar Linear CC BY 4.0）。
+
+`deep-space/` 是 [深空 · 连续宇宙](https://github.com/Eray114514/Deep-Space)（作者 Eray，MIT 许可）的非商业静态镜像。原作自带完整简体中文：一个完全过程化、可在浏览器里无缝探索的宇宙，1,024 颗恒星系、八类可以着陆的行星、城镇与前哨、步行与跳伞，全部由种子生成。镜像把 three.js addons 从 `node_modules` 改为本地 `vendor/three-addons/`，并把资源路径从网站根目录改为相对路径以支持子目录部署；页面不向任何外部地址发送请求。完整约 270 MB，其中 42 首配乐约 250 MB 按场景懒加载；需要支持 WebGL 2 的桌面浏览器，仅支持键鼠。配乐由 Lyria 3.5 与 Suno AI 生成，不随 MIT 许可发布，仅随原作按非商业用途分发，详见 `THIRD_PARTY_NOTICES.md`。随附 `LICENSE`、`CREDITS.md` 与 `THIRD_PARTY_NOTICES.md`。
+
+`dusk-patrol/` 是 Claude Artifact [Dusk Patrol](https://claude.ai/artifact/8z2DZEyZxq1XviZKsMnNQN)（原页面未署名作者）的非商业汉化静态镜像：黄昏的湖乡上空，一架战斗机贴着山脊与湖面飞行，画面是像素抖动的低模风景，全部由代码生成。标题页副标题、按钮、操作提示与错误提示已汉化，座舱仪表保留英文缩写；移除了 Claude Artifact 的 frame runtime 外壳，Google Fonts 改为本地字体。单文件约 0.11 MB，不向任何外部地址发送请求，支持键鼠与触屏。原 Artifact 未声明再分发许可，按本站非商业、署名与联系即删原则收录。随附 `CREDITS.md` 与 `licenses/`（Pixelify Sans / IBM Plex Mono OFL）。
+
+`cloud-garden/` 是 Claude Artifact [Garden Above the Clouds](https://claude.ai/artifact/UnX468CB6rKmKQC8sZR4u4)（原页面未署名作者）的非商业汉化静态镜像：云海之上的一座体素庭园，五层宝塔、樱花、鸟居、池塘与瀑布全由方块在运行时生成，可切换视点、四季与晨昏。标题、提示、视点菜单、季节与时段按钮、时间控制、加载阶段与错误提示均已汉化；移除了 Claude Artifact 的 frame runtime 外壳。单文件约 0.14 MB，不向任何外部地址发送请求，支持鼠标与触屏。原 Artifact 未声明再分发许可，按本站非商业、署名与联系即删原则收录。随附 `CREDITS.md`。
+
+`duskward/` 是 [Duskward - An Interactive World](https://agnt.gg/creation?id=DmDSpPYm)（作者 nathan）的非商业汉化静态镜像：一座被卷成鼓形的花园，从正午起飞，越远离太阳天色越晚；大地顺着筒壁卷起、从头顶翻过，环形渡槽、日晷、果园与夜窗在一天里依次亮起。标题、载入、导览、设置面板、性能状态与错误提示均已汉化；字体（League Spartan / Fira Code，SIL OFL）与自然音效全部内联。单文件约 1.1 MB，不向任何外部地址发送请求；需要支持 WebGPU 的桌面浏览器，支持键鼠与触屏。原平台未声明许可，按本站非商业、署名与联系即删原则收录。随附 `CREDITS.md` 与 `licenses/`。
+
+`chongqing/` 是 [重庆（试玩版）](https://lab.ytdeepsea.com/games/chongqing/)（作者 Gary / 深海 AI 视频实验室）的非商业静态镜像：浏览器里的重庆观光，飞到李子坝看轻轨穿楼、去洪崖洞逛十一层，能开车、坐轻轨、步行，也能在车流里跑一段计时赛。游戏本身即为简体中文，镜像把界面默认语言固定为中文并保留 `?lang=en` 英文入口；原站的腾讯云对象存储回退、在线计时赛排行榜与站外链接已移除，全部素材同源读取，成绩与幽灵车只写入浏览器 `localStorage`。完整约 306 MB（首屏约 14 MB，其余在进入后后台补全），支持键鼠与触屏。原页面未声明开源许可证或整包授权条款，按本站「非商业、署名、联系即删」原则收录；随附 `CREDITS.md` 与 `licenses/`（three.js MIT、思源宋体 OFL、Rocketbox MIT 等）。
+
+`cinderwatch/` 是 [Cinderwatch](https://github.com/kevintngo/cinderwatch)（作者 kevintngo，MIT 许可）的非商业汉化静态镜像：一座等距视角的 3D 塔防，火光照亮的塔群守着废墟中的烽火，抵御灰烬隘口、霜落原、泥沼湿地、烬痕熔原与暮色台地五片大地；AI 指挥官从页面打开起自动作战，你随时可以接管。界面、四座防御塔、五片大地、20 种怪物与 6 名首领的名称与说明均已汉化；原版自绘点阵字体增加了中文回退，并随附只含本作用字的思源黑体子集。汉化在源码层完成并重新构建为单文件，完整约 1.2 MB，不向任何外部地址发送请求；支持键鼠、触屏与手柄。随附 `LICENSE`、`CREDITS.md` 与 `licenses/`。
+
+`bilibili-theft-auto/` 是 [BILIBILI THEFT AUTO 1](https://github.com/Work-Fisher/BILIBILI-THEFT-AUTO)（作者 Work-Fisher）的非商业静态收录，只包含仓库中的 `web/` 浏览器版：在虚构的海滨城市月湾自由漫游，步行、开车、听 Moonbay FM、逛商店，也可以抢车兜风、和警察在街上周旋。游戏本身即为简体中文，界面、HUD、地图、商店、电话与任务提示均保持原作。镜像把原版在 GLTFLoader / SkeletonUtils 未就绪时回退到 jsDelivr CDN 的逻辑改为只读本站 `vendor/`，页面不向任何外部地址发送请求；存档、车辆改装、商店与街区状态只写入 `localStorage`。完整约 88 MB，仅支持键鼠。原仓库没有 LICENSE，按本站非商业、署名与联系即删原则收录；“BILIBILI / 哔哩哔哩”品牌归哔哩哔哩所有，本作是原作者的粉丝向同人作品，与官方无关。随附 `CREDITS.md` 与 `licenses/`（three.js MIT、Rocketbox MIT、CC0 音频等）。
+
+`lumina/` 是 [Lumina](https://lumina-static-584822.gitlab.io)（Luminati 的 2.5D 像素艺术引擎展示站，原作者未署名）的非商业汉化静态镜像：带动态光影的立体像素景箱，包含四篇冒险、七张独立关卡与一间关卡编辑器；入口默认中文，同时保留 `game.html` 与 `editor.html`。Google Fonts、外部字体预连接与 Discord 邀请已移除，全部依赖与字体本地化，页面不向任何外部地址发送请求；静态托管下编辑器的 `/api/levels` 会回退到本地关卡目录。完整约 23 MB，以键鼠操作为主。原站与源码仓库均未声明再分发许可，按本站非商业、保留署名、联系即删原则收录；随附 `CREDITS.md` 与 `licenses/`（three.js、lil-gui 与字体许可）。
+
+`summer-cycle-vr/` 是 [Summer Cycle VR](https://github.com/StarKnightt/summer-cycle-vr)（作者 StarKnightt，MIT 许可）的非商业汉化静态镜像：在夏末午后骑车穿过日本乡间，水田、木屋、电线与蝉鸣一路相伴，慢慢骑进暮色。界面、暂停菜单、键位说明与提示已汉化；画面、模型、招牌、音乐与音效均由代码在运行时程序化生成。完整约 1.9 MB，不向任何外部地址发送请求；支持桌面键鼠，也可在 VR 头显中双手扶把骑行（本环境没有头显，VR 路径未在真机实测）。随附 `LICENSE`、`CREDITS.md` 与 `licenses/`。
+
+`skate-park/` 是 [Golden Hour Skatepark](https://github.com/StarKnightt/skate-park)（作者 StarKnightt）的非商业汉化静态镜像：黄金时刻的海滨滑板公园，自由压弯、豚跳、翻板、磨杆与后轮滑，没有关卡与计时；界面、暂停菜单、设置与帮助均已汉化。上游 README 说明暂无开源许可，按本站非商业、保留署名、联系即删原则收录；完整约 6.8 MB，不向任何外部地址发送请求，支持键鼠、手柄与触屏。随附 `CREDITS.md` 与 `licenses/`（three.js、postprocessing、Nunito 与 CC0 素材许可）。
+
+`deep-sea-echo/` 是 bilibili 玩具[深海回响 · DeepSeek × Claude](https://www.bilibili.com/toy/odrdYVqBky9PrVO0/index.html)（原页面未署名作者）的非商业静态镜像，只收录游戏本体：数据海最深处，潮汐与日光只容其一；选择潮汐守望者 DeepSeek 或日轮审判者 Claude，在哥特圣殿的光柱与水镜间展开一场两阶段的 3D Boss 决斗。原作自带完整简体中文；镜像移除了平台性能探针、`toy-sdk.js`、容器 API 与在线排行榜，把「击杀排行」改为只写入 `localStorage` 的本地记录。three.js 与两套字体已本地化，角色模型、场景模型与贴图全部同源读取；完整约 46 MB，页面不向任何外部地址发送请求，需要 WebGL 2，支持键鼠与触屏。随附 `CREDITS.md` 与 `licenses/`（three.js MIT、Libre Caslon Text / Ysabeau Office OFL）。
+
+`guilin-river-drift/` 是 [Li River · Bamboo Raft Drift](https://guilin-river-drift.pages.dev/)（原页面未署名作者）的非商业汉化静态镜像：一叶竹筏沿漓江缓缓漂流，穿过四季、天气与昼夜；可以随时停筏、拖动环顾、取景留影，点亮渔灯，听风听雨。原作自带中英双语，镜像把默认界面改为简体中文并保留中英文切换；原站 Cloudflare 分析与站外「看影片」入口已移除。完整约 48 MB，全部依赖、贴图与音频本地化，页面不向任何外部地址发送请求；支持鼠标、触屏与键盘（`H` 打开场景控制，`F` 跟随中央山体）。近侧岩壁 Metazeon 与岸竹 local.yany 以 CC BY 4.0 授权，环境录音 CC0 / CC BY 4.0；随附 `CREDITS.md` 与 `licenses/`（three.js MIT、Draco Apache-2.0 等）。
+
+`modu-city/` 是 [魔都 City](https://modu.city)（作者 Helloworldrex）的非商业汉化静态镜像：在浏览器里逛上海，外滩、陆家嘴、南京路；步行、开车、坐轮渡、送外卖、拍照，路人和车流在城里自行来往。游戏本身即为简体中文，镜像保留中英文切换；原站的在线对话与反馈接口离线降级为本地预设台词与剪贴板 / 文件导出。完整约 19 MB，页面不向任何外部地址发送请求；优先 WebGPU，加 `?gl=1` 可回退 WebGL 2；支持键盘鼠标与手柄。地图数据 © OpenStreetMap 贡献者（ODbL），随附 `CREDITS.md` 与 `licenses/`（three.js MIT、Rapier Apache-2.0、Rocketbox MIT 等）。
+
+`marble-descent/` 是 [Marble Descent](https://marbledescent.co.uk/)（原页面未署名作者）的非商业汉化静态镜像：六颗弹珠沿雪山赛道一路滚下，转向、跳跃、俯冲、侧冲，躲开漏斗、跳台、摆锤与风道，最先冲线者获胜。标题、菜单、HUD、设置、帮助、赛道编辑器与障碍说明均已汉化，品牌名 Marble Descent 保留。镜像移除在线快速赛、好友房间、锦标赛、每周排行榜、统计与 Discord 登录，保留单人、观看 AI 与赛道编辑器；完整约 2.7 MB（含 72 张帮助配图与全部语言包），页面不向任何外部地址发送请求；支持键盘与触屏。随附 `CREDITS.md` 与 `licenses/`（three.js MIT、Barlow OFL）。
+
+`oudezijds/` 是 [Oudezijds Voorburgwal](https://oudezijds.divergentlabs.xyz/)（原页面未署名作者）的非商业汉化静态镜像：在阿姆斯特丹德瓦伦区沿旧岸前运河散步，红砖山墙、石桥、自行车与运河水光，按 `R` 切换晴、多云、雨、雷暴与雾。标题、载入、开始 / 继续、按键说明、HUD 地名与天气提示均已汉化；街景中的荷兰语店招、路牌与橱窗文字作为场景美术保留。完整约 1.3 MB，单页程序化城市，页面不向任何外部地址发送请求；支持键鼠（指针锁定）。随附 `CREDITS.md` 与 `licenses/`（three.js MIT）。
+
+`fishing-3d/` 是 [Fishing 3D](https://fishing-3d.pages.dev/)（原页面未署名作者）的非商业汉化静态镜像：一叶小舟停在静水湾，划桨找鱼，点击水面抛竿、按住收线，在黎明、正午、金色时刻与星光四种光色里钓起十二种水彩鱼，并用水彩图鉴记下它们。界面、鱼名、图鉴、拟饵、小舟配色、稀有度与提示均已汉化，品牌名 Fishing 3D 保留；Google Fonts 已改为本地字体并补充中文字集。完整约 1.5 MB，页面不向任何外部地址发送请求；支持键鼠与触屏。随附 `CREDITS.md` 与 `licenses/`（three.js、Fraunces / Plus Jakarta Sans / Noto 字体许可）。
+
+`frost-hoard/` 是 bilibili 玩具[极寒末世囤货模拟器](https://www.bilibili.com/toy/frost-hoard/index.html)（A1terE&o · 永生徒QWQ）的非商业静态镜像，只收录游戏本体：72 小时后极寒降临，选择身份与安全屋，赶在末日前进城囤货、改造保温、应付暴雪与突发事件，撑过一天又一天；77 种物资、七种身份与多种结局。原作自带完整简体中文；镜像移除平台性能探针、`toy-sdk.js` 与平台容器接口，隐藏依赖 B站接口的「支持作者」加成面板，把「富二代」改为 150 碎片解锁，排行榜在没有平台接口时使用本机记录。约 140 张图片全部本地化，完整约 11 MB，页面不向任何外部地址发送请求；单页运行，支持鼠标与触屏。随附 `CREDITS.md`。
+
+`eight-fronts/` 是 [Eight Fronts（八关战役）](https://bubucn.com/zh/ai-model-evals/eight-fronts)（mike007jd / Bubu Studio，由 GPT-6-ASTRA 制作，源码 [mike007jd/eightfront-3d](https://github.com/mike007jd/eightfront-3d)，Apache-2.0）的非商业静态镜像：向 8 位横版射击经典致敬的 Three.js 作品，八关战役贯穿横向卷轴、纵深基地与垂直瀑布三种形态；五种武器、手雷、可破坏的关底核心与本地双人合作。用户提供的 `contra-jungle-strike` 旧链接目前 404，作品现以 Eight Fronts 的名称发布，本页按当前正式版本制作。原作自带完整的简体中文、English 与日本語界面，镜像把默认语言设为简体中文并保留三语切换；从 v0.15.0 源码重新构建为单文件，玩法、画面与音频未改动。完整约 2.6 MB，页面不向任何外部地址发送请求；需要桌面浏览器与 WebGL 2，支持键鼠与手柄，不支持触屏战斗。随附 `LICENSE`、`NOTICE.md` 与 `licenses/`（three.js MIT）。
 ## 本地预览
 
 ```bash

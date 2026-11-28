@@ -1,0 +1,95 @@
+{
+  "source": "raft-drift-33 existing foliage geometry; porous sky visibility, no directional sunlight bake",
+  "normalizedUint8": true,
+  "bytes": 59572,
+  "entries": [
+    {
+      "key": "7dc14074",
+      "offset": 0,
+      "count": 16744
+    },
+    {
+      "key": "154a3182",
+      "offset": 16744,
+      "count": 16744
+    },
+    {
+      "key": "cd05e3d8",
+      "offset": 33488,
+      "count": 16744
+    },
+    {
+      "key": "24c8a185",
+      "offset": 50232,
+      "count": 96
+    },
+    {
+      "key": "698a170e",
+      "offset": 50328,
+      "count": 96
+    },
+    {
+      "key": "794a574c",
+      "offset": 50424,
+      "count": 1158
+    },
+    {
+      "key": "14b816ae",
+      "offset": 51582,
+      "count": 96
+    },
+    {
+      "key": "5d847103",
+      "offset": 51678,
+      "count": 1158
+    },
+    {
+      "key": "4bef1e71",
+      "offset": 52836,
+      "count": 1792
+    },
+    {
+      "key": "8a9e9cb2",
+      "offset": 54628,
+      "count": 1792
+    },
+    {
+      "key": "4a20cbd3",
+      "offset": 56420,
+      "count": 1792
+    },
+    {
+      "key": "da64e22d",
+      "offset": 58212,
+      "count": 432
+    },
+    {
+      "key": "ebb5158f",
+      "offset": 58644,
+      "count": 48
+    },
+    {
+      "key": "ef6ce47d",
+      "offset": 58692,
+      "count": 112
+    },
+    {
+      "key": "7e318d5d",
+      "offset": 58804,
+      "count": 256,
+      "family": "rock-ledge-shrubs"
+    },
+    {
+      "key": "421fe744",
+      "offset": 59060,
+      "count": 256,
+      "family": "rock-ledge-shrubs"
+    },
+    {
+      "key": "e9f47287",
+      "offset": 59316,
+      "count": 256,
+      "family": "rock-ledge-shrubs"
+    }
+  ]
+}

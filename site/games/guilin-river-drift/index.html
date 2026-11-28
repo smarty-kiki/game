@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<!--
+  漓江 · 筏上慢行 · Li River · Bamboo Raft Drift
+  Original game: https://guilin-river-drift.pages.dev/ (the original page does not name an author, so none is invented here).
+  This page is a non-commercial static mirror by PLAY/ARCHIVE · 玩者档案.
+  本页为 PLAY/ARCHIVE 非商业镜像：全部资源（场景、模型、贴图、音频与脚本）均已本地化，页面不向任何外部地址发送请求；原站的 Cloudflare 分析脚本与站外「看影片」入口已移除。
+  The interface defaults to Simplified Chinese; a 中文 / English switch sits at the bottom of the scene controls.
+  Takedown contact: 378031327@qq.com.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="在桂林山水间沿漓江漂流：一叶竹筏穿过四季、天气与昼夜，可以随时停筏观景、取景留影。内置简体中文界面。">
+<meta name="theme-color" content="#203c30">
+<meta name="author" content="原页面未署名作者">
+<title>漓江 · 筏上慢行 · Li River · Bamboo Raft Drift</title>
+<link rel="canonical" href="https://game.yao-yang.cn/games/guilin-river-drift/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PLAY/ARCHIVE · 玩者档案">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="漓江 · 筏上慢行 · Li River · Bamboo Raft Drift">
+<meta property="og:description" content="在桂林山水间沿漓江漂流：一叶竹筏穿过四季、天气与昼夜，可以随时停筏观景、取景留影。内置简体中文界面。">
+<meta property="og:url" content="https://game.yao-yang.cn/games/guilin-river-drift/">
+<meta property="og:image" content="https://game.yao-yang.cn/assets/world-41-hero.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="《漓江 · 筏上慢行》的游玩画面：一叶竹筏沿漓江缓缓漂流，两岸是薄雾中的喀斯特峰林与竹丛。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="漓江 · 筏上慢行 · Li River · Bamboo Raft Drift">
+<meta name="twitter:description" content="在桂林山水间沿漓江漂流：一叶竹筏穿过四季、天气与昼夜，可以随时停筏观景、取景留影。">
+<meta name="twitter:image" content="https://game.yao-yang.cn/assets/world-41-hero.webp">
+<meta name="twitter:image:alt" content="《漓江 · 筏上慢行》的游玩画面：一叶竹筏沿漓江缓缓漂流，两岸是薄雾中的喀斯特峰林与竹丛。">
+<link rel="icon" href="data:,">
+<link rel="preload" href="./assets/metazeon-front-v1.f32" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="./assets/karst-canopy-albedo-v1.webp" as="image" crossorigin="anonymous">
+<link rel="preload" href="./assets/bamboo-sprig-v1.webp" as="image" crossorigin="anonymous">
+<link rel="preload" href="./assets/evergreen-sprig-v1.webp" as="image" crossorigin="anonymous">
+<link rel="preload" href="./assets/metazeon-front-v1.webp" as="image" crossorigin="anonymous">
+<link rel="preload" href="./assets/weathered-bamboo-v1.webp" as="image" crossorigin="anonymous">
+<link rel="preload" href="./assets/karst-limestone-albedo-v2.webp" as="image" crossorigin="anonymous">
+<link rel="preload" href="./assets/shared-karst-surface-v1/colour.webp" as="image" crossorigin="anonymous">
+<link rel="preload" href="./assets/central-cliff-surface-v1/colour.webp" as="image" crossorigin="anonymous">
+<link rel="preload" href="./assets/sky-study/cloud-fields.webp" as="image" crossorigin="anonymous">
+<link rel="preload" href="./assets/branchlet-bamboo-v1/visibility.bin" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="./assets/branchlet-bamboo-v1/leaf.webp" as="image" crossorigin="anonymous">
+<link rel="preload" href="./assets/branchlet-bamboo-v1/visibility.json" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="./assets/left-cliff-surface-v1/colour.webp" as="image" crossorigin="anonymous">
+<link rel="preload" href="./assets/canopy-light-v1/visibility.bin" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="./assets/canopy-light-v1/visibility.json" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="./assets/cohesive-cliff-surface-v1/colour.webp" as="image" crossorigin="anonymous">
+<style id="raft-loader-style">
+
+#loading.raft-loader{position:fixed;z-index:10;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 46%,#e8ede3 0,#dbe4d9 57%,#d1ded3 100%);color:#506858;overflow:hidden}
+#loading .loader-scene{width:220px;height:174px;position:relative}
+#loading svg{display:block;width:220px;height:174px;stroke:none;fill:none;overflow:visible}
+#loading .raft-drift{transform-box:fill-box;transform-origin:center;animation:raft-drift 5.4s cubic-bezier(.42,0,.58,1) infinite}
+#loading .water-light{transform-box:fill-box;transform-origin:center;animation:water-light 5.4s ease-in-out infinite}
+#loading .water-light.far{animation-delay:-2.7s}
+@keyframes raft-drift{0%,100%{transform:translate(-10px,1px) rotate(-1.5deg)}50%{transform:translate(10px,-1px) rotate(1.5deg)}}
+@keyframes water-light{0%,100%{opacity:.28;transform:scaleX(.9)}50%{opacity:.56;transform:scaleX(1.08)}}
+@media(prefers-reduced-motion:reduce){#loading .raft-drift,#loading .water-light{animation:none}}
+#loading.raft-loader.failed{padding:28px;box-sizing:border-box;text-align:center;font:13px/1.8 system-ui}
+#loading.raft-loader.failed button{margin-top:15px;border:1px solid #81927c;border-radius:20px;background:#eef1e7;padding:8px 20px;color:#304a3d;cursor:pointer}
+</style>  <script type="module" crossorigin src="./assets/index-9j4_JaBR.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/preload-helper-DUQ4Gc3Z.js">
+</head>
+<body><main id="scene"></main><div id="loading" class="raft-loader" role="status" aria-label="正在载入漓江"><div class="loader-scene" aria-hidden="true"><svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bamboo-shade" x1="0" x2="1"><stop stop-color="#7d8057"/><stop offset=".38" stop-color="#c1b783"/><stop offset=".62" stop-color="#b8ad76"/><stop offset="1" stop-color="#7f8359"/></linearGradient><symbol id="loader-culm" viewBox="0 0 11 94"><rect x=".5" y="2" width="10" height="88" rx="4.6" fill="url(#bamboo-shade)"/><path d="M2.1 18q3.5 1.2 6.8 0M2.1 47q3.5 1.2 6.8 0M2.1 74q3.5 1.2 6.8 0" stroke="#6d7453" stroke-width="1.2" fill="none"/><path d="M3.2 5v9m0 10v18m0 11v16m0 12v4" stroke="#e0d4a2" stroke-width=".7" opacity=".54"/><ellipse cx="5.5" cy="89" rx="5" ry="2.7" fill="#c6bc8c"/><ellipse cx="5.5" cy="89" rx="2.5" ry="1.2" fill="#7e8056"/></symbol></defs>
+<g class="water-light far" stroke="#7f9a8a" stroke-width="1.05" fill="none" stroke-linecap="round"><path d="M59 102c-22 7-25 16-9 22m7 5c12 4 27 6 47 5M158 88c21 0 35 4 43 10"/></g>
+<g class="raft-drift"><ellipse cx="122" cy="120" rx="45" ry="10" fill="#829b80" opacity=".13"/><g transform="translate(58 117) scale(1 .62) rotate(-68)">
+<use href="#loader-culm" x="0" y="2" width="11" height="94"/><use href="#loader-culm" x="10" y="0" width="11" height="94"/><use href="#loader-culm" x="20" y="-2" width="11" height="94"/><use href="#loader-culm" x="30" y="1" width="11" height="94"/><use href="#loader-culm" x="40" y="-1" width="11" height="94"/><use href="#loader-culm" x="50" y="2" width="11" height="94"/><use href="#loader-culm" x="60" y="0" width="11" height="94"/>
+<rect x="-4" y="23" width="79" height="5.5" rx="2.4" fill="#767a51"/><path d="M-1 24h72" stroke="#b9b583" stroke-width="1"/>
+<rect x="-4" y="66" width="79" height="5.5" rx="2.4" fill="#72784f"/><path d="M-1 67h72" stroke="#b9b583" stroke-width="1"/>
+<g stroke="#d0c9a3" stroke-width="1.35" fill="none"><path d="M8 22v7m2-7v7m49-7v7m2-7v7M8 65v8m2-8v8m49-8v8m2-8v8"/><path d="M28 29c-9-5-15 2-9 7s21 4 19-2-9-4-11 2 5 10 12 8" stroke-width="1.6" stroke-linecap="round"/></g>
+</g></g>
+<g class="water-light" stroke="#739282" stroke-width="1.1" fill="none" stroke-linecap="round"><path d="M43 137c16 7 35 9 55 8m30-1c29-2 52-10 58-18M165 151c10-2 20-6 27-10"/></g></svg></div></div></body></html>

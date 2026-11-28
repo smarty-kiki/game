@@ -1,0 +1,32 @@
+{
+  "source": "Connected branchlet study; true solid leaf area, not alpha-card occupied fraction. Same 16-direction, 0.65 m grid, 4 m reach estimator as formal canopy; strength remains .55.",
+  "bytes": 206640,
+  "entries": [
+    {
+      "type": 0,
+      "key": "7b4ed6ad",
+      "offset": 0,
+      "count": 103320,
+      "triangles": 63000,
+      "leaves": 20160,
+      "totalLeafArea": 457.9079311206381,
+      "visibility": {
+        "min": 0.24728891273793155,
+        "mean": 0.571010382931921
+      }
+    },
+    {
+      "type": 1,
+      "key": "4d558766",
+      "offset": 103320,
+      "count": 103320,
+      "triangles": 63000,
+      "leaves": 20160,
+      "totalLeafArea": 457.2997856660797,
+      "visibility": {
+        "min": 0.24570844277047132,
+        "mean": 0.5803396410511651
+      }
+    }
+  ]
+}

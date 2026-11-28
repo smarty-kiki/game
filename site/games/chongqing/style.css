@@ -1,0 +1,261 @@
+/* 第七段：界面统一成一套。字体两种（标题和景点名用思源宋体的子集，其余用系统黑体），颜色三种（白字、暖金、深色半透明底），动效一种（淡入淡出加一点位移） */
+@font-face{font-family:"CQ Serif";src:url(./font/serif-sub.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--gold:#f0c35a;--ink:rgba(10,12,16,.56);--line:rgba(255,255,255,.28);--ui:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;--serif:"CQ Serif","Songti SC","Noto Serif SC","Source Han Serif SC",serif;--ease:cubic-bezier(.22,.61,.36,1)}
+html,body{margin:0;height:100%;background:#0b0d12;overflow:hidden;font-family:var(--ui);color:#fff}
+html,body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+body>canvas:not(#map):not(#xf){display:block;width:100vw;height:100vh}
+button{font:inherit;color:inherit}
+body:not(.en) .en,body.en .zh{display:none}
+
+/* ---------- 开始页：加载时是一张实时画面的截图慢慢推，加载完截图淡掉，露出后面实时的场景 ---------- */
+#load{position:fixed;inset:0;z-index:6;transition:opacity 1.1s var(--ease)}
+#load.off{display:none}
+#load.go{opacity:0;pointer-events:none;transition:opacity 1.1s var(--ease),display 1.1s allow-discrete}
+#cover{position:absolute;inset:0;overflow:hidden;background:#0b0d12;transition:opacity 1.8s ease}
+#cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 46s ease-in-out infinite alternate;will-change:transform}
+#cover-2{opacity:0;animation:kb 46s ease-in-out infinite alternate-reverse,swap 20s ease-in-out 6s infinite}
+@keyframes kb{from{transform:scale(1.04) translate(-.8%,.4%)}to{transform:scale(1.15) translate(1%,-.8%)}}
+@keyframes swap{0%,8%{opacity:0}20%,58%{opacity:1}70%,100%{opacity:0}}
+#load.ready #cover{opacity:0}
+#load-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,8,12,.82),rgba(6,8,12,.18) 46%,rgba(6,8,12,0) 70%),linear-gradient(to right,rgba(6,8,12,.42),rgba(6,8,12,0) 58%)}
+#load-main{position:absolute;left:clamp(28px,7vw,120px);bottom:clamp(64px,13vh,150px);text-shadow:0 2px 24px rgba(0,0,0,.55)}
+#load-en{font-family:var(--serif);font-size:clamp(11px,1.05vw,15px);letter-spacing:.62em;opacity:.82;margin:0 0 .4em .3em}
+#load-title{font-family:var(--serif);font-weight:700;font-size:clamp(76px,11.5vw,176px);line-height:1;letter-spacing:.12em;margin-left:-.04em}
+#load-sub{font-size:clamp(13px,1.15vw,17px);letter-spacing:.22em;opacity:.86;margin:1.5em 0 0 .3em}
+#start-area{position:relative;margin:30px 0 0 .3em}
+#load-prog{position:absolute;inset:0;pointer-events:none;transition:opacity .8s ease}
+#load-bar{width:min(300px,62vw);height:2px;background:rgba(255,255,255,.2);overflow:hidden}
+#load-fill{height:100%;width:100%;background:var(--gold);transform-origin:left center;transform:scaleX(0);transition:transform .3s linear}
+#load-text{font-size:12px;letter-spacing:.08em;opacity:.7;margin-top:12px;font-variant-numeric:tabular-nums}
+#start{margin:0;padding:13px 40px 13px 44px;font-size:16px;letter-spacing:.42em;color:#17130a;background:var(--gold);border:0;border-radius:999px;cursor:pointer;white-space:nowrap;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .9s var(--ease) .5s,transform .9s var(--ease) .5s,visibility 0s .5s,background .2s,box-shadow .2s;box-shadow:0 6px 30px rgba(0,0,0,.35)}
+body.en #start{letter-spacing:.24em}
+#start:hover{background:#ffd679;box-shadow:0 6px 36px rgba(240,195,90,.45)}
+#load.ready #start{opacity:1;visibility:visible;transform:none}
+#load.ready #load-prog{opacity:0}
+#load-note{position:absolute;right:clamp(20px,3vw,44px);bottom:clamp(18px,3vh,34px);font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,.62);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#load-note a{color:inherit;margin-left:1.6em;text-underline-offset:3px}
+#load-note .mob{display:none}
+
+/* ---------- 游戏里的界面。点「开始」之前都不显示（body.live 是开始以后加的） ---------- */
+#hud,#bar,#map,#tip,#card{transition:opacity .9s var(--ease),transform .9s var(--ease)}
+body:not(.live) #hud,body:not(.live) #bar,body:not(.live) #map{opacity:0;visibility:hidden;pointer-events:none}
+#map{position:fixed;right:24px;top:22px;width:300px;height:166px;border-radius:6px;pointer-events:none;z-index:3;opacity:.92}
+#map.off{display:none}
+#hud{position:fixed;left:32px;bottom:26px;text-shadow:0 1px 10px rgba(0,0,0,.7);pointer-events:none;z-index:3}
+#hud.off{display:none}
+#mode-name{font-size:12px;letter-spacing:.3em;opacity:.78}
+#spd{font-size:52px;font-weight:600;letter-spacing:1px;font-variant-numeric:tabular-nums;line-height:1.15}
+#spd small{font-size:13px;font-weight:400;opacity:.75;margin-left:8px;letter-spacing:.1em}
+#spd.off,#mode-name.off{display:none}
+#tip{position:fixed;left:50%;bottom:74px;transform:translate(-50%,6px);white-space:nowrap;font-size:13px;letter-spacing:.12em;padding:8px 20px;border-radius:999px;background:var(--ink);opacity:0;pointer-events:none;z-index:3}
+#tip.on{opacity:.96;transform:translate(-50%,0)}
+#bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap;padding:5px 8px;border-radius:999px;background:var(--ink);z-index:3;display:flex;align-items:center;gap:2px}
+body.idle #bar{opacity:.55}
+#bar:hover{opacity:1}
+#bar button{font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.88);background:transparent;border:0;border-radius:999px;padding:6px 11px;cursor:pointer;transition:background .2s,color .2s}
+#bar button b{font-weight:600;color:var(--gold);margin-right:6px;font-size:12px}
+#bar button:hover{background:rgba(255,255,255,.14);color:#fff}
+#bar button.on{background:var(--gold);color:#17130a}
+#bar button.on b{color:#17130a}
+#bar .sep{width:1px;height:14px;background:var(--line);margin:0 6px}
+/* 景点的名字卡：到了地方从左上角淡出来，停几秒自己淡掉 */
+#card{position:fixed;left:0;top:26px;padding:14px 64px 16px 32px;pointer-events:none;z-index:3;opacity:0;transform:translateX(-10px);background:linear-gradient(90deg,rgba(8,10,14,.84),rgba(8,10,14,.74) 55%,rgba(8,10,14,.4) 82%,rgba(8,10,14,0));text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 14px rgba(0,0,0,.5);max-width:min(640px,78vw);box-sizing:border-box}
+#card::before{content:"";position:absolute;left:0;top:14px;bottom:16px;width:3px;background:var(--gold)}
+#card.on{opacity:1;transform:none}
+#card-title{font-family:var(--serif);font-weight:700;font-size:34px;letter-spacing:.16em;line-height:1.2}
+body.en #card-title{letter-spacing:.04em;font-size:30px}
+#card-en{font-family:var(--serif);font-size:12px;letter-spacing:.34em;opacity:.9;margin-top:5px;text-transform:uppercase}
+body.en #card-en{letter-spacing:.3em;text-transform:none;font-size:13px}
+#card-text{font-size:13px;line-height:1.7;letter-spacing:.04em;opacity:.95;margin-top:9px;white-space:pre-line;text-wrap:balance}
+#card-text:empty{display:none}
+/* 换走法、换时间、自动游览换段：把上一帧盖在上面慢慢淡掉 */
+#xf{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:2;opacity:0;pointer-events:none}
+/* 拍照 */
+#photo{position:fixed;left:0;right:0;bottom:26px;display:none;align-items:center;justify-content:center;gap:22px;z-index:3;pointer-events:none}
+body.photoui #photo{display:flex}
+#photo-tip{position:absolute;bottom:84px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;letter-spacing:.12em;padding:8px 20px;border-radius:999px;background:var(--ink);opacity:0;transition:opacity .9s var(--ease)}
+#photo-tip.on{opacity:.96}
+#shutter{pointer-events:auto;width:64px;height:64px;border-radius:50%;border:3px solid #fff;background:transparent;padding:0;cursor:pointer;position:relative;box-shadow:0 2px 18px rgba(0,0,0,.4);transition:transform .15s}
+#shutter::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff;transition:transform .15s,background .2s}
+#shutter:hover::after{background:var(--gold)}
+#shutter:active::after{transform:scale(.86)}
+#photo-x{pointer-events:auto;position:absolute;left:calc(50% + 62px);width:38px;height:38px;border-radius:50%;border:0;background:var(--ink);font-size:20px;line-height:1;cursor:pointer;opacity:.85}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:7}
+#flash.on{animation:flash .5s ease-out}
+@keyframes flash{0%{opacity:.75}100%{opacity:0}}
+#toast{position:fixed;left:50%;top:30px;transform:translate(-50%,-8px);white-space:nowrap;font-size:13px;letter-spacing:.12em;padding:9px 22px;border-radius:999px;background:var(--ink);opacity:0;pointer-events:none;z-index:7;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+#toast.on{opacity:.96;transform:translate(-50%,0)}
+body.photo #hud,body.photo #bar,body.photo #card,body.photo #map,body.photo #tip{display:none}
+
+/* ---------- 素材来源页 ---------- */
+body.doc{overflow:auto;height:auto;padding:56px min(8vw,90px) 80px;line-height:1.85;font-size:15px;max-width:860px;touch-action:auto;-webkit-user-select:text;user-select:text;color:rgba(255,255,255,.88)}
+html:has(body.doc){touch-action:auto;overflow:auto;height:auto}
+body.doc h1{font-family:var(--serif);font-size:34px;letter-spacing:.14em;margin:0 0 .6em;color:#fff}
+body.doc h2{font-size:15px;letter-spacing:.2em;margin-top:34px;color:var(--gold);font-weight:600}
+body.doc a{color:#fff;text-underline-offset:3px;text-decoration-color:var(--line)}
+body.doc a:hover{text-decoration-color:var(--gold)}
+
+/* ---------- 「建议用电脑打开」那一页 ---------- */
+#gate{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0d12;z-index:8;padding:24px;box-sizing:border-box;text-align:center}
+#gate.off{display:none}
+#gate-title{font-size:24px;letter-spacing:.14em;margin-bottom:12px}
+#gate-text{font-size:14.5px;line-height:1.8;opacity:.8;max-width:560px;margin-bottom:20px}
+#gate-img{width:min(640px,100%);height:auto;border-radius:6px;margin-bottom:22px}
+#gate-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#gate-btns button{font-size:15px;padding:12px 24px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#fff;cursor:pointer}
+#gate-btns #gate-copy{background:var(--gold);color:#17130a;border-color:var(--gold)}
+#gate-btns button.off{display:none}
+
+/* ---------- 手机。body.mobile 是 js/boot.js 认出手机、平板以后加的 ---------- */
+body.mobile #load-note .desk{display:none}
+body.mobile #load-note .mob{display:inline}
+body.mobile #map,body.mobile #spd{display:none}
+body.mobile #hud{left:16px;bottom:calc(84px + env(safe-area-inset-bottom))}
+body.mobile #tip{bottom:calc(120px + env(safe-area-inset-bottom));font-size:13px}
+body.mobile #bar{bottom:calc(14px + env(safe-area-inset-bottom));padding:6px;gap:3px;max-width:calc(100vw - 16px);box-sizing:border-box;border-radius:28px}
+body.mobile.idle #bar{opacity:.6}
+body.mobile #bar button{font-size:14px;padding:12px 11px;min-width:46px;min-height:46px}
+body.mobile #bar .sep{margin:0 2px}
+body.mobile #photo{bottom:calc(22px + env(safe-area-inset-bottom))}
+body.mobile #shutter{width:70px;height:70px}
+body.mobile #photo-x{left:calc(50% + 66px);width:44px;height:44px}
+@media (orientation:portrait){
+  /* 竖着拿手机：底栏一行放不下（最右边的按钮伸到屏幕外面点不到），折成两行；车速和提示跟着往上让 */
+  body.mobile #bar,body.pad.driving #bar{flex-wrap:wrap;justify-content:center;row-gap:2px;left:8px;right:8px;transform:none;max-width:none}
+  body.mobile #bar .sep{display:none}
+  body.mobile #hud{bottom:calc(132px + env(safe-area-inset-bottom))}
+  body.mobile #tip{bottom:calc(168px + env(safe-area-inset-bottom))}
+  body.mobile #load-main{left:0;right:0;bottom:calc(15vh + env(safe-area-inset-bottom));text-align:center}
+  body.mobile #load-title{font-size:min(27vw,128px);margin-left:.12em}
+  body.mobile #load-en{margin-left:.62em;font-size:12px}
+  body.mobile #load-sub{margin-left:.22em;font-size:13px;letter-spacing:.16em}
+  body.mobile #load-prog{margin-left:0}
+  body.mobile #load-bar{margin:0 auto;width:min(220px,56vw)}
+  body.mobile #start{padding:15px 46px 15px 52px;font-size:17px}
+  body.mobile #walk-starts{justify-content:center}
+  body.mobile #load-note{left:22px;right:22px;text-align:center;line-height:1.8;bottom:calc(16px + env(safe-area-inset-bottom));font-size:11.5px}
+  body.mobile #load-note a{display:block;margin:0}
+  body.mobile #load-shade{background:linear-gradient(to top,rgba(6,8,12,.9),rgba(6,8,12,.3) 48%,rgba(6,8,12,0) 72%)}
+}
+@media (orientation:landscape){
+  body.mobile #load-main{bottom:max(56px,16vh)}
+  body.mobile #load-title{font-size:min(22vh,110px)}
+  body.mobile #load-sub{margin-top:1em;font-size:13px}
+  body.mobile #start-area{margin-top:16px}
+  body.mobile #start{padding:11px 36px 11px 40px}
+  body.mobile #load-note{font-size:11px;bottom:12px}
+  #gate-img{width:min(360px,60%)}
+}
+
+/* ---------- 手机开车（第八段）：横着拿，左手一条拖动的方向条，右手油门、刹车、手刹。竖着拿时提示横过来 ---------- */
+#pad,#rotate{display:none}
+body.pad.driving #pad{display:block}
+#pad{position:fixed;inset:0;z-index:4;pointer-events:none;-webkit-user-select:none;user-select:none;touch-action:none}
+#pad>*{pointer-events:auto;touch-action:none}
+#pad-steer{position:absolute;left:calc(18px + env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));width:min(38vw,300px);height:84px;border-radius:42px;background:rgba(10,12,16,.38);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#pad-steer i{position:absolute;top:50%;width:0;height:0;border:9px solid transparent;margin-top:-9px;opacity:.6}
+#pad-steer i.l{left:20px;border-right-color:#fff;border-left-width:0}
+#pad-steer i.r{right:20px;border-left-color:#fff;border-right-width:0}
+#pad-knob{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 2px 14px rgba(0,0,0,.4);transition:transform .12s var(--ease)}
+#pad-steer.on #pad-knob{transition:none;background:var(--gold)}
+#pad button{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(10,12,16,.42);color:#fff;font-size:15px;letter-spacing:.08em;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent}
+#pad button.on{background:var(--gold);color:#17130a;border-color:var(--gold)}
+#pad-gas{right:calc(20px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:96px;height:96px;font-size:17px}
+#pad-brk{right:calc(128px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:76px;height:76px}
+#pad-hb{right:calc(26px + env(safe-area-inset-right));bottom:calc(128px + env(safe-area-inset-bottom));width:60px;height:60px;font-size:13px}
+#pad-r{left:calc(18px + env(safe-area-inset-left));bottom:calc(118px + env(safe-area-inset-bottom));width:auto;height:36px;padding:0 16px;border-radius:18px;font-size:12.5px;opacity:.85}
+#pad button{touch-action:none}
+body.pad.driving #bar{bottom:auto;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%) scale(.82);transform-origin:50% 0;opacity:.8}
+body.pad.driving #spd{display:block;position:fixed;right:calc(22px + env(safe-area-inset-right));top:calc(64px + env(safe-area-inset-top));font-size:34px;text-align:right}
+body.pad.driving #mode-name{display:none}
+body.pad.driving #tip{bottom:auto;top:calc(64px + env(safe-area-inset-top))}
+body.pad.driving #card{top:calc(60px + env(safe-area-inset-top))}
+body.photo #pad{display:none!important}
+@media (orientation:portrait){
+  /* 竖着拿也能开（11/18 重庆朋友：「手机端开车那里横屏不了 开不了车」——手机锁了竖屏、或者在微信里打开，根本横不过来，原来竖着只给一句「把手机横过来」）。
+     按钮整体抬到两行底栏上面；「横过来」改成顶上一条小提示，几秒后自己淡掉，不挡画面也不挡手 */
+  body.pad.driving #pad-steer{bottom:calc(138px + env(safe-area-inset-bottom));width:min(46vw,300px);height:76px}
+  body.pad.driving #pad-knob{width:58px;height:58px;margin:-29px 0 0 -29px}
+  body.pad.driving #pad-gas{bottom:calc(132px + env(safe-area-inset-bottom));width:88px;height:88px;right:calc(14px + env(safe-area-inset-right))}
+  body.pad.driving #pad-brk{bottom:calc(228px + env(safe-area-inset-bottom));right:calc(20px + env(safe-area-inset-right));width:72px;height:72px}
+  body.pad.driving #pad-hb{bottom:calc(138px + env(safe-area-inset-bottom));right:calc(112px + env(safe-area-inset-right));width:56px;height:56px}
+  body.pad.driving #pad-r{bottom:calc(226px + env(safe-area-inset-bottom))}
+  body.pad.driving #tip,body.pad.driving #mode-name{display:none}
+  body.pad.driving #hud{bottom:auto}
+  body.pad.driving #rotate{display:flex;position:fixed;left:50%;top:calc(112px + env(safe-area-inset-top));transform:translateX(-50%);z-index:5;flex-direction:row;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;background:var(--ink);font-size:13px;letter-spacing:.06em;white-space:nowrap;pointer-events:none;animation:rothint 6s var(--ease) forwards}
+  #rotate-ico{width:14px;height:23px;border:1.5px solid #fff;border-radius:4px;animation:rot 2.4s var(--ease) infinite}
+  body.pad.driving #bar{top:auto;bottom:calc(14px + env(safe-area-inset-bottom));transform:none;opacity:1}
+}
+@keyframes rothint{0%,70%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes rot{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+
+/* ---------- 计时赛（第八段）：顶上的表、倒数的大字、选路线和成绩的面板 ---------- */
+#race-hud,#race-big,#race-panel{display:none}
+/* 步行触控，摇杆和右手按钮可同时按。 */
+#walk-actions,#walk-hint,#walk-stick[hidden],#walk-actions button[hidden]{display:none}
+#walk-hint{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:4;background:var(--ink);color:white;border-radius:20px;padding:8px 16px;pointer-events:none}
+body.walking.live:not(.photo):not(.pad) #walk-hint:not(:empty){display:block}
+#walk-fade{position:fixed;inset:0;z-index:6;background:#14181b;opacity:0;pointer-events:none}
+#train-out{display:none}
+body.pad.walking #map{display:block;right:10px;top:10px;width:116px;height:64px}
+body.photo #walk-stick,body.photo.walking #map{display:none}
+@media(orientation:portrait){
+  #pad #pad-out{left:calc(18px + env(safe-area-inset-left));bottom:calc(272px + env(safe-area-inset-bottom))}
+  body.pad{--walk-primary:88px;--walk-secondary:72px}
+  body.pad.walking #bar{left:8px;right:8px;transform:none;flex-wrap:wrap;justify-content:center}
+}
+
+body.walking.live:not(.pad):not(.photo) #walk-actions{display:block;position:fixed;right:24px;bottom:76px;z-index:4}
+body.walking:not(.pad) #walk-actions button:not(#walk-call){display:none}
+
+body.pad:not(.mobile) #bar{width:max-content;max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center;box-sizing:border-box}
+body.pad.driving:not(.mobile) #map{top:72px;right:12px;width:144px;height:80px}
+
+#walk-place{position:fixed;top:max(26px,env(safe-area-inset-top));left:0;z-index:4;pointer-events:none;padding:8px 32px;color:white;background:linear-gradient(90deg,#0b1019e8,#0b101980);border-radius:0 6px 6px 0;font-size:15px;opacity:0;transition:opacity .35s}
+body.walking:not(.photo) #walk-place.on{opacity:1}
+body:not(.mobile):has(#walk-place.on) #card{opacity:0}
+
+
+#walk-starts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;visibility:hidden;opacity:0;transition:opacity .9s ease .5s}
+#walk-starts button{background:transparent;border:1px solid rgba(255,255,255,.65);border-radius:24px;padding:9px 16px;font-size:14px;white-space:nowrap;text-shadow:0 1px 4px #121212;cursor:pointer}
+#walk-starts button:hover,#walk-starts button:focus-visible{border-color:var(--gold);color:var(--gold)}
+#load.ready #walk-starts{visibility:visible;opacity:1}
+#place-stack{display:contents}
+body.mobile #place-stack{position:fixed;display:flex;flex-direction:column;align-items:flex-start;z-index:3;pointer-events:none;left:env(safe-area-inset-left);top:calc(8px + env(safe-area-inset-top));max-width:62vw}
+body.mobile #place-stack #card{position:relative;top:auto;max-width:100%;padding:8px 16px 9px}
+body.mobile #card-title{font-size:21px}
+body.mobile #card-en{font-size:10px;margin-top:2px;letter-spacing:.15em}
+body.mobile #card-text{font-size:12px;line-height:1.35;margin-top:5px}
+body.mobile #walk-place{position:absolute;top:0;padding:5px 16px;font-size:13px}
+body.mobile #card.on + #walk-place{top:calc(100% + 4px)}
+body.mobile #card:not(.on) + #walk-place{transition:opacity .35s,top 0s .9s}
+body.mobile #walk-starts button{font-size:14px;min-height:42px;padding:7px 12px}
+@media(orientation:portrait){
+  body.mobile #load:not(.off){display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(16px,4vh,44px);padding:0 12px max(12px,env(safe-area-inset-bottom))}
+  body.mobile #load-main,body.mobile #load-note{position:relative;inset:auto}
+  body.mobile #start-area{margin-left:0}
+  body.mobile #walk-starts button{font-size:15px}
+}
+@media(orientation:landscape){
+  body.mobile #place-stack{max-width:38vw}
+  body.mobile:has(#tip.on) #place-stack,body.mobile:is(.walking,.riding):has(#walk-hint:not(:empty)) #place-stack{top:calc(48px + env(safe-area-inset-top))}
+  body.mobile #tip,body.mobile:is(.walking,.riding,.driving) :is(#tip,#walk-hint){top:calc(6px + env(safe-area-inset-top));bottom:auto;max-width:88vw;width:max-content;white-space:normal;text-align:center;background:rgba(10,12,16,.85);font-size:12px;line-height:1.35}
+}
+
+body:not(.walking) #switch-character{display:none}
+
+body.walk-locked.walking:not(.photo):not(.borrowing)::after{content:"";position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:4px;height:4px;border-radius:50%;background:#fffa;pointer-events:none;z-index:4}
+body.walk-locked.walking #tip{opacity:.9}
+body.walking.live:not(.pad):has(#tip.on) #walk-hint{bottom:120px}
+.rc-clear{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;margin:4px 0 14px;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font:inherit;text-align:left;cursor:pointer}
+.rc-clear.on{border-color:var(--gold);background:rgba(242,194,78,.14)}
+.rc-clear i{flex:none;width:42px;height:24px;border-radius:999px;background:rgba(255,255,255,.25);position:relative;transition:background .2s}
+.rc-clear i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.rc-clear.on i{background:var(--gold)}.rc-clear.on i::after{transform:translateX(18px)}
+.rc-clear b{display:block;font-size:15px;letter-spacing:.06em}.rc-clear small{display:block;margin-top:2px;font-size:12px;opacity:.72}
+.rc-row.ref{opacity:.82;border-top:1px dashed rgba(255,255,255,.22);margin-top:4px;padding-top:6px}.rc-row.ref .n{font-style:italic}.rc-row.ref .r{color:var(--gold)}
+
+body:not(.walking) #walk-view-desktop{display:none}
+body.pad #walk-view{position:absolute;right:0;bottom:calc(var(--walk-primary) + 7px)}
+body.pad #walk-view[aria-pressed="true"]{border-color:var(--gold)}
+body:not(.tpv) #walk-view{display:none!important}

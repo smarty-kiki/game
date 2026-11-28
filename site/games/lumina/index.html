@@ -1,0 +1,216 @@
+<!doctype html>
+<!--
+  流明工坊 · Luminati
+  Original site: https://lumina-static-584822.gitlab.io/ (source: https://gitlab.com/stubborn-hug/lumina-static)
+  The original project does not name an author, so none is invented here.
+  This is a non-commercial static mirror of the Luminati 2.5D pixel-art engine showcase, campaigns, levels and editor.
+  All fonts, scripts and level data are served locally; the Google Fonts request, external font preloads and Discord invite are removed.
+  Non-commercial static mirror hosted by PLAY/ARCHIVE · 玩者档案. Takedown contact: 378031327@qq.com.
+-->
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>流明工坊 · Luminati — 2.5D 像素艺术引擎</title>
+  <meta name="description" content="流明工坊（Luminati）是建立在 three.js 上的 2.5D 像素艺术引擎展示台：游玩四篇冒险与七张独立关卡，或在编辑器里铺设地形、放置村民并试玩。" />
+  <meta name="theme-color" content="#0b0a10" />
+  <link rel="canonical" href="https://game.yao-yang.cn/games/lumina/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PLAY/ARCHIVE · 玩者档案" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="流明工坊 · Luminati — 2.5D 像素艺术引擎" />
+  <meta property="og:description" content="流明工坊（Luminati）是建立在 three.js 上的 2.5D 像素艺术引擎展示台：游玩四篇冒险与七张独立关卡，或在编辑器里铺设地形、放置村民并试玩。" />
+  <meta property="og:url" content="https://game.yao-yang.cn/games/lumina/" />
+  <meta property="og:image" content="https://game.yao-yang.cn/assets/world-45-hero.webp" />
+  <meta property="og:image:type" content="image/webp" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="《流明工坊》的游玩画面：像素风的中世纪村庄摆在立体的景箱中，房屋、树木和村民投下柔和的阴影，界面显示中文提示。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="流明工坊 · Luminati — 2.5D 像素艺术引擎" />
+  <meta name="twitter:description" content="流明工坊（Luminati）是建立在 three.js 上的 2.5D 像素艺术引擎展示台：游玩四篇冒险与七张独立关卡，或在编辑器里铺设地形、放置村民并试玩。" />
+  <meta name="twitter:image" content="https://game.yao-yang.cn/assets/world-45-hero.webp" />
+  <meta name="twitter:image:alt" content="《流明工坊》的游玩画面：像素风的中世纪村庄摆在立体的景箱中，房屋、树木和村民投下柔和的阴影，界面显示中文提示。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' rx='3' fill='%23140f17'/%3E%3Cpath fill='%23c9a45c' d='M7 2h2v1h1v2h1v2h1v4h-1v1h-1v1H6v-1H5v-1H4V7h1V5h1V3h1z'/%3E%3Cpath fill='%23f59a2e' d='M7 5h2v2h1v3H9v1H7v-1H6V7h1z'/%3E%3Cpath fill='%23fff6d0' d='M7 8h2v2H7z'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" crossorigin href="./assets/launcher-2ZjugKO-.css">
+  <style>
+    body { font-family: "Crimson Pro", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; }
+    .lu-head h1 { font-family: "Cinzel", "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif; letter-spacing: .18em; }
+    .lu-brand { margin: 10px 0 0; color: var(--gold); font: 600 13px/1 "Cinzel", "Songti SC", Georgia, serif; letter-spacing: .45em; text-indent: .45em; text-transform: uppercase; }
+    .lu-tagline { margin-top: 14px; }
+    .lu-card h3 { font-family: "Cinzel", "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif; }
+    .lu-jump a, .lu-btn { font-family: "Cinzel", "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif; }
+    .lu-mirror { color: var(--dim); text-align: center; font-size: 13px; margin: 48px 0 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="lu-head">
+      <div class="lu-ember" aria-hidden="true"></div>
+      <h1>流明工坊</h1>
+      <p class="lu-brand">Luminati</p>
+      <div class="lu-rule" aria-hidden="true"></div>
+      <p class="lu-tagline">给 three.js 的 2.5D 像素艺术引擎</p>
+      <p class="lu-intro">把像素角色放进有光照的三维景箱：动态阴影与景深，让平面的像素画有了纵深的舞台。
+        游玩一篇冒险或一张独立关卡，也可以在关卡编辑器里亲手搭建。</p>
+      <nav class="lu-jump" aria-label="页面分区">
+        <a href="#campaigns">冒险篇章</a>
+        <a href="#levels">独立关卡</a>
+        <a href="#editor">关卡编辑器</a>
+      </nav>
+    </header>
+    <section class="lu-section" id="campaigns" aria-labelledby="campaigns-h">
+<h2 id="campaigns-h">冒险篇章 <span class="lu-count">4</span></h2>
+<p class="lu-lead">一关接一关串成的故事：关卡之间的出口、剧情标记、章节与自动存档。</p>
+<ul class="lu-grid lu-grid--campaigns">
+<li class="lu-card lu-card--campaign">
+<h3>烬落村——敞开的门</h3>
+<p class="lu-sub">敞开的门——每扇门后都有一个房间</p>
+<p class="lu-meta">11 个关卡</p>
+<div class="lu-actions">
+<a class="lu-btn lu-btn--play" href="game.html?campaign=emberfall-interiors">游玩</a>
+</div>
+<details class="lu-files"><summary>编辑其中的关卡</summary><ul>
+<li><a href="editor.html?open=emberfall-interiors/elder-house">长老的小屋</a> <code>elder-house</code></li>
+<li><a href="editor.html?open=emberfall-interiors/emberfall">烬落村</a> <code>emberfall</code></li>
+<li><a href="editor.html?open=emberfall-interiors/riverside-house">河畔小屋</a> <code>riverside-house</code></li>
+<li><a href="editor.html?open=emberfall-interiors/thatch-cottage">茅草屋</a> <code>thatch-cottage</code></li>
+<li><a href="editor.html?open=emberfall-interiors/inn-upstairs">烬火橡木旅店·楼上</a> <code>inn-upstairs</code></li>
+<li><a href="editor.html?open=emberfall-interiors/inn">烬火橡木旅店</a> <code>inn</code></li>
+<li><a href="editor.html?open=emberfall-interiors/windmill-upper">风车磨坊·上层</a> <code>windmill-upper</code></li>
+<li><a href="editor.html?open=emberfall-interiors/windmill">风车磨坊</a> <code>windmill</code></li>
+<li><a href="editor.html?open=emberfall-interiors/barn-loft">托宾的谷仓·干草阁楼</a> <code>barn-loft</code></li>
+<li><a href="editor.html?open=emberfall-interiors/barn">托宾的谷仓</a> <code>barn</code></li>
+<li><a href="editor.html?open=emberfall-interiors/lodge">樵夫小屋</a> <code>lodge</code></li>
+</ul></details>
+</li>
+<li class="lu-card lu-card--campaign">
+<h3>永湖钟声</h3>
+<p class="lu-sub">一个停滞之年的故事</p>
+<p class="lu-meta">7 个关卡 · 6 章</p>
+<div class="lu-actions">
+<a class="lu-btn lu-btn--play" href="game.html?campaign=bells-of-evermere">游玩</a>
+</div>
+<details class="lu-files"><summary>编辑其中的关卡</summary><ul>
+<li><a href="editor.html?open=bells-of-evermere/amberfield">琥珀原</a> <code>amberfield</code></li>
+<li><a href="editor.html?open=bells-of-evermere/evermere-spring">永湖镇（春）</a> <code>evermere-spring</code></li>
+<li><a href="editor.html?open=bells-of-evermere/evermere">永湖镇</a> <code>evermere</code></li>
+<li><a href="editor.html?open=bells-of-evermere/rimeholt">雾凇堡</a> <code>rimeholt</code></li>
+<li><a href="editor.html?open=bells-of-evermere/saltcombe">盐谷镇</a> <code>saltcombe</code></li>
+<li><a href="editor.html?open=bells-of-evermere/bell-court">钟庭</a> <code>bell-court</code></li>
+<li><a href="editor.html?open=bells-of-evermere/blossomwood">花木林</a> <code>blossomwood</code></li>
+<li><a href="editor.html?open=bells-of-evermere/halloway-forge">哈洛威铁匠铺</a> <code>halloway-forge</code></li>
+</ul></details>
+</li>
+<li class="lu-card lu-card--campaign">
+<h3>摆渡人的提灯</h3>
+<p class="lu-sub">磨溪村的一段短故事</p>
+<p class="lu-meta">4 个关卡 · 2 章</p>
+<div class="lu-actions">
+<a class="lu-btn lu-btn--play" href="game.html?campaign=ferrymans-lantern">游玩</a>
+</div>
+<details class="lu-files"><summary>编辑其中的关卡</summary><ul>
+<li><a href="editor.html?open=ferrymans-lantern/mill-road">磨坊路</a> <code>mill-road</code></li>
+<li><a href="editor.html?open=ferrymans-lantern/millbrook-dusk">磨溪村·黄昏</a> <code>millbrook-dusk</code></li>
+<li><a href="editor.html?open=ferrymans-lantern/millbrook">磨溪村</a> <code>millbrook</code></li>
+<li><a href="editor.html?open=ferrymans-lantern/mill-cellar">磨坊地窖</a> <code>mill-cellar</code></li>
+<li><a href="editor.html?open=ferrymans-lantern/old-quarry">旧采石场</a> <code>old-quarry</code></li>
+</ul></details>
+</li>
+<li class="lu-card lu-card--campaign">
+<h3>讨伐恶龙</h3>
+<p class="lu-sub">烽火圣阳</p>
+<p class="lu-meta">2 个关卡 · 3 章</p>
+<div class="lu-actions">
+<a class="lu-btn lu-btn--play" href="game.html?campaign=vanquish-the-evil-dragon">游玩</a>
+</div>
+<details class="lu-files"><summary>编辑其中的关卡</summary><ul>
+<li><a href="editor.html?open=vanquish-the-evil-dragon/sunhallow-festival">圣阳村·节庆</a> <code>sunhallow-festival</code></li>
+<li><a href="editor.html?open=vanquish-the-evil-dragon/sunhallow">圣阳村</a> <code>sunhallow</code></li>
+<li><a href="editor.html?open=vanquish-the-evil-dragon/wyrmspine">龙脊山</a> <code>wyrmspine</code></li>
+</ul></details>
+</li>
+</ul>
+</section>
+<section class="lu-section" id="levels" aria-labelledby="levels-h">
+<h2 id="levels-h">独立关卡 <span class="lu-count">7</span></h2>
+<p class="lu-lead">收录 <code>public/levels/</code> 中的全部关卡，可单独游玩。</p>
+<ul class="lu-grid">
+<li class="lu-card">
+<h3>奥瑞利斯</h3>
+<p class="lu-sub">云上之城</p>
+<p class="lu-desc">一座由白色大理石与黄金筑成的 128 × 128 云上之城：圣所岛上的黎明圣环大教堂与光柱、光环，两道坠入虚空的溪流之间的光辉庭院，自抵达台延伸的大高架桥，紫菀花园，阿瑟尼姆学宫与天文台，水晶小岛，黎明台地与灯笼码头——九座高架桥、浮空小岛、水晶、符文法阵与观景台。由 tools/make-aurelis.mjs 生成。</p>
+<p class="lu-meta">128 × 128 格 <code>aurelis</code></p>
+<div class="lu-actions">
+<a class="lu-btn lu-btn--play" href="game.html?level=aurelis">游玩</a>
+<a class="lu-btn" href="editor.html?open=aurelis">编辑</a>
+</div></li>
+<li class="lu-card">
+<h3>明水渡</h3>
+<p class="lu-sub">河畔小村</p>
+<p class="lu-desc">河流转弯处的小村庄：山丘上的风车、林间的瀑布，还有入夜后亮起的灯笼。</p>
+<p class="lu-meta">36 × 28 格 <code>brightwater-crossing</code></p>
+<div class="lu-actions">
+<a class="lu-btn lu-btn--play" href="game.html?level=brightwater-crossing">游玩</a>
+<a class="lu-btn" href="editor.html?open=brightwater-crossing">编辑</a>
+</div></li>
+<li class="lu-card">
+<h3>烬望隘口</h3>
+<p class="lu-sub">古火苏醒之地</p>
+<p class="lu-desc">Luminati 的动作演示：招募三位同伴——路标石营地的伊尔莎修女与鲁克，十字路口路标石的守望者瑟拉——再翻越 96 × 120 的山隘，穿过青苔林地、荆棘遗迹或洼地沼泽与烬火采石场，抵达烬心的火山口：史莱姆、哥布林、弓箭手、萨满、蝙蝠、野猪，以及一场三阶段首领战，按四人小队平衡。由 tools/make-cinderwatch-pass.mjs 生成。</p>
+<p class="lu-meta">96 × 120 格 <span class="lu-tag">战斗</span> <code>cinderwatch-pass</code></p>
+<div class="lu-actions">
+<a class="lu-btn lu-btn--play" href="game.html?level=cinderwatch-pass">游玩</a>
+<a class="lu-btn" href="editor.html?open=cinderwatch-pass">编辑</a>
+</div></li>
+<li class="lu-card">
+<h3>烬落村</h3>
+<p class="lu-sub">河畔村庄</p>
+<p class="lu-desc">Luminati 的 2.5D 演示村庄：有旅店与集市广场的河畔村落、农场、风车丘、琥珀叶林与篝火草地。</p>
+<p class="lu-meta">48 × 40 格 <code>emberfall</code></p>
+<div class="lu-actions">
+<a class="lu-btn lu-btn--play" href="game.html?level=emberfall">游玩</a>
+<a class="lu-btn" href="editor.html?open=emberfall">编辑</a>
+</div></li>
+<li class="lu-card">
+<h3>鎏金港</h3>
+<p class="lu-sub">吉尔德河上的集市日</p>
+<p class="lu-desc">集市日的 128 × 128 城墙河港：高台上的高城与日尖修道院、鎏金瀑、河上的集市广场、东西两区、鎏金池港湾、灯巷与织工巷的排屋，以及南门外的集原——那里有艺人的舞台与磨坊。由 tools/make-gildhaven.mjs 生成。</p>
+<p class="lu-meta">128 × 128 格 <code>gildhaven</code></p>
+<div class="lu-actions">
+<a class="lu-btn lu-btn--play" href="game.html?level=gildhaven">游玩</a>
+<a class="lu-btn" href="editor.html?open=gildhaven">编辑</a>
+</div></li>
+<li class="lu-card">
+<h3>星落谷</h3>
+<p class="lu-sub">群星归乡之处</p>
+<p class="lu-desc">Luminati 的旗舰展示：星落节之夜，128 × 128 的山谷——银流河畔的集市镇炉火镇，带天文台与三姐妹瀑布的流明山，金田农庄，镜湖及其渔村，草甸原野，秋色的烬木林与旧采石场。由 tools/make-starfall-vale.mjs 生成。</p>
+<p class="lu-meta">128 × 128 格 <code>starfall-vale</code></p>
+<div class="lu-actions">
+<a class="lu-btn lu-btn--play" href="game.html?level=starfall-vale">游玩</a>
+<a class="lu-btn" href="editor.html?open=starfall-vale">编辑</a>
+</div></li>
+<li class="lu-card">
+<h3>柳湖村</h3>
+<p class="lu-sub">池塘边的小村</p>
+<p class="lu-desc">一张小巧的样例关卡：带水井的绿地、三间小屋、有萤火虫的池塘，还有抬高的果园台地。</p>
+<p class="lu-meta">28 × 22 格 <code>sample-hamlet</code></p>
+<div class="lu-actions">
+<a class="lu-btn lu-btn--play" href="game.html?level=sample-hamlet">游玩</a>
+<a class="lu-btn" href="editor.html?open=sample-hamlet">编辑</a>
+</div></li>
+</ul>
+</section>
+<section class="lu-section" id="editor" aria-labelledby="editor-h">
+<h2 id="editor-h">关卡编辑器</h2>
+<p class="lu-lead">铺设地形、摆放物件、编写故事，一键试玩；关卡可存进项目目录（开发服务器）、浏览器或导出为文件。</p>
+<div class="lu-actions">
+<a class="lu-btn lu-btn--play" href="editor.html">打开编辑器</a>
+<a class="lu-btn" href="editor.html?new">新建关卡</a>
+<a class="lu-btn" href="editor.html?new=room">新建房间</a>
+</div></section>
+    <p class="lu-mirror">PLAY/ARCHIVE · 玩者档案 非商业静态镜像 · 原作 Luminati · 下架联系 378031327@qq.com</p>
+  </main>
+</body>
+</html>

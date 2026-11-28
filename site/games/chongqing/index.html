@@ -1,0 +1,97 @@
+<!doctype html>
+<!--
+  重庆（试玩版） · Chongqing (Playtest)
+  Original game: https://lab.ytdeepsea.com/games/chongqing/ （Gary 的深海 AI 视频实验室）
+  This is a non-commercial static mirror hosted by PLAY/ARCHIVE · 玩者档案.
+  All assets (JavaScript, models, textures, audio, fonts) are served locally; the page makes no external requests.
+  本页为 PLAY/ARCHIVE 的非商业静态镜像，全部资源已本地化且不向外部地址发请求。下架联系：378031327@qq.com。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>重庆（试玩版） · Chongqing</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="浏览器里的重庆观光：李子坝轻轨穿楼、洪崖洞夜景。飞着看、坐轻轨看、开车看，也可以步行进李子坝站、逛洪崖洞的十一层。">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0d11">
+<meta name="author" content="Gary · 深海 AI 视频实验室">
+<link rel="canonical" href="https://game.yao-yang.cn/games/chongqing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PLAY/ARCHIVE · 玩者档案">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="重庆（试玩版） · Chongqing">
+<meta property="og:description" content="浏览器里的重庆观光：李子坝轻轨穿楼、洪崖洞夜景。飞着看、坐轻轨看、开车看，也可以步行进李子坝站、逛洪崖洞的十一层。">
+<meta property="og:url" content="https://game.yao-yang.cn/games/chongqing/">
+<meta property="og:image" content="https://game.yao-yang.cn/assets/world-33-hero.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="《重庆（试玩版）》的夜景：金黄的洪崖洞吊脚楼群依山亮起，远处是江面与重庆的高楼灯火。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="重庆（试玩版） · Chongqing">
+<meta name="twitter:description" content="浏览器里的重庆观光：李子坝轻轨穿楼、洪崖洞夜景。飞着看、坐轻轨看、开车看，也可以步行进李子坝站、逛洪崖洞的十一层。">
+<meta name="twitter:image" content="https://game.yao-yang.cn/assets/world-33-hero.webp">
+<meta name="twitter:image:alt" content="《重庆（试玩版）》的夜景：金黄的洪崖洞吊脚楼群依山亮起，远处是江面与重庆的高楼灯火。">
+<link rel="icon" href="data:,">
+<link rel="modulepreload" href="./js/boot.js?v=540a81c8f0">
+<link rel="preload" as="image" href="./cover-1.jpg" media="(orientation:landscape)">
+<link rel="preload" as="image" href="./cover-1p.jpg" media="(orientation:portrait)">
+<link rel="preload" as="font" type="font/woff2" href="./font/serif-sub.woff2" crossorigin>
+<link rel="stylesheet" href="./style.css?v=540a81c8f0">
+</head>
+<body>
+<div id="load">
+  <div id="cover"><picture><source media="(orientation:portrait)" srcset="./cover-1p.jpg"><img id="cover-1" src="./cover-1.jpg" alt="" width="1600" height="900"></picture><picture><source media="(orientation:portrait)" srcset="./cover-2p.jpg"><img id="cover-2" src="./cover-2.jpg" alt="" width="1600" height="900" fetchpriority="low"></picture></div>
+  <div id="load-shade"></div>
+  <div id="load-main">
+    <div id="load-en">CHONGQING</div>
+    <div id="load-title">重庆</div>
+    <div id="load-sub"><span class="zh">走进李子坝轻轨站 · 逛洪崖洞的十一层</span><span class="en">Walk into Liziba Station · explore the eleven floors of Hongyadong</span></div>
+    <div id="start-area">
+    <div id="load-prog"><div id="load-bar"><div id="load-fill"></div></div><div id="load-text"></div></div>
+    <button id="start" type="button" disabled><span class="zh">开始游览</span><span class="en">Begin</span></button>
+    <div id="walk-starts">
+      <button type="button" data-at="hyd" disabled><span class="zh">步行逛洪崖洞</span><span class="en">Walk into Hongyadong</span></button>
+      <button type="button" data-at="lzb" disabled><span class="zh">步行进李子坝站</span><span class="en">Walk into Liziba Station</span></button>
+    </div>
+    </div>
+  </div>
+  <div id="load-note"><span class="desk"><span class="zh">电脑上用 Chrome 最好 · 能下车步行、开车、坐轻轨、飞无人机 · 先下约 14 MB 就能进</span><span class="en">Best in desktop Chrome · walk, drive, ride the monorail or fly · about 14 MB to get in</span></span><span class="mob"><span class="zh">手机先下约 8 MB 就能进 · 能下车步行、开车、坐轻轨、跑计时赛</span><span class="en">About 8 MB to get in on phones · walk, drive, ride and race</span></span><a href="./credits.html"><span class="zh">素材来源</span><span class="en">Credits</span></a></div>
+</div>
+<div id="gate" class="off">
+  <div id="gate-title"></div>
+  <div id="gate-text"></div>
+  <img id="gate-img" src="./preview.jpg" alt="" width="960" height="540" loading="lazy">
+  <div id="gate-btns"><button id="gate-copy" type="button"></button><button id="gate-go" type="button"></button></div>
+</div>
+<div id="hud"><div id="mode-name"></div><div id="spd"><span id="spd-n">0</span><small>km/h</small></div></div>
+<div id="tip"></div>
+<div id="bar"></div>
+<div id="place-stack">
+<div id="card"><div id="card-title"></div><div id="card-en"></div><div id="card-text"></div></div>
+<div id="walk-place" aria-live="polite"></div>
+</div>
+<canvas id="map" width="300" height="166"></canvas>
+<canvas id="xf" width="2" height="2"></canvas>
+<div id="photo"><div id="photo-tip"></div><button id="shutter" type="button" aria-label="拍照 Take photo"></button><button id="photo-x" type="button" aria-label="退出拍照 Exit photo mode">×</button></div>
+<div id="pad"><div id="pad-steer"><i class="l"></i><i class="r"></i><div id="pad-knob"></div></div><button id="pad-out" type="button"><span class="zh">下车</span><span class="en">Get out</span></button><button id="pad-r" type="button"><span class="zh">回到路上</span><span class="en">Reset</span></button><button id="pad-hb" type="button"><span class="zh">手刹</span><span class="en">Drift</span></button><button id="pad-brk" type="button"><span class="zh">刹车</span><span class="en">Brake</span></button><button id="pad-gas" type="button"><span class="zh">油门</span><span class="en">Gas</span></button></div>
+<div id="walk-stick" hidden><i></i></div>
+<div id="walk-actions">
+  <button type="button" id="walk-view" aria-keyshortcuts="V" aria-pressed="false"><span aria-hidden="true">◉</span> <span class="zh">视角</span><span class="en">View</span></button>
+  <button type="button" id="walk-run"><span class="zh">跑</span><span class="en">Run</span></button>
+  <button type="button" id="walk-in" hidden><span class="zh">上车</span><span class="en">Get in</span></button>
+  <button type="button" id="walk-call"><span class="zh">叫车</span><span class="en">Call car</span></button>
+  <button type="button" id="walk-use" hidden></button>
+</div>
+<button id="train-out" type="button"><span class="zh">下车</span><span class="en">Get off</span></button>
+<dialog id="lift-panel" aria-labelledby="lift-title"><header><h2 id="lift-title"></h2><button class="lift-close" aria-label="Close">×</button></header><div id="lift-stops"></div></dialog>
+<div id="walk-hint"></div><div id="walk-fade"></div>
+<div id="rotate"><div id="rotate-ico"></div><div><span class="zh">横过来开，看得更宽</span><span class="en">Turn sideways for a wider view</span></div></div>
+<div id="race-hud"><div id="race-time">0.00</div><div id="race-sub"><span id="race-cp"></span><span id="race-split"></span></div><div id="race-dist"></div></div>
+<div id="race-big"></div>
+<div id="race-panel"></div>
+<div id="flash"></div>
+<div id="toast"></div>
+<script type="module" src="./js/boot.js?v=540a81c8f0"></script>
+</body>
+</html>

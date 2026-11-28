@@ -1,0 +1,8 @@
+{
+ "v": 1,
+ "note": "排行榜上的名字不让玩家打字：从两套词里各取一个，加四位数。服务端只存序号 [a, b, 数字]，读同一份文件。加词只能往后加，不能改顺序。",
+ "a": ["火锅味的", "爬坡的", "赶轻轨的", "穿楼的", "过江的", "起雾的", "夜里的", "吃小面的", "不认路的", "绕立交的", "爱拍照的", "追晚霞的", "淋过雨的", "山城的", "江边的", "半山腰的", "上坡的", "下坡的", "拐弯的", "慢悠悠的", "风一样的", "刚睡醒的", "加麻加辣的", "看夜景的"],
+ "b": ["出租车司机", "棒棒", "夜猫子", "游客", "老司机", "新手", "乘客", "摄影师", "外卖骑手", "导游", "路人", "邻居", "赶路人", "观光客", "代驾", "教练", "车迷", "领航员", "探路的", "收藏家", "散步的", "吃货", "追风的", "好奇宝宝"],
+ "a_en": ["Hotpot", "Uphill", "Monorail", "Through-the-building", "River-crossing", "Foggy", "Midnight", "Noodle-loving", "Lost", "Interchange", "Snap-happy", "Sunset-chasing", "Rain-soaked", "Mountain City", "Riverside", "Hillside", "Climbing", "Downhill", "Cornering", "Easygoing", "Wind-fast", "Half-awake", "Extra-spicy", "Night-view"],
+ "b_en": ["Cabbie", "Porter", "Night Owl", "Tourist", "Veteran", "Rookie", "Passenger", "Photographer", "Courier", "Guide", "Passerby", "Neighbour", "Traveller", "Sightseer", "Chauffeur", "Coach", "Car Nut", "Navigator", "Scout", "Collector", "Stroller", "Foodie", "Wind Chaser", "Curious Kid"]
+}
