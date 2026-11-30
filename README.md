@@ -166,9 +166,9 @@ game/
         │   ├── index.html
         │   ├── assets/         # 构建产物（JS，含按需加载的 SDF 模块）
         │   ├── audio/          # 105 个音效与音效清单
-        │   ├── music/          # 三首 CC BY 音乐
+        │   ├── music/          # 五首 CC BY 音乐（含「汇聚」合唱与「天顶」主题）
         │   ├── sfx/            # 脚步等音效
-        │   ├── ui/             # 标题、法术徽章与生命框贴图
+        │   ├── ui/             # 标题、十一种法术徽章与生命框贴图
         │   ├── people/         # 巫师模型与头像
         │   ├── CREDITS.md      # 原作信息、汉化与镜像说明
         │   ├── site.json
@@ -209,6 +209,7 @@ game/
         ├── fishing-3d/         # 静水垂钓（assets/ + fonts/ + licenses/）
         ├── frost-hoard/        # 极寒末世囤货模拟器（lib/ + assets/img/）
         ├── eight-fronts/        # 八关战役（单文件 Three.js，Apache-2.0）
+        ├── call-of-maiden/     # 少女召唤：神话行动（单文件 WebGL 2）
         └── xingyun-moba/       # 星陨战纪 原创中文静态镜像（单文件 WebGL）
             ├── index.html
             ├── CREDITS.md       # 原作信息与镜像说明
@@ -261,7 +262,7 @@ game/
 
 `brushwild/` 是 [Brushwild](https://kevintngo.github.io/procedural-rpg/)（作者 kevintngo，源码 [kevintngo/procedural-rpg](https://github.com/kevintngo/procedural-rpg)，MIT）的非商业完整汉化静态镜像：界面、建档、HUD、背包 / 角色 / 技能树 / 日志 / 地图、设置与帮助、商店与仓库、悬赏、死亡与结算，以及四个职业、全部技能与强化、装备基底与词缀、传奇之力、暗金、状态、怪物、祝福与难度说明均已汉化；程序化生成的地名、炉湾与集市的 NPC 姓名也已改为中文。汉化在 TypeScript 源码层完成，并以 `--base=./` 重新构建；玩法、数值、世界生成、画面与音频未改动。世界由代码生成、画面全部由着色器绘制，不附带任何贴图、模型或精灵图，完整约 2.4 MB，不向任何外部地址发送请求；存档只写入浏览器 `localStorage`。支持键鼠与触屏。随附 `LICENSE`（MIT）与 `licenses/`（Alegreya / Patrick Hand / Atkinson Hyperlegible OFL）。
 
-`small-magic/` 是 [Small Magic](https://patch.gg/play/blendi/small-magic)（blendi 制作，Patch 支持）的非商业汉化静态镜像：标题、主菜单、操作说明、设置、暂停菜单、鸣谢页、决斗 HUD、状态提示与九种法术名称均已汉化；Patch 的宿主脚本已移除，联机决斗在镜像中不可用，菜单会说明联机需在 Patch 上进行，沙盒与练习模式可离线游玩。原作是 three.js + three-avbd 的巫师决斗，含九种元素法术、可破坏的草甸与道具；全部依赖（JavaScript、巫师模型、三首音乐、105 个音效、图片与字体回退）均已本地化，完整约 24 MB，不向任何外部地址发送请求；设置与规则只写入浏览器 `localStorage`。音乐由 Kevin MacLeod 以 CC BY 4.0 授权；巫师模型与动作来自 Mixamo，录音来自 Sonniss GDC Game Audio Bundles；原页面未声明游戏代码的再分发许可，按本站非商业、署名与联系即删原则收录。随附 `CREDITS.md` 与 `licenses/`（three.js MIT）。支持键鼠与触屏。
+`small-magic/` 是 [Small Magic](https://patch.gg/play/blendi/small-magic)（blendi 制作，Patch 支持，镜像版本 v2.5.1）的非商业汉化静态镜像：标题、主菜单、操作说明、设置、暂停菜单、鸣谢页、决斗 HUD、状态提示、十一种法术名称与规则名称均已汉化；设置中的画质（自动 / 低 / 中 / 高）、帧率开关、音量、鼠标灵敏度、恢复默认与自动画质提示也已汉化。2.5.1 新增的「汇聚」（Gather）、「天顶」（Zenith）、重绘的爆炸徽章与两首新音乐均已收录。Patch 的宿主脚本已移除，联机决斗在镜像中不可用，菜单会说明联机需在 Patch 上进行，沙盒与练习模式可离线游玩。原作是 three.js + three-avbd 的巫师决斗，含十一种元素法术、可破坏的草甸与道具；全部依赖（JavaScript、巫师模型、五首音乐、105 个音效、图片与字体回退）均已本地化，完整约 27 MB，不向任何外部地址发送请求；设置与规则只写入浏览器 `localStorage`。音乐由 Kevin MacLeod（《Achaidh Cheide》《Enchanted Valley》《Evening Fall (Harp)》《Agnus Dei X》）与 Scott Buckley（《Fate and Fortune》）以 CC BY 4.0 授权；巫师模型与动作来自 Mixamo，录音来自 Sonniss GDC Game Audio Bundles；源代码公开于 [git.patch.gg](https://git.patch.gg/blendi/small-magic)，2.2.1 及更早版本以 MIT 发布，当前版本代码随 Patch 许可、美术保留权利；按本站非商业、署名与联系即删原则收录。随附 `CREDITS.md` 与 `licenses/`（three.js MIT）。支持键鼠与触屏。
 
 `petalwake/` 是 [Petalwake](https://github.com/jjcm/petalwake)（作者 Jacob Miller，MIT 许可）的非商业静态镜像，采用简体中文分支 [LouisYang841/petalwake](https://github.com/LouisYang841/petalwake)：界面默认中文，标题页与设置面板可在「中文 / English」之间切换，选择记在浏览器本地；标题、键位、HUD、包裹与降落提示、设置、手记、全部地名、塔名、宝藏名称与描述均已汉化。原作是未打包的 ES modules + three.js r187 低空飞行游戏：扫帚在身后留下模拟的翼尖涡流，卷起花瓣、压低草浪、撕起海水；可以向云雀港与石冢村的高处降落送包裹、收集风之种，寻找十二处隐秘之地。全部依赖（模型、地形、贴图、音频与字体）均已本地化，原站引用的 Google Fonts 已改为本地字体，页面不向任何外部地址发送请求；完整约 180 MB，首次载入约 95 MB。支持键鼠、触屏与手柄。随附 `LICENSE`、`CREDITS.md` 与 `licenses/`（three.js MIT、Fraunces / Karla OFL）。
 
@@ -317,6 +318,8 @@ game/
 `frost-hoard/` 是 bilibili 玩具[极寒末世囤货模拟器](https://www.bilibili.com/toy/frost-hoard/index.html)（A1terE&o · 永生徒QWQ）的非商业静态镜像，只收录游戏本体：72 小时后极寒降临，选择身份与安全屋，赶在末日前进城囤货、改造保温、应付暴雪与突发事件，撑过一天又一天；77 种物资、七种身份与多种结局。原作自带完整简体中文；镜像移除平台性能探针、`toy-sdk.js` 与平台容器接口，隐藏依赖 B站接口的「支持作者」加成面板，把「富二代」改为 150 碎片解锁，排行榜在没有平台接口时使用本机记录。约 140 张图片全部本地化，完整约 11 MB，页面不向任何外部地址发送请求；单页运行，支持鼠标与触屏。随附 `CREDITS.md`。
 
 `eight-fronts/` 是 [Eight Fronts（八关战役）](https://bubucn.com/zh/ai-model-evals/eight-fronts)（mike007jd / Bubu Studio，由 GPT-6-ASTRA 制作，源码 [mike007jd/eightfront-3d](https://github.com/mike007jd/eightfront-3d)，Apache-2.0）的非商业静态镜像：向 8 位横版射击经典致敬的 Three.js 作品，八关战役贯穿横向卷轴、纵深基地与垂直瀑布三种形态；五种武器、手雷、可破坏的关底核心与本地双人合作。用户提供的 `contra-jungle-strike` 旧链接目前 404，作品现以 Eight Fronts 的名称发布，本页按当前正式版本制作。原作自带完整的简体中文、English 与日本語界面，镜像把默认语言设为简体中文并保留三语切换；从 v0.15.0 源码重新构建为单文件，玩法、画面与音频未改动。完整约 2.6 MB，页面不向任何外部地址发送请求；需要桌面浏览器与 WebGL 2，支持键鼠与手柄，不支持触屏战斗。随附 `LICENSE`、`NOTICE.md` 与 `licenses/`（three.js MIT）。
+`call-of-maiden/` 是 [少女召唤：神话行动 CALL OF MAIDEN: FABLE OPS](https://plaiers.ai/games/49b97059-db3f-461c-b385-ac5da32f6e84)（作者 Nenly，PLAIERS 玩造社区发布；页面版本 v0.2.0，游戏内构建 v0.1.2 · 5c4cdcf）的非商业静态镜像：07 号全自动工厂仍在运转，切换步枪干员赤隼、弓手白鹭与爆破手黄雀，穿越六个区段，关停生产线并挑战重型机甲 Boss；第三人称美少女射击 Demo，单局约 8–12 分钟。游戏本身即为简体中文，镜像不额外汉化；作者提供的构建为单个自包含 HTML（内嵌 three.js 0.187、模型、贴图、字体与音频，约 40 MB），已移除 PLAIERS / SageIn 的宿主桥接、资源缓存代理与截图 / 统计钩子，玩法、数值、场景、画面与音频未改动，正常游玩不向任何外部地址发送请求；进度与设置只写入浏览器 `localStorage`（`call-of-maiden:save`，兼容旧键 `dark-factory:save`）。支持键鼠、手柄与手机横屏触控。原作页面标注「保留所有权利」，按本站非商业、署名与联系即删原则收录；第三方组件与 CC0 素材声明保留在游戏页头部。随附 `CREDITS.md`。
+
 ## 本地预览
 
 ```bash
