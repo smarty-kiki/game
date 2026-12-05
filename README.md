@@ -18,7 +18,7 @@ game/
     ├── sitemap.xml
     ├── assets/             # 首页样式、脚本、图标与游戏截图
     └── games/
-        ├── xia-bi-wan-3a/
+        ├── saltline/
         │   └── index.html  # 首个游戏，单文件自包含
         ├── starry-nightrider/  # 星夜骑手 汉化静态镜像
         │   ├── index.html
