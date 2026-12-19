@@ -1,47 +1,47 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Hard Dock • Endurance</title>
+  <title>Hard Dock · 永恒号对接</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <audio id="scene" preload="none" src="Interstellar_Docking_Scene_Matthew_McConaughey,_Matt_Damon,_A.mp3"></audio>
-<canvas aria-label="Orbital flight simulation"></canvas>
+<canvas aria-label="轨道飞行模拟"></canvas>
 <div id="glass" aria-hidden="true"></div>
 <header>
   <div class="brand"><svg viewBox="0 0 46 40" width="46"><path fill="white" d="M4 35 23 3l18 32H30L23 20l-8 15Z"/><path fill="#ff753f" d="M0 37Q27 21 46 19Q30 24 0 37"/></svg>APOGEE</div>
   <div id="stamp"><span></span><time></time></div>
-  <nav aria-label="Flight settings">
-    <button id="pilot" title="Hand control to CASE (H)" aria-pressed="false">CASE</button>
-    <button id="view" title="Cycle camera (C)"><svg viewBox="0 0 24 24"><path d="M3 6h12v12H3zm12 4 6-3v10l-6-3z"/></svg><span>Director</span></button>
-    <button id="cc" title="Subtitles (T)" aria-label="Subtitles" aria-pressed="true">CC</button>
-    <button id="audio" aria-label="Enable audio" title="Sound (M)"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path id="mute" d="m16 9 6 6m0-6-6 6"/></svg></button>
-    <button id="full" aria-label="Toggle fullscreen" title="Fullscreen (F)"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
-    <button id="pause" aria-label="Pause flight" title="Pause (Esc)"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></svg></button>
+  <nav aria-label="飞行设置">
+    <button id="pilot" title="把控制权交给凯斯 (H)" aria-pressed="false">CASE</button>
+    <button id="view" title="切换镜头 (C)"><svg viewBox="0 0 24 24"><path d="M3 6h12v12H3zm12 4 6-3v10l-6-3z"/></svg><span>导演</span></button>
+    <button id="cc" title="字幕 (T)" aria-label="字幕" aria-pressed="true">CC</button>
+    <button id="audio" aria-label="开启声音" title="声音 (M)"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path id="mute" d="m16 9 6 6m0-6-6 6"/></svg></button>
+    <button id="full" aria-label="切换全屏" title="全屏 (F)"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+    <button id="pause" aria-label="暂停飞行" title="暂停 (Esc)"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></svg></button>
   </nav>
 </header>
 <main id="menu">
-  <div class="eyebrow"><i></i> ENDURANCE &nbsp; / &nbsp; ORBITAL RESCUE</div>
+  <div class="eyebrow"><i></i> 永恒号 &nbsp; / &nbsp; 轨道救援</div>
   <h1>HARD DOCK</h1>
-  <p>An airlock is about to fail. Take the controls,<br>match the spin and bring the crew back.</p>
+  <p>气闸即将失效。握住操纵杆，<br>匹配自转，把船员带回来。</p>
   <div class="actions">
-    <button id="start"><svg viewBox="0 0 20 20"><path d="M5 2l12 8-12 8Z"/></svg>Play mission</button>
-    <button id="tutorial"><svg viewBox="0 0 24 24"><path d="M2 5q6-2 10 1 4-3 10-1v14q-6-2-10 1-4-3-10-1ZM12 6v14"/></svg>Tutorial</button>
+    <button id="start"><svg viewBox="0 0 20 20"><path d="M5 2l12 8-12 8Z"/></svg>开始任务</button>
+    <button id="tutorial"><svg viewBox="0 0 24 24"><path d="M2 5q6-2 10 1 4-3 10-1v14q-6-2-10 1-4-3-10-1ZM12 6v14"/></svg>教程</button>
   </div>
-  <div class="links"><button id="select">Scene select</button><button id="watch">Watch with CASE</button><button id="help">Flight manual</button></div>
+  <div class="links"><button id="select">场景选择</button><button id="watch">观看凯斯代飞</button><button id="help">飞行手册</button></div>
 </main>
 <footer>
-  <div><small>Target</small>Endurance</div><div><small>Spin</small>67–68 RPM</div><div><small>Run time</small>07:02</div>
-  <span><b></b> Systems online</span>
+  <div><small>目标</small>永恒号</div><div><small>自转</small>67–68 转/分</div><div><small>时长</small>07:02</div>
+  <span><b></b> 系统在线</span>
 </footer>
-<section id="flight" aria-label="Flight guidance" hidden>
+<section id="flight" aria-label="飞行指引" hidden>
   <div id="aim" hidden><div id="cross"></div><div id="bracket"><span></span></div></div>
   <div id="horizon" hidden><i></i><b></b></div>
   <div id="phase" hidden><i></i><b></b></div>
-  <svg id="trajectory" aria-label="Projected flyby trajectory" viewBox="-200 -125 400 250" hidden>
+  <svg id="trajectory" aria-label="预测掠过轨迹" viewBox="-200 -125 400 250" hidden>
     <circle r="50.085"/><circle r="41.31"/><circle r="58.86"/><path id="future"/><circle id="craft" r="2.4"/>
   </svg>
   <div id="subtitle" hidden></div>
@@ -49,12 +49,12 @@
     <div id="message" role="status"></div>
     <div id="readout"><span></span><strong></strong></div>
     <div id="meter"><div></div><b></b><i></i></div>
-    <div id="keys" aria-label="Controls">
-      <button data-key="KeyA" data-dir="←" aria-label="A · Left">A</button><button data-key="KeyD" data-dir="→" aria-label="D · Right">D</button>
-      <button data-key="KeyW" data-dir="↑" aria-label="W · Up">W</button><button data-key="KeyS" data-dir="↓" aria-label="S · Down">S</button>
-      <button data-key="KeyQ" data-dir="↶" aria-label="Q · Roll left">Q</button><button data-key="KeyE" data-dir="↷" aria-label="E · Roll right">E</button>
-      <button data-key="ArrowUp" data-dir="Main" aria-label="Forward thrust">↑</button><button data-key="ArrowDown" data-dir="Retro" aria-label="Reverse thrust">↓</button>
-      <button data-key="Space">Space</button>
+    <div id="keys" aria-label="操作">
+      <button data-key="KeyA" data-dir="←" aria-label="A · 左">A</button><button data-key="KeyD" data-dir="→" aria-label="D · 右">D</button>
+      <button data-key="KeyW" data-dir="↑" aria-label="W · 上">W</button><button data-key="KeyS" data-dir="↓" aria-label="S · 下">S</button>
+      <button data-key="KeyQ" data-dir="↶" aria-label="Q · 左滚转">Q</button><button data-key="KeyE" data-dir="↷" aria-label="E · 右滚转">E</button>
+      <button data-key="ArrowUp" data-dir="Main" aria-label="主引擎前进">↑</button><button data-key="ArrowDown" data-dir="Retro" aria-label="反向推进">↓</button>
+      <button data-key="Space">空格</button>
     </div>
     <div id="tip"></div>
   </div>
@@ -66,11 +66,11 @@
   <article></article>
   <div id="choices"></div>
   <div id="options">
-    <button id="comfort" aria-pressed="false">Steady view</button>
-    <button id="assist" aria-pressed="false">CASE pilot</button>
-    <button id="captions" aria-pressed="true">Subtitles</button>
+    <button id="comfort" aria-pressed="false">稳定视角</button>
+    <button id="assist" aria-pressed="false">凯斯代飞</button>
+    <button id="captions" aria-pressed="true">字幕</button>
   </div>
-  <div class="actions"><button id="ok"></button><button id="back">Main menu</button></div>
+  <div class="actions"><button id="ok"></button><button id="back">主菜单</button></div>
 </dialog>
 <script src="game.js"></script>
 </body>

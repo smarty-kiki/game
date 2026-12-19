@@ -5,45 +5,45 @@ const blocks = [null];
 function block(name,base,type='',glow=0,accent='') {
   blocks.push({name,base,type,glow,accent});
 }
-block('Bloom turf','9254be','turf',0,'493862');
-block('Umbral rock','433658','rock');
-block('Twilight bark','42264c','wood');
-block('Orchid bough','b051cd','leaf',.09);
-block('Star crystal','58ebff','gem',.95);
-block('Sanctum brick','615476','brick');
-block('Sunspore','ffb870','gem',1);
-block('Cloud marble','c9b2d8','brick');
-block('Tide bough','2875bb','leaf',.09);
-block('Tide turf','347a97','turf',0,'354664');
-block('Amber turf','c97670','turf',0,'65425a');
-block('Roselight','ff68be','gem',.95);
-block('Duskmoss','6d3b9c','leaf',.04);
-block('Aster frond','ca75fb','grass',.18);
-block('Sea fern','51d9e3','grass',.28);
-block('Dawn cap','fe857f','cap',.3);
-block('Ivory stem','ecd7ca','wood');
-block('Starbells','ffabde','flower',.86);
-block('Blue lanterns','69faff','flower',.92);
-block('Void slate','302745','brick');
-block('Lumen lattice','81ddef','path',.65);
-block('Vein stone','5e496e','ore',.45);
-block('Dawn bough','ff907e','leaf',.14);
-block('Sun grass','ffbe79','grass',.25);
-block('Runestone','594577','rune',.72);
-block('Heart of the gate','ffbdff','gate',1);
-block('Skyfall','51edff','water',.74);
-block('Echo core','ffdd8a','gem',1);
-block('Trailing bloom','da67fe','vine',.35);
-block('Trailing tide','3fd8ee','vine',.4);
-block('Astral bark','665587','wood');
-block('Moon turf','b59add','turf',0,'625578');
-block('Veil cap','8d79ee','cap',.36);
-block('Rift glass','bf88ff','gem',.9);
-block('Pearl petal','f899cc','leaf',.14);
-block('Lagoon leaf','33c0ba','leaf',.14);
-block('Rose basalt','965356','rock');
-block('Honey gills','e59764','wood',.26);
-block('Fireweed','ffa246','vine',.58);
+block('花绽草皮','9254be','turf',0,'493862');
+block('幽影岩','433658','rock');
+block('暮光树皮','42264c','wood');
+block('紫兰枝叶','b051cd','leaf',.09);
+block('星辰水晶','58ebff','gem',.95);
+block('圣所砖','615476','brick');
+block('日光孢子','ffb870','gem',1);
+block('云石','c9b2d8','brick');
+block('潮汐枝叶','2875bb','leaf',.09);
+block('潮汐草皮','347a97','turf',0,'354664');
+block('琥珀草皮','c97670','turf',0,'65425a');
+block('玫瑰光石','ff68be','gem',.95);
+block('暮苔','6d3b9c','leaf',.04);
+block('紫菀叶','ca75fb','grass',.18);
+block('海蕨','51d9e3','grass',.28);
+block('晨曦菇','fe857f','cap',.3);
+block('象牙木茎','ecd7ca','wood');
+block('星铃花','ffabde','flower',.86);
+block('蓝灯笼花','69faff','flower',.92);
+block('虚空板岩','302745','brick');
+block('流明格栅','81ddef','path',.65);
+block('矿脉石','5e496e','ore',.45);
+block('晨曦枝叶','ff907e','leaf',.14);
+block('阳光草','ffbe79','grass',.25);
+block('符文石','594577','rune',.72);
+block('门之心','ffbdff','gate',1);
+block('天落之水','51edff','water',.74);
+block('回响之核','ffdd8a','gem',1);
+block('垂花藤','da67fe','vine',.35);
+block('垂潮藤','3fd8ee','vine',.4);
+block('星界树皮','665587','wood');
+block('月光草皮','b59add','turf',0,'625578');
+block('薄纱菇','8d79ee','cap',.36);
+block('裂隙玻璃','bf88ff','gem',.9);
+block('珍珠花瓣','f899cc','leaf',.14);
+block('潟湖树叶','33c0ba','leaf',.14);
+block('玫瑰玄武岩','965356','rock');
+block('蜜色菌褶','e59764','wood',.26);
+block('火焰草','ffa246','vine',.58);
 const soft=id=>[39,14,15,18,19,24,26,27,29,30].includes(id);
 const solid=id=>id>0&&!soft(id);
 const protectedId=id=>id===26||id===28;
@@ -93,7 +93,7 @@ function box(x,y,z,w,h,d,id){
   for(let a=x;a<x+w;a++)for(let b=z;b<z+d;b++)for(let j=y;j<y+h;j++)set(a,j,b,id)
 }
 const islands=[],cores=[],gates=[];
-const biomeNames=['Amethyst Wilds','Azure Hollows','Emberfen','Moonreach'];
+const biomeNames=['紫晶荒野','碧蓝幽谷','余烬泥沼','月遥之境'];
 function island(x,z,rx,rz,y,b,name,style=''){
   const land={x,z,y,rx,rz,b,name,style,cols:[],floor:new Map()};islands.push(land);
   let turf=[1,10,11,32][b], rough=[4,6,3,8][b];
@@ -209,12 +209,12 @@ function dress(l){
   }
 }
 function generate(){
-  let home=island(0,23,21,21,12,0,'Bloomwatch','home');
-  const hub=island(25,-49,18,16,10,0,'The Hollow Gate','gate');
-  let blue=island(-39,-22,20,18,6,1,'Tideglass','core');
-  let ember=island(73,-19,23,21,17,2,'Cinder Vale','core');
-  let moon=island(-21,-113,24,20,14,3,'Pale Crown','core');
-  let beyond=island(6,132,24,24,32,2,'Daybreak','final');
+  let home=island(0,23,21,21,12,0,'花望台','home');
+  const hub=island(25,-49,18,16,10,0,'空心之门','gate');
+  let blue=island(-39,-22,20,18,6,1,'潮镜','core');
+  let ember=island(73,-19,23,21,17,2,'余烬谷','core');
+  let moon=island(-21,-113,24,20,14,3,'苍白之冠','core');
+  let beyond=island(6,132,24,24,32,2,'破晓','final');
   for(let data of [[-62,46,26,22,19,0],[62,40,16,20,3,1],[-91,-76,21,20,22,2],[104,-101,30,21,6,1],[-5,-43,6,6,1,1],[-29,-79,8,8,18,0],[52,-69,7,9,19,1],[38,77,12,12,21,3],[-30,80,13,14,2,2],[-114,0,19,21,4,3],[123,12,20,18,19,0]]){
     island(...data,biomeNames[data[5]]);
   }

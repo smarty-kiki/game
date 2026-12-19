@@ -1,4 +1,4 @@
-body{margin:0;overflow:hidden;background:#88b9cd;color:#fff7d9;font:16px Georgia,serif}
+body{margin:0;overflow:hidden;background:#88b9cd;color:#fff7d9;font:16px Georgia,"Songti SC","STSong","SimSun","Noto Serif SC",serif}
 #world{outline:none;display:block;width:100vw;height:100vh;cursor:grab;touch-action:none}
 #world:active{cursor:grabbing}
 #world.indoors{cursor:default}

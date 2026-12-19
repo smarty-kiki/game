@@ -1,87 +1,87 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#160e2c">
-<title>Voidbloom · Echoes of the End</title>
+<title>Voidbloom · 终末回响</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23cb93ff' d='M8 0 14 8 8 16 2 8Z'/%3E%3Cpath fill='%23fef4d9' d='m8 4 3 4-3 4-3-4Z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./style.css">
 </head>
 <body data-view="loading">
-<canvas id="scene" aria-label="Voidbloom first-person world"></canvas>
+<canvas id="scene" aria-label="Voidbloom 第一人称世界"></canvas>
 <div id="shade"></div>
-<div id="loading"><div class="star"></div><div id="loadText">Growing the islands…</div></div>
+<div id="loading"><div class="star"></div><div id="loadText">岛屿生长中……</div></div>
 <main id="home" hidden>
   <div class="brand">
     <canvas id="logo" aria-label="Voidbloom" role="img"></canvas>
-    <div class="sub"><i></i><span>Echoes of the End</span><i></i></div>
+    <div class="sub"><i></i><span>终末回响</span><i></i></div>
   </div>
   <div class="actions">
-    <button class="primary" id="enter"><span data-icon="play"></span><span class="pixel">Enter World</span></button>
-    <button data-open="controls"><span data-icon="pad"></span><span class="pixel">Controls</span></button>
-    <button data-open="settings"><span data-icon="gear"></span><span class="pixel">Settings</span></button>
+    <button class="primary" id="enter"><span data-icon="play"></span><span class="pixel">进入世界</span></button>
+    <button data-open="controls"><span data-icon="pad"></span><span class="pixel">操作说明</span></button>
+    <button data-open="settings"><span data-icon="gear"></span><span class="pixel">设置</span></button>
   </div>
-  <button id="scenic" title="Fly through ten views with J and K"><span>✦</span> Scenic flight <small>J / K</small></button>
+  <button id="scenic" title="用 J / K 飞越十处景观"><span>✦</span> 观景飞行 <small>J / K</small></button>
 </main>
 <div id="utility" hidden>
-  <a id="watch" href="?trailer">▶ Watch trailer</a>
-  <button id="audio" aria-label="Toggle sound" title="Toggle sound"></button>
-  <button id="full" aria-label="Toggle fullscreen" title="Toggle fullscreen"><span data-icon="full"></span></button>
+  <a id="watch" href="?trailer">▶ 观看预告片</a>
+  <button id="audio" aria-label="开关声音" title="开关声音"></button>
+  <button id="full" aria-label="开关全屏" title="开关全屏"><span data-icon="full"></span></button>
 </div>
-<div id="version" hidden><b>✦</b> VOIDBLOOM &nbsp; v1.1.0 <span>· Created by <a href="https://x.com/alwayspriyesh" target="_blank" rel="noopener noreferrer">@alwayspriyesh</a></span></div>
+<div id="version" hidden><b>✦</b> VOIDBLOOM &nbsp; v1.1.0 <span>· 作者 <a href="https://x.com/alwayspriyesh" target="_blank" rel="noopener noreferrer">@alwayspriyesh</a></span></div>
 <div class="panel" id="pause" hidden>
-  <h1 class="pixel">Paused</h1>
-  <button class="primary" id="resume">Resume</button>
-  <button data-open="controls">Controls</button>
-  <button data-open="settings">Settings</button>
-  <a id="clip" hidden>Download latest clip</a><button id="video">Start recording</button>
-  <button id="respawn">Return to spawn</button>
-  <button id="leave">Main menu</button>
+  <h1 class="pixel">已暂停</h1>
+  <button class="primary" id="resume">继续</button>
+  <button data-open="controls">操作说明</button>
+  <button data-open="settings">设置</button>
+  <a id="clip" hidden>下载最新片段</a><button id="video">开始录制</button>
+  <button id="respawn">回到出生点</button>
+  <button id="leave">主菜单</button>
 </div>
 <div class="panel" id="settings" hidden>
-  <h1 class="pixel">Settings</h1>
-  <label>Graphics <button id="quality"></button></label>
-  <label>Mouse sensitivity <input type="range" id="sense" min="20" max="200" step="5" value="100"></label>
-  <label>Show FPS <button id="counter"></button></label>
-  <label>Sound <button id="sound"></button></label>
-  <label>Fullscreen <button id="fullscreen"></button></label>
-  <button class="back primary">Done</button>
+  <h1 class="pixel">设置</h1>
+  <label>画质 <button id="quality"></button></label>
+  <label>鼠标灵敏度 <input type="range" id="sense" min="20" max="200" step="5" value="100"></label>
+  <label>显示帧率 <button id="counter"></button></label>
+  <label>声音 <button id="sound"></button></label>
+  <label>全屏 <button id="fullscreen"></button></label>
+  <button class="back primary">完成</button>
 </div>
 <div class="panel wide" id="controls" hidden>
-  <h1 class="pixel">Controls</h1>
+  <h1 class="pixel">操作说明</h1>
   <div class="guide">
-    <div><kbd>W A S D</kbd> Move</div><div><kbd>Mouse</kbd> Look around</div>
-    <div><kbd>Shift</kbd> Sprint</div><div><kbd>Space</kbd> Jump or fly up</div>
-    <div><kbd>F</kbd> Toggle flight</div><div><kbd>Ctrl / Q</kbd> Fly down</div>
-    <div><kbd>Left click</kbd> Break</div><div><kbd>Right click</kbd> Place</div>
-    <div><kbd>1–9 / Scroll</kbd> Select slot</div><div><kbd>I</kbd> Inventory</div>
-    <div><kbd>R</kbd> Weave a bridge</div><div><kbd>E</kbd> Tune core or enter gate</div>
-    <div><kbd>C</kbd> Cinematic view</div><div><kbd>Esc</kbd> Pause</div>
-    <div><kbd>J / K</kbd> Next / previous vista</div><div><kbd>Arrows</kbd> Turn the camera</div>
-    <div><kbd>V</kbd> Start or save video</div><div><kbd>Middle click</kbd> Pick block</div>
+    <div><kbd>W A S D</kbd> 移动</div><div><kbd>鼠标</kbd> 环顾四周</div>
+    <div><kbd>Shift</kbd> 冲刺</div><div><kbd>空格</kbd> 跳跃 / 上升</div>
+    <div><kbd>F</kbd> 开关飞行</div><div><kbd>Ctrl / Q</kbd> 下降</div>
+    <div><kbd>左键</kbd> 破坏</div><div><kbd>右键</kbd> 放置</div>
+    <div><kbd>1–9 / 滚轮</kbd> 选择栏位</div><div><kbd>I</kbd> 物品栏</div>
+    <div><kbd>R</kbd> 编织桥梁</div><div><kbd>E</kbd> 调谐核心 / 穿门</div>
+    <div><kbd>C</kbd> 电影视角</div><div><kbd>Esc</kbd> 暂停</div>
+    <div><kbd>J / K</kbd> 下一处 / 上一处景观</div><div><kbd>方向键</kbd> 转动视角</div>
+    <div><kbd>V</kbd> 开始 / 保存录像</div><div><kbd>中键</kbd> 选取方块</div>
   </div>
-  <p>Follow the gold diamond to each of the three echo cores. Stand on solid ground and press R to grow a path toward your next destination. Tune the cores to open the Hollow Gate.</p>
-  <button class="back primary">Back</button>
+  <p>跟随金色菱形，依次找到三枚回响之核。站在坚实的地面上按 R，便可朝下一个目的地生长出一条道路。调谐全部核心，即可开启空心之门。</p>
+  <button class="back primary">返回</button>
 </div>
 <div class="panel wide" id="inventory" hidden>
-  <h1 class="pixel">Inventory</h1>
-  <p>Choose a slot with 1–9, then click a block to equip it.</p>
+  <h1 class="pixel">物品栏</h1>
+  <p>用 1–9 选择栏位，再点击方块将其装备。</p>
   <div id="grid"></div><div id="choice"></div>
   <div class="slots" id="invbar"></div>
-  <button class="back primary">Resume</button>
+  <button class="back primary">继续</button>
 </div>
 <div id="hud" hidden>
   <div id="objective"><b id="gems"></b> <span id="goal"></span></div>
-  <div id="rec" hidden>● &nbsp;REC</div><div id="flight" hidden>FLIGHT</div>
+  <div id="rec" hidden>● &nbsp;录制</div><div id="flight" hidden>飞行</div>
   <div id="marker"><b>◆</b><span></span></div>
   <div id="aim"></div>
   <div id="hint"></div>
   <div id="item"></div><div class="slots" id="bar"></div>
-  <div id="quick">I &nbsp;Inventory &nbsp;·&nbsp; F &nbsp;Fly &nbsp;·&nbsp; Esc &nbsp;Pause</div>
+  <div id="quick">I &nbsp;物品栏 &nbsp;·&nbsp; F &nbsp;飞行 &nbsp;·&nbsp; Esc &nbsp;暂停</div>
 </div>
 <div id="fps" hidden></div><div id="toast" hidden></div><div id="flash"></div>
-<noscript>Enable JavaScript to play Voidbloom.</noscript>
+<noscript>请启用 JavaScript 以游玩 Voidbloom。</noscript>
 <script src="./world.js"></script><script src="./art.js"></script>
 <script src="./landmarks.js"></script><script src="./shaders.js"></script><script src="./pipeline.js"></script><script src="./fauna.js"></script><script src="./render.js"></script><script src="./interface.js"></script>
 <script src="./trailer.js"></script><script src="./game.js"></script>

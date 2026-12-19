@@ -11,7 +11,7 @@
 **镜像说明**
 
 - 抓取自 GitHub Pages：`index.html`、`style.css`、11 个脚本（art / fauna / game / interface / landmarks / pipeline / render / score / shaders / trailer / world）与 `score.mp3`（约 1.4 MB）。
-- 页面不向任何外部地址发送请求；游戏为英文，未汉化。
+- 页面不向任何外部地址发送请求；界面已汉化为简体中文（标题画面、暂停、设置、操作说明、物品栏、地标名、交互提示、录制控制与预告片字幕等）。
 - 操作：WASD 移动、鼠标视角、Shift 冲刺、Space 跳跃 / 上升、F 切换飞行、Ctrl / Q 下降、左键破坏、右键放置、1–9 / 滚轮选格、I 背包、R 搭桥、E 核心或传送门、C 电影视角、J / K 切换远景。
 - 设置与进度只写入浏览器 `localStorage`。
 

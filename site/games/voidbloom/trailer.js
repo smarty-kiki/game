@@ -48,9 +48,9 @@ function frame(index,world,out){
      for(let ch of text){ctx.fillText(ch,x,y);x+=ctx.measureText(ch).width+space}
    }
    line('VOIDBLOOM',475,141,24,0,'#fff3e1','Georgia');
-   line('Echoes of the End',563,46,10,.3,'#ebc7ff','Georgia');
-   line('A fan-made Minecraft End Update concept.',699,30,2,.72,'#dad1e8');
-   line('Explore the world yourself.',767,30,2,1.26,'#ffdda6');
+   line('终末回响',563,46,10,.3,'#ebc7ff','PingFang SC');
+   line('Minecraft 末地更新同人概念作品。',699,30,2,.72,'#dad1e8');
+   line('亲自探索这个世界吧。',767,30,2,1.26,'#ffdda6');
  }
  ctx.restore();
 }

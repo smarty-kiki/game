@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <!-- This site is hosted on Netlify. Anyone can build and deploy a site
@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#06283c">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Ki Rush – Battle for Namek</title>
+<title>Ki Rush · 那美克星之战</title>
 <link rel="icon" href="./art/icon.svg">
 <link rel="preload" href="./art/goku.webp" as="image">
 <link rel="preload" href="./art/namek.webp" as="image">
@@ -38,7 +38,7 @@
 <symbol id="back" viewBox="0 0 32 32"><path d="M14 3 1 16l13 13v-10h16v-6H14Z"/></symbol>
 </defs></svg>
 <main id="app">
-  <section id="titleScreen" aria-label="Choose a fighter">
+  <section id="titleScreen" aria-label="选择角色">
     <div class="horizon"></div><div class="rushLines"></div>
     <div id="hero" aria-hidden="true">
       <img src="art/goku.webp" alt="" fetchpriority="high" class="shown">
@@ -46,50 +46,50 @@
     </div>
     <div id="specks" aria-hidden="true"></div>
     <div id="heroCaption" aria-live="polite">
-      <div id="fighterTitle">Goku</div>
-      <div class="signature"><svg><use href="#bolt"/></svg><span id="powerName">Kamehameha</span></div>
+      <div id="fighterTitle">悟空</div>
+      <div class="signature"><svg><use href="#bolt"/></svg><span id="powerName">龟派气功</span></div>
     </div>
     <div class="menu">
-      <h1><img src="./art/ki-rush.svg" alt="Ki Rush – Battle for Namek"></h1>
+      <h1><img src="./art/ki-rush.svg" alt="Ki Rush · 那美克星之战"></h1>
       <div class="chooser">
-        <h2><i></i>Select fighter<i></i></h2>
+        <h2><i></i>选择角色<i></i></h2>
         <div id="roster"></div>
-        <button id="playBtn" class="impact"><span><svg><use href="#play"/></svg><b>Start battle</b></span></button>
-        <button id="newBtn" class="textBtn" hidden>New game</button>
+        <button id="playBtn" class="impact"><span><svg><use href="#play"/></svg><b>开始战斗</b></span></button>
+        <button id="newBtn" class="textBtn" hidden>开始新游戏</button>
       </div>
     </div>
   </section>
-  <nav id="tools" aria-label="Game settings">
-    <button id="tvBtn" aria-label="TV mode with Xbox controller" aria-pressed="false" title="TV mode with Xbox controller"><svg><use href="#tv"/></svg><b>TV mode</b><span id="tvState">Off</span></button>
-    <button id="helpBtn" class="round" aria-label="How to play" title="How to play"><svg><use href="#pad"/></svg></button>
-    <button id="musicBtn" class="round" aria-label="Mute music" title="Mute music"><svg><use href="#notes"/></svg></button>
-    <button id="soundBtn" class="round" aria-label="Mute effects" title="Mute effects"><svg><use href="#sound"/></svg></button>
-    <button id="fsBtn" class="round" aria-label="Toggle fullscreen" title="Fullscreen"><svg><use href="#full"/></svg></button>
+  <nav id="tools" aria-label="游戏设置">
+    <button id="tvBtn" aria-label="电视模式（使用 Xbox 手柄）" aria-pressed="false" title="电视模式（使用 Xbox 手柄）"><svg><use href="#tv"/></svg><b>电视模式</b><span id="tvState">关</span></button>
+    <button id="helpBtn" class="round" aria-label="玩法说明" title="玩法说明"><svg><use href="#pad"/></svg></button>
+    <button id="musicBtn" class="round" aria-label="关闭音乐" title="关闭音乐"><svg><use href="#notes"/></svg></button>
+    <button id="soundBtn" class="round" aria-label="关闭音效" title="关闭音效"><svg><use href="#sound"/></svg></button>
+    <button id="fsBtn" class="round" aria-label="切换全屏" title="全屏"><svg><use href="#full"/></svg></button>
     <div id="padStatus" role="status" hidden><svg><use href="#pad"/></svg><span></span></div>
   </nav>
-  <section id="match" hidden aria-label="Battle for Namek">
+  <section id="match" hidden aria-label="那美克星之战">
     <div id="sky"></div><canvas id="scene"></canvas><div id="vignette"></div>
     <div id="hud">
       <div id="profile">
         <div class="frame"><div class="face"></div></div>
         <div class="vitals">
           <div><strong id="fighterName"></strong><span id="lives"></span></div>
-          <div class="meter"><div id="health"></div><b>HP</b></div>
-          <div class="meter"><div id="energy"></div><b>KI</b></div>
+          <div class="meter"><div id="health"></div><b>生命</b></div>
+          <div class="meter"><div id="energy"></div><b>气</b></div>
         </div>
       </div>
       <div class="stageBox"><div id="stageLabel"></div><div id="track"></div><strong id="timer"></strong></div>
       <div id="switches"></div>
-      <button id="pauseBtn" class="round" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+      <button id="pauseBtn" class="round" aria-label="暂停"><svg><use href="#pause"/></svg></button>
       <div id="cooldowns" hidden>
-        <span id="tvDash"><b>B</b> Dash</span>
-        <span id="tvSpecial"><b>Y</b> Special</span>
+        <span id="tvDash"><b>B</b> 冲刺</span>
+        <span id="tvSpecial"><b>Y</b> 必杀</span>
       </div>
       <div id="bossBox" hidden><span id="bossName"></span><div class="meter"><div id="bossHealth"></div></div></div>
     </div>
     <div id="banner" hidden><span></span><strong></strong><em></em></div>
     <div id="toast" hidden></div>
-    <div id="moveHint" hidden role="img" aria-label="GO – Move right">
+    <div id="moveHint" hidden role="img" aria-label="冲 – 向右前进">
       <svg viewBox="0 0 224 96" aria-hidden="true">
         <defs>
           <linearGradient id="goGold" x2="0" y2="1">
@@ -102,51 +102,51 @@
         <path fill="url(#goGold)" d="M39 25 151 21 147 13 206 45 134 81 140 70 26 73 65 55 39 54 83 43 36 41 76 34Z"/>
         <path fill="#fffebb" d="m64 26 87-5-4-8 59 32-50-21-1 3Z"/>
         <path fill="#fff" d="m164 33 21 12-25 13 13-13Z"/>
-        <text x="97" y="67" text-anchor="middle">GO</text>
+        <text x="97" y="67" text-anchor="middle">冲</text>
       </svg>
     </div>
     <div id="touch">
       <div id="padZone"><div id="stick"><i></i><i></i><i></i><i></i><div id="knob"></div></div></div>
       <div class="actions">
-        <button id="fireBtn" data-act="fire" aria-label="Fire ki blasts"><svg><use href="#fire"/></svg><b>Blast</b></button>
-        <button id="jumpBtn" data-act="jump" aria-label="Jump"><svg><use href="#jump"/></svg><b>Jump</b></button>
-        <button id="strikeBtn" data-act="strike" aria-label="Melee strike"><svg><use href="#strike"/></svg><b>Strike</b></button>
-        <button id="dashBtn" data-act="dash" aria-label="Dash"><svg><use href="#dash"/></svg><b>Dash</b></button>
-        <button id="specialBtn" data-act="special" aria-label="Special move"><svg><use href="#bolt"/></svg><b>Special</b></button>
+        <button id="fireBtn" data-act="fire" aria-label="发射气弹"><svg><use href="#fire"/></svg><b>气弹</b></button>
+        <button id="jumpBtn" data-act="jump" aria-label="跳跃"><svg><use href="#jump"/></svg><b>跳跃</b></button>
+        <button id="strikeBtn" data-act="strike" aria-label="近身攻击"><svg><use href="#strike"/></svg><b>近战</b></button>
+        <button id="dashBtn" data-act="dash" aria-label="冲刺"><svg><use href="#dash"/></svg><b>冲刺</b></button>
+        <button id="specialBtn" data-act="special" aria-label="必杀技"><svg><use href="#bolt"/></svg><b>必杀</b></button>
       </div>
     </div>
   </section>
   <section id="victory" hidden aria-labelledby="winHeading">
-    <img id="winArt" src="./art/victory.webp" fetchpriority="low" alt="Goku, Gohan, Vegeta and Piccolo celebrate together on Namek.">
+    <img id="winArt" src="./art/victory.webp" fetchpriority="low" alt="悟空、悟饭、贝吉塔和比克在那美克星一同庆祝。">
     <div class="winShade"></div>
     <div id="results">
       <div class="winLogo">
-        <h2 id="winHeading" tabindex="-1"><i></i>Congratulations!<i></i></h2>
-        <img src="./art/victory-title.svg" alt="Victory!">
+        <h2 id="winHeading" tabindex="-1"><i></i>恭喜通关！<i></i></h2>
+        <img src="./art/victory-title.svg" alt="胜利！">
         <svg class="shine" aria-hidden="true"><use href="#star"/></svg>
         <svg class="shine" aria-hidden="true"><use href="#star"/></svg>
       </div>
-      <p>You defeated Frieza and escaped Namek!</p>
+      <p>你击败了弗利萨，成功逃离那美克星！</p>
       <dl id="winStats">
-        <div><dt>Fighter</dt><dd id="winHero"></dd></div>
-        <div><dt>Enemies defeated</dt><dd id="winKills"></dd></div>
-        <div><dt>Lives left</dt><dd id="winLives"></dd></div>
+        <div><dt>角色</dt><dd id="winHero"></dd></div>
+        <div><dt>击败敌人</dt><dd id="winKills"></dd></div>
+        <div><dt>剩余生命</dt><dd id="winLives"></dd></div>
       </dl>
-      <div id="winRibbon" hidden><svg aria-hidden="true"><use href="#star"/></svg>All six stages clear<svg aria-hidden="true"><use href="#star"/></svg></div>
-      <button id="replayBtn" class="impact"><span><svg aria-hidden="true"><use href="#play"/></svg><b>Play again</b></span></button>
-      <button id="fighterBtn" class="textBtn">Fighter select</button>
+      <div id="winRibbon" hidden><svg aria-hidden="true"><use href="#star"/></svg>六关全部通关<svg aria-hidden="true"><use href="#star"/></svg></div>
+      <button id="replayBtn" class="impact"><span><svg aria-hidden="true"><use href="#play"/></svg><b>再玩一次</b></span></button>
+      <button id="fighterBtn" class="textBtn">选择角色</button>
     </div>
-    <button id="artBtn" aria-label="View artwork" title="View artwork">
-      <span class="artOpen"><svg aria-hidden="true"><use href="#photo"/></svg>View art</span>
-      <span class="artBack"><svg aria-hidden="true"><use href="#back"/></svg>Back</span>
+    <button id="artBtn" aria-label="查看插画" title="查看插画">
+      <span class="artOpen"><svg aria-hidden="true"><use href="#photo"/></svg>查看插画</span>
+      <span class="artBack"><svg aria-hidden="true"><use href="#back"/></svg>返回</span>
     </button>
-    <a id="downloadArt" class="impact" href="./art/Ki-Rush-Namek-Victory.png" download="Ki-Rush-Namek-Victory.png" target="_blank" rel="noopener" title="Download full-size PNG (1672 × 941)">
-      <span><svg aria-hidden="true"><use href="#download"/></svg><b>Download art</b></span>
+    <a id="downloadArt" class="impact" href="./art/Ki-Rush-Namek-Victory.png" download="Ki-Rush-Namek-Victory.png" target="_blank" rel="noopener" title="下载原尺寸 PNG（1672 × 941）">
+      <span><svg aria-hidden="true"><use href="#download"/></svg><b>下载插画</b></span>
     </a>
   </section>
   <section id="veil" hidden>
     <article id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
-      <button id="close" class="round" aria-label="Close"><svg><use href="#x"/></svg></button>
+      <button id="close" class="round" aria-label="关闭"><svg><use href="#x"/></svg></button>
       <div id="panelKicker"></div><h2 id="panelTitle"></h2>
       <div id="panelContent"></div><div id="panelActions"></div>
     </article>

@@ -26,5 +26,5 @@
 <use xlink:href="#spark" transform="translate(347 181) scale(.68)"/>
 <path fill="#061222" d="M12 230 L112 218 L65 202 L703 190 L683 209 L765 216 L667 222 L641 252 L116 252 L156 237 L43 238 L102 231Z"/>
 <g transform="skewX(-18)" fill="#ffd21a"><path d="M228 221h32v19h-32zm-15 0h9v19h-9zm-17 0h9v19h-9zm475 0h32v19h-32zm38 0h9v19h-9zm17 0h9v19h-9z"/></g>
-<text x="397" y="241" fill="white" text-anchor="middle" style="font:italic 900 31px Arial,sans-serif;letter-spacing:4px" textLength="380" lengthAdjust="spacingAndGlyphs">BATTLE FOR NAMEK</text>
+<text x="397" y="242" fill="white" text-anchor="middle" style="font:italic 900 56px 'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif;letter-spacing:12px" textLength="360" lengthAdjust="spacing">那美克星之战</text>
 </g></svg>

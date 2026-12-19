@@ -34,7 +34,7 @@ function flash(){
 function save(){
   clearTimeout(saveTimer);
   try{localStorage.setItem(storage,JSON.stringify({settings,edits:[...edits],hot,lit:cores.map(c=>c.lit),won}))}
-  catch{if(!failedSave){failedSave=true;notify('Local storage unavailable. This session will stay in memory.')}} 
+  catch{if(!failedSave){failedSave=true;notify('本地存储不可用，本次进度仅保存在内存中。')}} 
 }
 function edit(x,y,z,id){
   V.set(x,y,z,id);edits.set([x,y,z].join(','),id);clearTimeout(saveTimer);saveTimer=setTimeout(save,750);
@@ -47,7 +47,7 @@ function restore(){
     for(let [k,id] of data.edits){
       let [x,y,z]=k.split(',').map(Number);V.set(x,y,z,id);edits.set(k,id);
     }
-  }catch{notify('Could not load the saved world. Starting at Bloomwatch.')}
+  }catch{notify('无法读取已保存的世界，将从花望台重新开始。')}
 }
 function soundOn(){
   if(!settings.sound||!window.AudioContext)return;
@@ -78,13 +78,13 @@ function recording(){
     $('rec').hidden=true;
     return;
   }
-  if(!videoOK){notify('Canvas recording is unavailable in this browser.');return}
+  if(!videoOK){notify('此浏览器不支持画布录制。');return}
   let stream,mixOut,parts=[];
   function release(){
     if(mixOut)master.disconnect(mixOut);
     stream?.getTracks().forEach(track=>track.stop());
     recorder=null;
-    $('rec').hidden=true;$('video').textContent='Start recording';$('leave').hidden=false;
+    $('rec').hidden=true;$('video').textContent='开始录制';$('leave').hidden=false;
   }
   try{
     soundOn();stream=canvas.captureStream(30);
@@ -96,21 +96,21 @@ function recording(){
     let mimeType=['video/webm;codecs=vp8'+suffix,'video/webm;codecs=vp9'+suffix,'video/webm','video/mp4'].find(s=>MediaRecorder.isTypeSupported(s));
     recorder=new MediaRecorder(stream,{...(mimeType?{mimeType}:{}),videoBitsPerSecond:9500000});
     recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
-    recorder.onerror=()=>notify('Recording stopped. Try a lower graphics setting.');
+    recorder.onerror=()=>notify('录制已停止，请尝试调低画质。');
     recorder.onstop=()=>{
       let type=recorder.mimeType;
       release();
-      if(!parts.length){notify('No frames were captured.');return}
+      if(!parts.length){notify('未捕获到任何画面。');return}
       if(clipURL)URL.revokeObjectURL(clipURL);
       const link=$('clip');clipURL=URL.createObjectURL(new Blob(parts,{type}));
       link.href=clipURL;link.download='Voidbloom-'+Date.now()+(type.includes('mp4')?'.mp4':'.webm');
       link.hidden=false;show('pause');
     };
     recorder.start(1000);recordingSeconds=0;
-    $('video').textContent='Finish recording';$('leave').hidden=true;$('rec').hidden=false;
+    $('video').textContent='结束录制';$('leave').hidden=true;$('rec').hidden=false;
     if(view==='pause')play();
-    notify('Recording the world without the HUD · V to finish');
-  }catch{release();notify('Could not start recording at this resolution.')}
+    notify('正在录制无 HUD 画面 · 按 V 结束');
+  }catch{release();notify('无法在此分辨率下开始录制。')}
 }
 
 function resize(){
@@ -118,10 +118,10 @@ function resize(){
   canvas.width=2*Math.round(innerWidth*scale/2);canvas.height=2*Math.round(innerHeight*scale/2);
 }
 function options(){
-  $('quality').textContent=['Low','Balanced','High','Ultra'][settings.quality];
-  $('counter').textContent=settings.fps?'On':'Off';$('sense').value=settings.sense;
-  $('sound').textContent=settings.sound?'On':'Off';$('audio').innerHTML=V.svg(settings.sound?'on':'off');
-  $('fullscreen').textContent=document.fullscreenElement?'Exit':'Enter';
+  $('quality').textContent=['低','均衡','高','极致'][settings.quality];
+  $('counter').textContent=settings.fps?'开':'关';$('sense').value=settings.sense;
+  $('sound').textContent=settings.sound?'开':'关';$('audio').innerHTML=V.svg(settings.sound?'on':'off');
+  $('fullscreen').textContent=document.fullscreenElement?'退出':'进入';
   $('fps').hidden=!settings.fps||cinema||view!=='play';
 }
 function show(name){
@@ -140,11 +140,11 @@ function lock(){
 }
 function fallback(){
   if(locked||view!=='play')return;
-  unlocked=true;notify('Drag to look, click to build. Arrow keys also turn the camera.',4500);
+  unlocked=true;notify('拖动鼠标环顾，点击建造。方向键也可转动视角。',4500);
 }
 function play(){
   show('play');soundOn();lock();
-  if(!entered){entered=true;chord(196);notify(unlockedGate()?'Follow the diamond to the Hollow Gate':'Press R to weave a bridge toward the gold diamond',4700)}
+  if(!entered){entered=true;chord(196);notify(unlockedGate()?'跟随菱形标记前往空心之门':'按 R 朝金色菱形编织一座桥',4700)}
 }
 document.addEventListener('pointerlockchange',()=>{
   let was=locked;locked=document.pointerLockElement===canvas;
@@ -158,7 +158,7 @@ function changeSound(){
 }
 async function full(){
   try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
-  catch{notify('Fullscreen is unavailable in this window.')}
+  catch{notify('此窗口无法使用全屏。')}
 }
 function resetPlayer(x=.5,y=13,z=12.5){
   lens=1.16;viewpoint=-1;
@@ -190,7 +190,7 @@ function bind(){
   addEventListener('resize',resize);
   addEventListener('blur',()=>{if(view==='play')show('pause')});
   addEventListener('pagehide',save);
-  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();save();show('loading');$('loadText').textContent='Graphics interrupted. Reload to resume.'});
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();save();show('loading');$('loadText').textContent='图形渲染中断，刷新页面以继续。'});
   document.addEventListener('click',e=>{if(e.target.closest('button'))tone(440,.12,.08,0,'triangle',300)});
 }
 function bars(){
@@ -204,7 +204,7 @@ function bars(){
       bar.append(btn);
     });
   }
-  $('choice').textContent='Slot '+(slot+1)+' · '+blocks[hot[slot]].name;
+  $('choice').textContent='栏位 '+(slot+1)+' · '+blocks[hot[slot]].name;
 }
 function inventory(){
   blocks.forEach((b,id)=>{
@@ -263,7 +263,7 @@ addEventListener('keydown',e=>{
   keys.add(k);
   if(/^Digit[1-9]$/.test(k))choose(+k[5]-1);
   if(k==='KeyI')show('inventory');
-  if(k==='KeyF'){p.fly=!p.fly;p.vy=0;$('flight').hidden=!p.fly;notify(p.fly?'Flight · Space to rise, Q to descend':'Flight off')}
+  if(k==='KeyF'){p.fly=!p.fly;p.vy=0;$('flight').hidden=!p.fly;notify(p.fly?'飞行中 · 空格上升，Q 下降':'飞行关闭')}
   if(k==='KeyJ'||k==='KeyK')visit(k==='KeyJ'?1:-1);
   if(k==='KeyC'){cinema=!cinema;$('hud').hidden=cinema;$('toast').hidden=true;options()}
   if(k==='KeyR')weave();
@@ -287,7 +287,7 @@ function useBlock(button){
   let {cell,prev,id}=hit,[x,y,z]=cell;
   if(button===1){if(!protectedId(id)){hot[slot]=id;choose(slot);save()}return}
   if(button===0){
-    if(protectedId(id)){notify('This relic responds to E');return}
+    if(protectedId(id)){notify('这件遗物需要按 E 互动');return}
     edit(x,y,z,0);V.burst(x+.5,y+.5,z+.5,t);tone(155,.16,.26,0,'triangle',42);
   }else if(button===2){
     let dest=soft(id)&&!protectedId(id)?cell:prev;
@@ -330,7 +330,7 @@ function physics(dt){
     p.vy=Math.max(-42,p.vy-25*dt);
   }
   advance('x',p.vx*dt);advance('z',p.vz*dt);p.ground=false;advance('y',p.vy*dt);
-  if(p.y< -49){resetPlayer();notify('The void returned you to Bloomwatch');chord(110)}
+  if(p.y< -49){resetPlayer();notify('虚空将你送回了花望台');chord(110)}
   p.y=Math.min(119,p.y);p.x=clamp(p.x,-320,320);p.z=clamp(p.z,-320,320);
   let mag=Math.hypot(p.vx,p.vz);
   if(mag>.55&&p.ground&&!p.fly&&!cinema){
@@ -346,12 +346,12 @@ function destination(){
   return [cores[0],cores[2],cores[1]].find(c=>!c.lit)||gates[onFarSide()?1:0];
 }
 function weave(){
-  if(!p.ground||p.fly){notify('Land on solid ground to weave a bridge');return}
+  if(!p.ground||p.fly){notify('站上坚实的地面才能编织桥梁');return}
   const g=destination(),x=Math.floor(p.x),z=Math.floor(p.z),y=Math.round(p.y)-1;
   let dx=Math.floor(g.x)-x,dz=Math.floor(g.z)-z,dy=Math.floor(g.y)-(cores.includes(g)?3:1)-y;
   const size=Math.max(Math.abs(dx),Math.abs(dz));
-  if(size<7){notify('Approach the relic and press E');return}
-  if(Math.abs(dy)>size*.7){notify('Move farther from the relic or use F to fly');return}
+  if(size<7){notify('靠近遗物并按 E');return}
+  if(Math.abs(dy)>size*.7){notify('离遗物再远一些，或按 F 飞行');return}
   bridge=[];bridgeTime=0;
   for(let j=0;j<=size-4;j++){
     const a=Math.round(x+j*dx/size),b=Math.round(z+j*dz/size),h=Math.round(y+dy*j/(size-4));
@@ -359,7 +359,7 @@ function weave(){
     for(let i=-1;i<=1;i++)strip.push([a+(Math.abs(dx)<Math.abs(dz)?i:0),h,b+(Math.abs(dx)>=Math.abs(dz)?i:0)]);
     bridge.push(strip);
   }
-  chord(261.63);notify('Weaving a path to '+(g.name||'the Hollow Gate'));
+  chord(261.63);notify('正在编织通往'+(g.name||'空心之门'));
 }
 function grow(dt){
   bridgeTime+=dt*26;
@@ -381,25 +381,25 @@ function grow(dt){
 function interact(){
   let c=cores.find(c=>distance(c)<6.5);
   if(c){
-    if(c.lit){notify(c.name+' is already in tune');return}
+    if(c.lit){notify(c.name+' 已经调谐');return}
     c.lit=true;flash();chord(293.66);V.burst(c.x,c.y,c.z,t,95);
     for(let a of [-1,1])for(let b of [-1,1])edit(Math.floor(c.x)+a,Math.floor(c.y)-2,Math.floor(c.z)+b,5);
-    notify(unlockedGate()?'The Hollow Gate has opened · R to weave a path':c.name+' awakened · R to reach '+destination().name,3700);
+    notify(unlockedGate()?'空心之门已开启 · 按 R 编织道路':c.name+' 已苏醒 · 按 R 前往 '+destination().name,3700);
     save();return;
   }
   let g=gates.find(g=>Math.hypot(p.x-g.x,p.z-g.z)<7&&Math.abs(p.y-g.y-3)<9);
-  if(!g){notify('Move closer to a core or gate');return}
-  if(!unlockedGate()){notify('Tune all three echo cores first');return}
+  if(!g){notify('请靠近回响之核或大门');return}
+  if(!unlockedGate()){notify('请先调谐全部三枚回响之核');return}
   let away=g===gates[0],to=gates[away?1:0];
   resetPlayer(to.x,to.y,to.z+5);chord(329.63);
-  if(away){won=true;notify('Daybreak · The three echoes sing as one. The sky is yours.',5500)}
-  else notify('Returned to the Hollow Gate');
+  if(away){won=true;notify('破晓 · 三道回响合而为一，天空属于你了。',5500)}
+  else notify('已回到空心之门');
   save();
 }
 function status(){
   goal=destination();
   let tuned=cores.filter(c=>c.lit).length;
-  let msg=tuned===3?(onFarSide()?'Daybreak · Return gate':won?'Daybreak unlocked':'Enter the Hollow Gate'):'Tune '+goal.name;
+  let msg=tuned===3?(onFarSide()?'破晓 · 返回之门':won?'破晓已解锁':'进入空心之门'):'调谐 '+goal.name;
   if($('goal').textContent!==msg){
     $('goal').textContent=msg;$('gems').textContent='◆'.repeat(tuned)+'◇'.repeat(3-tuned);
   }
@@ -414,7 +414,7 @@ function status(){
   marker.lastChild.textContent=Math.round(dist)+' m';
   marker.hidden=dist<5;
   let c=cores.find(c=>distance(c)<6.5),gate=gates.find(g=>Math.hypot(p.x-g.x,p.z-g.z)<7&&Math.abs(p.y-g.y-3)<9);
-  let hint=c&&!c.lit?'E  ·  Tune '+c.name:gate?(unlockedGate()?'E  ·  Cross the gate':'Gate sealed · Tune all three cores'):!p.fly&&!bridge.length&&p.ground&&dist>10&&get(Math.floor(p.x),Math.floor(p.y)-1,Math.floor(p.z))!==21?'R  ·  Weave bridge':'';
+  let hint=c&&!c.lit?'E  ·  调谐 '+c.name:gate?(unlockedGate()?'E  ·  穿过大门':'大门封闭 · 请调谐全部三枚回响之核'):!p.fly&&!bridge.length&&p.ground&&dist>10&&get(Math.floor(p.x),Math.floor(p.y)-1,Math.floor(p.z))!==21?'R  ·  编织桥梁':'';
   if($('hint').textContent!==hint)$('hint').textContent=hint;
 }
 let lastScene='',lastSize='';
@@ -432,7 +432,7 @@ function frame(ms){
     ambience();grow(dt);
     if(recorder?.state==='recording'){
       recordingSeconds+=dt;
-      $('rec').textContent='● REC  '+Math.floor(recordingSeconds/60)+':'+String(Math.floor(recordingSeconds%60)).padStart(2,'0');
+      $('rec').textContent='● 录制  '+Math.floor(recordingSeconds/60)+':'+String(Math.floor(recordingSeconds%60)).padStart(2,'0');
       if(recordingSeconds>=180)recording();
     }
     p.tx+=(down('ArrowRight')-down('ArrowLeft'))*dt*1.6;

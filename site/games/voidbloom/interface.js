@@ -50,7 +50,8 @@ const letters={
   v:[0,0,17,17,17,10,4],y:[0,0,17,17,17,15,1,14],' ':[0]
 };
 function pixel(el){
-  const word=el.textContent,cv=document.createElement('canvas'),ctx=cv.getContext('2d');
+  const word=el.textContent;if(/[^\x20-\x7e]/.test(word))return;
+  const cv=document.createElement('canvas'),ctx=cv.getContext('2d');
   let x=0,rects=[];
   for(let ch of word){
     let rows=letters[ch],w=ch===' '?3:Math.max(...rows).toString(2).length;

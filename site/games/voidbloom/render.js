@@ -124,7 +124,7 @@ function program(v,f){
 }
 function init(canvas){
   gl=canvas.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
-  if(!gl)throw Error('WebGL 2 is unavailable. Enable hardware acceleration or try another desktop browser.');
+  if(!gl)throw Error('无法使用 WebGL 2。请开启硬件加速，或换用其他桌面浏览器。');
   foliage=program(worldVS,worldFS);world=program(worldVS,worldFS.replace("if(s.a<.49)discard;","").replace("if(mirrored&&wp.y<=waterLevel+.005)discard;",""));sky=program(skyVS,skyFS);sprite=program(spriteVS,spriteFS);line=program(lineVS,lineFS);
   let tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D_ARRAY,tex);
   gl.texStorage3D(gl.TEXTURE_2D_ARRAY,5,gl.RGBA8,16,16,blocks.length*6);
