@@ -1,0 +1,2684 @@
+{
+ "version": "5.da2b25",
+ "engine": "本机 Qwen3-TTS 1.7B Base，参考音克隆（pipeline/voice/cast/ref）",
+ "lines": {
+  "nemo_9667ba14": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_da0ae88d.mp3",
+    "duration": 1.91,
+    "text": "教授，我来掩护你！"
+   },
+   "en": {
+    "file": "en/nemo_83c6211b.mp3",
+    "duration": 1.46,
+    "text": "Professor, I have your flank!"
+   }
+  },
+  "nemo_e4c34709": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_f93c5f3b.mp3",
+    "duration": 2.05,
+    "text": "压制它的侧翼，我来补枪！"
+   },
+   "en": {
+    "file": "en/nemo_c4fbe452.mp3",
+    "duration": 1.36,
+    "text": "Suppress it—I am firing!"
+   }
+  },
+  "nemo_4df98178": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_39203413.mp3",
+    "duration": 2.42,
+    "text": "莱顿枪已充能完毕，开火！"
+   },
+   "en": {
+    "file": "en/nemo_42793a34.mp3",
+    "duration": 1.33,
+    "text": "Leyden bolt away!"
+   }
+  },
+  "nemo_70fc3c82": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_b61febc9.mp3",
+    "duration": 2.68,
+    "text": "命中目标！趁现在上前处决！"
+   },
+   "en": {
+    "file": "en/nemo_d3665f77.mp3",
+    "duration": 1.87,
+    "text": "Target staggered! Strike now!"
+   }
+  },
+  "nemo_0ea0f11b": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_7df80f29.mp3",
+    "duration": 2.24,
+    "text": "电弧击退了它，抓住空档！"
+   },
+   "en": {
+    "file": "en/nemo_3b8aca61.mp3",
+    "duration": 2.58,
+    "text": "That slowed it down—press the advantage!"
+   }
+  },
+  "nemo_28d78886": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_7a3cf05e.mp3",
+    "duration": 4.09,
+    "text": "教授，你的生命值很危险！快按 [H] 饮用药水！"
+   },
+   "en": {
+    "file": "en/nemo_12b2f0f4.mp3",
+    "duration": 3.61,
+    "text": "Professor, your vitals are critical! Press [H] for an elixir!"
+   }
+  },
+  "nemo_88591446": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_10d249e1.mp3",
+    "duration": 3.2,
+    "text": "小心深海高压，先补充药水再推进！"
+   },
+   "en": {
+    "file": "en/nemo_296640e1.mp3",
+    "duration": 1.52,
+    "text": "Fall back and take an elixir!"
+   }
+  },
+  "nemo_3c36ff68": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_4c0b5171.mp3",
+    "duration": 2.9,
+    "text": "教授，它要喷岩浆了，往侧面走！"
+   },
+   "en": {
+    "file": "en/nemo_6528098b.mp3",
+    "duration": 3.04,
+    "text": "Professor, it is about to breathe fire. Move aside!"
+   }
+  },
+  "nemo_d8812eb4": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_fb8a2bbd.mp3",
+    "duration": 1.68,
+    "text": "它冲过来了！我来牵制！"
+   },
+   "en": {
+    "file": "en/nemo_6a739e10.mp3",
+    "duration": 2.41,
+    "text": "Here it comes! I will draw its eye!"
+   }
+  },
+  "nemo_7980d5b6": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_a757a5b2.mp3",
+    "duration": 1.07,
+    "text": "小心前爪！"
+   },
+   "en": {
+    "file": "en/nemo_a35655fc.mp3",
+    "duration": 1.29,
+    "text": "Mind the claws!"
+   }
+  },
+  "nemo_8df9d197": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_6e62d1d0.mp3",
+    "duration": 1.73,
+    "text": "尾巴！退后！"
+   },
+   "en": {
+    "file": "en/nemo_8d55d4ab.mp3",
+    "duration": 1.7,
+    "text": "The tail! Fall back!"
+   }
+  },
+  "nemo_19f5120c": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_09866058.mp3",
+    "duration": 2.87,
+    "text": "它钻到地下了，盯住脚下的裂缝！"
+   },
+   "en": {
+    "file": "en/nemo_6164652f.mp3",
+    "duration": 2.27,
+    "text": "It is under us. Watch for cracks!"
+   }
+  },
+  "nemo_cd6a2450": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_755e0190.mp3",
+    "duration": 1.36,
+    "text": "快躲到石柱后面！"
+   },
+   "en": {
+    "file": "en/nemo_7dc0c9b3.mp3",
+    "duration": 1.3,
+    "text": "Behind a column, quickly!"
+   }
+  },
+  "nemo_2d9de65f": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_c2dbeb8f.mp3",
+    "duration": 0.96,
+    "text": "快离开裂缝！"
+   },
+   "en": {
+    "file": "en/nemo_5927f031.mp3",
+    "duration": 1.04,
+    "text": "Clear of that crack!"
+   }
+  },
+  "nemo_5a317022": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_5b88d68d.mp3",
+    "duration": 2.53,
+    "text": "柱子砸中它了，趁现在开火！"
+   },
+   "en": {
+    "file": "en/nemo_dc9c8bcb.mp3",
+    "duration": 2.21,
+    "text": "The columns struck it. Fire now!"
+   }
+  },
+  "aronnax_600c7292": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_e43deb25.mp3",
+    "duration": 2.82,
+    "text": "它钻回岩浆里了！盯住脚下的裂缝！"
+   },
+   "en": {
+    "file": "en/aronnax_9643febd.mp3",
+    "duration": 2.95,
+    "text": "It has gone back under the lava. Watch the ground!"
+   }
+  },
+  "aronnax_e7fdc11e": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_11e88931.mp3",
+    "duration": 4.02,
+    "text": "它胸口的熔核在发白。石柱，快躲到石柱后面！"
+   },
+   "en": {
+    "file": "en/aronnax_44726893.mp3",
+    "duration": 4.42,
+    "text": "The core in its chest burns white. The columns, get behind the columns!"
+   }
+  },
+  "nemo_3eeb3a1e": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_aded7ab6.mp3",
+    "duration": 2.08,
+    "text": "楼要塌了，离柱子远点！"
+   },
+   "en": {
+    "file": "en/nemo_54685b9f.mp3",
+    "duration": 2.36,
+    "text": "The colonnades are giving way. Stay clear!"
+   }
+  },
+  "aronnax_c4ce5aa6": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_54fc2c0d.mp3",
+    "duration": 3.63,
+    "text": "它身上的火一段段熄灭，化成了黑曜石。"
+   },
+   "en": {
+    "file": "en/aronnax_01388b25.mp3",
+    "duration": 5.82,
+    "text": "The fire went out along its body, link by link, until only obsidian remained."
+   }
+  },
+  "nemo_676a9c91": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_f9795d4f.mp3",
+    "duration": 5.49,
+    "text": "它冷却了。回山脊去吧，鹦鹉螺号在石碑旁等我们。"
+   },
+   "en": {
+    "file": "en/nemo_0b3fae35.mp3",
+    "duration": 4.64,
+    "text": "It has cooled. Back to the ridge. The Nautilus waits by the stele."
+   }
+  },
+  "aronnax_d1339abc": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_b49470a0.mp3",
+    "duration": 1.61,
+    "text": "还剩最后一面镜子。"
+   },
+   "en": {
+    "file": "en/aronnax_f27fbfd7.mp3",
+    "duration": 1.14,
+    "text": "One mirror left."
+   }
+  },
+  "aronnax_8d717125": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_1fb769a2.mp3",
+    "duration": 2.79,
+    "text": "热流从山脊上涌起来了。跟着它往上！"
+   },
+   "en": {
+    "file": "en/aronnax_ee0e4c5b.mp3",
+    "duration": 3.17,
+    "text": "Warm currents rise along the ridge. Follow them up!"
+   }
+  },
+  "aronnax_d6cea317": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_7777731d.mp3",
+    "duration": 6.12,
+    "text": "穹顶上浮出一片星空。亚特兰蒂斯人把他们的星图，留给了几千年后的来客。"
+   },
+   "en": {
+    "file": "en/aronnax_7b08b3fa.mp3",
+    "duration": 6.66,
+    "text": "Stars kindled across the dome. The Atlanteans had left their sky for a visitor thousands of years away."
+   }
+  },
+  "aronnax_0183e93f": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_b3949b1b.mp3",
+    "duration": 7.14,
+    "text": "午夜，三百米深海。尼摩船长一言不发，指向深渊尽头那片诡异的火红。"
+   },
+   "en": {
+    "file": "en/aronnax_943c9d27.mp3",
+    "duration": 7.08,
+    "text": "Midnight, three hundred metres down. Without a word, Captain Nemo pointed to a strange red glow."
+   }
+  },
+  "aronnax_2dceb2e3": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_bd8fbfcf.mp3",
+    "duration": 6.27,
+    "text": "每面黑曜石镜旁都有一堆烧红的岩块。转动镜子，把火光送到对面的石碑上。"
+   },
+   "en": {
+    "file": "en/aronnax_82e74049.mp3",
+    "duration": 6.57,
+    "text": "Beside each obsidian mirror lies a heap of glowing rock. Turn the mirror and send its light to the stele."
+   }
+  },
+  "nemo_59eb053f": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_68acb09b.mp3",
+    "duration": 5.42,
+    "text": "教授，这就是亚特兰蒂斯。穿过那道拱门，跟紧我。"
+   },
+   "en": {
+    "file": "en/nemo_aee105f4.mp3",
+    "duration": 4.27,
+    "text": "Professor, this is Atlantis. Through that arch, and stay close."
+   }
+  },
+  "aronnax_3d25917c": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_75a38d36.mp3",
+    "duration": 9.24,
+    "text": "就在我眼前，整座毁灭的古城铺展开来：神庙、导水渠、倒塌的巨像。我们在亚特兰蒂斯！"
+   },
+   "en": {
+    "file": "en/aronnax_ed4b9149.mp3",
+    "duration": 6.84,
+    "text": "There before my eyes lay a city in ruins: temples, aqueducts, fallen giants. Atlantis!"
+   }
+  },
+  "aronnax_ce2a3cfd": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_5400ce71.mp3",
+    "duration": 6.28,
+    "text": "尼摩船长拾起一块白石，在黑色的玄武岩上写下一个词：ATLANTIDE。"
+   },
+   "en": {
+    "file": "en/aronnax_f21d4a6d.mp3",
+    "duration": 5.38,
+    "text": "Captain Nemo took a piece of chalk and wrote one word on the black basalt: ATLANTIDE."
+   }
+  },
+  "aronnax_4d4b27a7": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_1bce1cfc.mp3",
+    "duration": 3.53,
+    "text": "岩浆湖炸开了！一条黑曜石巨龙破湖而出！"
+   },
+   "en": {
+    "file": "en/aronnax_77a3963b.mp3",
+    "duration": 4.06,
+    "text": "The lake of fire burst open, and a dragon of obsidian rose from it!"
+   }
+  },
+  "nemo_089499c8": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_8af52ed0.mp3",
+    "duration": 7.32,
+    "text": "二阶段：小心毒液齐射与磷光双鲨夹击！蓄力鱼叉射鳃部，或贴底按 C 伏低闪避！"
+   },
+   "en": {
+    "file": "en/nemo_280fe66c.mp3",
+    "duration": 7.33,
+    "text": "Phase 2: Venom salvo + Twin Shark pincer ambush! Hit glowing gills with Harpoon or hold C on the seabed!"
+   }
+  },
+  "nemo_552acfb0": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_3373f528.mp3",
+    "duration": 4.41,
+    "text": "“漂亮，教授。鹦鹉螺号来接我们了，跟着那束灯光走。”"
+   },
+   "en": {
+    "file": "en/nemo_858c0f1f.mp3",
+    "duration": 4.65,
+    "text": "“Well fought, Professor. The Nautilus has come for us—follow that light.”"
+   }
+  },
+  "siren_9acade62": {
+   "speaker": "siren",
+   "zh": {
+    "file": "zh/siren_84b5ce73.mp3",
+    "duration": 9.48,
+    "text": "“外来者，大海记得你的温柔。收下这颗深渊珍珠与灵泉药水，愿微光护佑你的航程。”"
+   },
+   "en": {
+    "file": "en/siren_a67d784b.mp3",
+    "duration": 7.2,
+    "text": "“Traveler, the abyss remembers your grace. Receive this luminous pearl and healing draught.”"
+   }
+  },
+  "nemo_47a601c3": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_40b306b6.mp3",
+    "duration": 6.68,
+    "text": "“屏住呼吸，教授！深渊巨蛛王现身了——头顶还有一对磷光大青鲨在暗流里盘旋！”"
+   },
+   "en": {
+    "file": "en/nemo_38ead4e9.mp3",
+    "duration": 5.29,
+    "text": "“Hold steady, Professor! The Abyssal Spider King rises—and twin phosphorescent sharks circle above!”"
+   }
+  },
+  "nemo_4454c972": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_a8f5d28c.mp3",
+    "duration": 4.41,
+    "text": "别走太快。每一步它们都能从沙子里感觉到。"
+   },
+   "en": {
+    "file": "en/nemo_a579f134.mp3",
+    "duration": 3.37,
+    "text": "Do not move fast. They feel every step through the sand."
+   }
+  },
+  "siren_7fb640ef": {
+   "speaker": "siren",
+   "zh": {
+    "file": "zh/siren_642de3f6.mp3",
+    "duration": 5.96,
+    "text": "“愿深海珍珠池的清歌伴你平安归返鹦鹉螺号，远航者……”"
+   },
+   "en": {
+    "file": "en/siren_f5c59872.mp3",
+    "duration": 4.94,
+    "text": "“May the pearl pool’s chorus guide you safely back to the Nautilus, voyager…”"
+   }
+  },
+  "aronnax_db3af0d3": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_3f6ee33b.mp3",
+    "duration": 5.81,
+    "text": "“听……沿着青紫色荧光孢子流向西，圣殿深处传来塞壬与美人鱼的深海吟唱！”"
+   },
+   "en": {
+    "file": "en/aronnax_62a14ff2.mp3",
+    "duration": 6.47,
+    "text": "“Listen… follow the cyan-violet spore current west—Sirens and Mermaids are singing in the sanctuary!”"
+   }
+  },
+  "nemo_3c1f7394": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_3a8c158f.mp3",
+    "duration": 4.48,
+    "text": "跟紧我。背上的空气够用，只要您别浪费。"
+   },
+   "en": {
+    "file": "en/nemo_bba673ad.mp3",
+    "duration": 4.12,
+    "text": "Stay close. The air on your back will last, if you do not waste it."
+   }
+  },
+  "aronnax_a4a9c1b8": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_18633cb3.mp3",
+    "duration": 5.87,
+    "text": "这里的一切都笔直向上长。没有一根枝条弯下来，没有一片叶子平铺着。"
+   },
+   "en": {
+    "file": "en/aronnax_6790999a.mp3",
+    "duration": 5.93,
+    "text": "Everything grows straight up here. Not one branch bends, not one leaf lies flat."
+   }
+  },
+  "nemo_a5e5ceb1": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_3658362f.mp3",
+    "duration": 5.72,
+    "text": "热液正托着我们上升。裂谷深处似乎还有奇异的荧光歌声……"
+   },
+   "en": {
+    "file": "en/nemo_b5b99a2c.mp3",
+    "duration": 4.68,
+    "text": "The vent is lifting us. A luminous melody echoes deeper in the rift…"
+   }
+  },
+  "nemo_fb625d88": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_8877db7b.mp3",
+    "duration": 5.03,
+    "text": "玄武岩上夹着一层白色晶脉。用 [3] 声波冲击炮试试。"
+   },
+   "en": {
+    "file": "en/nemo_9294c9b0.mp3",
+    "duration": 4.96,
+    "text": "A pale mineral vein splits the basalt. Try a [3] sonic burst."
+   }
+  },
+  "nemo_9a14717f": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_64b95c32.mp3",
+    "duration": 3.38,
+    "text": "它们眼神不好，我们运气不错。走吧。"
+   },
+   "en": {
+    "file": "en/nemo_9af60340.mp3",
+    "duration": 3.31,
+    "text": "They see badly. We were lucky. Come."
+   }
+  },
+  "nemo_d1a4d101": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_c25137fb.mp3",
+    "duration": 5.5,
+    "text": "克雷斯波的崖壁。我的领地到此为止，再往上就是陆地了。"
+   },
+   "en": {
+    "file": "en/nemo_542e1b73.mp3",
+    "duration": 5.2,
+    "text": "The cliffs of Crespo. My domain ends here. Beyond this is land."
+   }
+  },
+  "nemo_fea198c7": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_0b45ca7d.mp3",
+    "duration": 5.19,
+    "text": "三个人都活着。教授，前面那堵冰墙后头有东西在叫。"
+   },
+   "en": {
+    "file": "en/nemo_79b192bc.mp3",
+    "duration": 4.59,
+    "text": "All three alive. Professor — something is calling beyond that ice wall."
+   }
+  },
+  "nemo_fd277de0": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_5a4d455d.mp3",
+    "duration": 3.17,
+    "text": "干得漂亮！让他先游回船上。"
+   },
+   "en": {
+    "file": "en/nemo_a37ba66d.mp3",
+    "duration": 2.69,
+    "text": "Well done! He can swim back to the ship."
+   }
+  },
+  "nemo_b1488a11": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_45ac3a1b.mp3",
+    "duration": 8.44,
+    "text": "颅骨这样长……它不是地球上的生物。1898 年的青铜？教授，我们先出去再说。"
+   },
+   "en": {
+    "file": "en/nemo_ef72c8f3.mp3",
+    "duration": 6.75,
+    "text": "Such a skull… not of this Earth. Bronze, 1898? Professor — let us get out first."
+   }
+  },
+  "nemo_ca04af94": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_7d82b21c.mp3",
+    "duration": 4.36,
+    "text": "回船，教授！用鹦鹉螺号的撞角，从这冰盖底下冲出去。"
+   },
+   "en": {
+    "file": "en/nemo_bca5b0e1.mp3",
+    "duration": 3.19,
+    "text": "Back aboard, Professor! We shall ram our way up through the ice."
+   }
+  },
+  "nemo_b3269e1b": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_4f59614f.mp3",
+    "duration": 4.73,
+    "text": "那是……虎鲸！十米长的虎鲸！教授，躲到冰柱后面！"
+   },
+   "en": {
+    "file": "en/nemo_3ee44f22.mp3",
+    "duration": 4.11,
+    "text": "An orca — ten metres long! Professor, get behind the ice pillars!"
+   }
+  },
+  "nemo_444ac9e6": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_db9d37c5.mp3",
+    "duration": 2.87,
+    "text": "它沉下去了。干得好，教授。"
+   },
+   "en": {
+    "file": "en/nemo_341d6e82.mp3",
+    "duration": 2.99,
+    "text": "It sinks. Well fought, Professor."
+   }
+  },
+  "nemo_59874759": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_bd0eed2e.mp3",
+    "duration": 3.04,
+    "text": "上帝啊……白色的抹香鲸。它冲我们来了！"
+   },
+   "en": {
+    "file": "en/nemo_a029fafa.mp3",
+    "duration": 3.66,
+    "text": "Good God… a white sperm whale. It is coming for us!"
+   }
+  },
+  "nemo_808d7db9": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_5efa5ec4.mp3",
+    "duration": 3.59,
+    "text": "我们被它吞下去了！收紧身体，顺着滑！"
+   },
+   "en": {
+    "file": "en/nemo_d7163e8d.mp3",
+    "duration": 2.78,
+    "text": "We have been swallowed! Tuck in and ride it down!"
+   }
+  },
+  "nemo_15dc41ae": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_e9e18c36.mp3",
+    "duration": 6.33,
+    "text": "这是……它的胃。空气还够。看前面——那不是鲸鱼骨头，是金属！"
+   },
+   "en": {
+    "file": "en/nemo_c79adf70.mp3",
+    "duration": 4.14,
+    "text": "We are in its stomach. And there — that is no whalebone. That is metal!"
+   }
+  },
+  "nemo_d2e6cd99": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_8b4a33d3.mp3",
+    "duration": 4.99,
+    "text": "一艘从天上掉下来的青铜船……还有，它带来的东西。"
+   },
+   "en": {
+    "file": "en/nemo_8049294d.mp3",
+    "duration": 3.85,
+    "text": "A bronze ship, fallen from the sky… and what it carried."
+   }
+  },
+  "nemo_200c0a2c": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_dbc62253.mp3",
+    "duration": 4.11,
+    "text": "地上全是酸！按空格浮起来打，别落地！"
+   },
+   "en": {
+    "file": "en/nemo_e3d123f5.mp3",
+    "duration": 3.99,
+    "text": "The floor is acid! Press Space to swim up — stay off the ground!"
+   }
+  },
+  "nemo_9f48655a": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_ccc66088.mp3",
+    "duration": 3.43,
+    "text": "它不动了。教授，你看看那具骸骨。"
+   },
+   "en": {
+    "file": "en/nemo_432ff222.mp3",
+    "duration": 3.51,
+    "text": "It moves no more. Professor — look at that skeleton."
+   }
+  },
+  "nemo_bcc1bf12": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_0405f140.mp3",
+    "duration": 3.44,
+    "text": "引擎还活着！整只胃都在抽——抓紧！"
+   },
+   "en": {
+    "file": "en/nemo_4a4ce03c.mp3",
+    "duration": 3.61,
+    "text": "The engine lives! The whole stomach is heaving — hold on!"
+   }
+  },
+  "nemo_c032d20c": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_12085420.mp3",
+    "duration": 3.09,
+    "text": "它把我们——连同那艘船——一起吐了出来！"
+   },
+   "en": {
+    "file": "en/nemo_8e7df721.mp3",
+    "duration": 1.95,
+    "text": "It spat us out — ship and all!"
+   }
+  },
+  "nemo_620e8046": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_f7bf2adf.mp3",
+    "duration": 6.27,
+    "text": "哈！我们活着出来了。冰晶在虎鲸那儿——拿上它，船已经开进来接我们了。"
+   },
+   "en": {
+    "file": "en/nemo_b2ebb8f4.mp3",
+    "duration": 5.49,
+    "text": "Ha! Alive. Take the prism by the orca — the Nautilus has come in for us."
+   }
+  },
+  "nemo_41738f68": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_d1cb75f7.mp3",
+    "duration": 3.77,
+    "text": "注水！全速上冲！抓稳扶手，教授！"
+   },
+   "en": {
+    "file": "en/nemo_1b312fbb.mp3",
+    "duration": 2.8,
+    "text": "Flood the tanks! Full speed! Hold on, Professor!"
+   }
+  },
+  "nemo_7adfd7df": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_4fd4ea50.mp3",
+    "duration": 7.67,
+    "text": "南极的冰盖底下，教授。我有三名弟兄困在冰缝里——罗盘上的人影就是他们。"
+   },
+   "en": {
+    "file": "en/nemo_1ced23bd.mp3",
+    "duration": 6.02,
+    "text": "Beneath the Antarctic ice, Professor. Three of my men are trapped — the compass marks them."
+   }
+  },
+  "nemo_57efa6a0": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_94458a81.mp3",
+    "duration": 7.28,
+    "text": "教授，海就是一切。它盖住地球的十分之七，它的气息是干净的。"
+   },
+   "en": {
+    "file": "en/nemo_090e861b.mp3",
+    "duration": 6.09,
+    "text": "The sea is everything, Professor. It covers seven tenths of the globe, and its breath is pure."
+   }
+  },
+  "nemo_b944760e": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_42c7f656.mp3",
+    "duration": 7.89,
+    "text": "明天我们去克雷斯波的森林打猎。那里没有狮子，没有老虎，只有我有权开枪。"
+   },
+   "en": {
+    "file": "en/nemo_8e9e6598.mp3",
+    "duration": 6.83,
+    "text": "Tomorrow we hunt in my forests of Crespo. No lions there, no tigers. Only I have the right to shoot."
+   }
+  },
+  "nemo_83b271f9": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_459f41b0.mp3",
+    "duration": 6.19,
+    "text": "这块表告诉我有多深。每一个大气压，就是你头顶十米的水。"
+   },
+   "en": {
+    "file": "en/nemo_ef1f63cb.mp3",
+    "duration": 6.05,
+    "text": "This gauge tells me our depth. Every atmosphere is ten metres of water above your head."
+   }
+  },
+  "ned_b95461f4": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_23dc22b7.mp3",
+    "duration": 4.12,
+    "text": "好漂亮的笼子，教授。金的栏杆也是栏杆。"
+   },
+   "en": {
+    "file": "en/ned_3dd66ab8.mp3",
+    "duration": 3.79,
+    "text": "A fine cage, Professor. Gold bars are still bars."
+   }
+  },
+  "ned_f656cfc7": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_d088d831.mp3",
+    "duration": 4.77,
+    "text": "外面是鱼，桌上也是鱼。我拿这一切换一块牛排。"
+   },
+   "en": {
+    "file": "en/ned_4ff3208b.mp3",
+    "duration": 4.87,
+    "text": "Fish outside, fish on the table. I would trade the lot for one beefsteak."
+   }
+  },
+  "ned_3bcd965e": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_16b2f194.mp3",
+    "duration": 2.73,
+    "text": "一靠近陆地我就走。您走不走随您。"
+   },
+   "en": {
+    "file": "en/ned_3f5be292.mp3",
+    "duration": 3.55,
+    "text": "When land is close, I'm leaving. You can come or not."
+   }
+  },
+  "conseil_aa21bcce": {
+   "speaker": "conseil",
+   "zh": {
+    "file": "zh/conseil_7ad390be.mp3",
+    "duration": 4.1,
+    "text": "先生容禀：砗磲科，砗磲属，一圈有六米。"
+   },
+   "en": {
+    "file": "en/conseil_9e417fb5.mp3",
+    "duration": 6.38,
+    "text": "If master permits: family of the Tridacnidae, genus Tridacna. Six metres around."
+   }
+  },
+  "conseil_226814ac": {
+   "speaker": "conseil",
+   "zh": {
+    "file": "zh/conseil_3dc2478a.mp3",
+    "duration": 4.47,
+    "text": "我已经给四百一十一枚贝壳分了类。我更想给它们的主人分个类。"
+   },
+   "en": {
+    "file": "en/conseil_c086e696.mp3",
+    "duration": 4.78,
+    "text": "I have classified four hundred and eleven shells. I should like to classify the owner."
+   }
+  },
+  "conseil_92e9b480": {
+   "speaker": "conseil",
+   "zh": {
+    "file": "zh/conseil_3c464f3f.mp3",
+    "duration": 1.57,
+    "text": "先生去哪儿，我就去哪儿。"
+   },
+   "en": {
+    "file": "en/conseil_d23260ca.mp3",
+    "duration": 1.97,
+    "text": "Wherever master goes, I go."
+   }
+  },
+  "aronnax_ee57a2d1": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_28c943d9.mp3",
+    "duration": 5.52,
+    "text": "指尖一搅，整片海就亮了起来……每一滴里都有上千只夜光虫。"
+   },
+   "en": {
+    "file": "en/aronnax_fabf60e3.mp3",
+    "duration": 5.32,
+    "text": "One stir and the whole sea lights up… a thousand noctiluca in every drop."
+   }
+  },
+  "aronnax_11ece900": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_104e0fa0.mp3",
+    "duration": 5.25,
+    "text": "那是……三艘帆船？逆着风，连一点灯火的倒影都没有。"
+   },
+   "en": {
+    "file": "en/aronnax_526395c2.mp3",
+    "duration": 6.13,
+    "text": "Are those… three sailing ships? Running against the wind, and casting no reflection."
+   }
+  },
+  "nemo_d2c2500a": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_13754d49.mp3",
+    "duration": 7.4,
+    "text": "帆影还远，先查鱼去了哪儿。穿上潜水服，跟我下去采三份夜光珊瑚。"
+   },
+   "en": {
+    "file": "en/nemo_090c91e3.mp3",
+    "duration": 6.74,
+    "text": "Those sails are far off. First, where have the fish gone? Suit up and help me gather three glow corals."
+   }
+  },
+  "aronnax_8c82e202": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_da6458a1.mp3",
+    "duration": 6.95,
+    "text": "1868 年 1 月 27 日，孟加拉湾口。海水像牛奶一样白，一直亮到天边。"
+   },
+   "en": {
+    "file": "en/aronnax_ef767b48.mp3",
+    "duration": 9.1,
+    "text": "27 January 1868, mouth of the Bay of Bengal. The sea turned white as milk, aglow to the horizon."
+   }
+  },
+  "nemo_3c44745a": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_9935c8d7.mp3",
+    "duration": 7.98,
+    "text": "教授，你来得正好。海里一条鱼也没有，远处还有黑影跟着我们。帮我查清楚出了什么事。"
+   },
+   "en": {
+    "file": "en/nemo_385425b6.mp3",
+    "duration": 6.22,
+    "text": "Good, Professor. Not a fish in the sea, and something dark is following us. Help me find out why."
+   }
+  },
+  "nemo_6893d1b8": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_f0373090.mp3",
+    "duration": 4.65,
+    "text": "船尾跳海，氧气耗尽前砍断缠住螺旋桨的触手！"
+   },
+   "en": {
+    "file": "en/nemo_62509f2a.mp3",
+    "duration": 4.07,
+    "text": "Dive off the stern and cut the arms from the propeller before the air runs out!"
+   }
+  },
+  "nemo_ccdcfc07": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_607afc0c.mp3",
+    "duration": 3.8,
+    "text": "头盔扣紧。空气够用，慢慢走。"
+   },
+   "en": {
+    "file": "en/nemo_ea94edf5.mp3",
+    "duration": 3.93,
+    "text": "Seal your helmet. There is air enough; take your time."
+   }
+  },
+  "aronnax_cd2b109b": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_5a6f5770.mp3",
+    "duration": 2.63,
+    "text": "海山顶上像撒了一地星星。"
+   },
+   "en": {
+    "file": "en/aronnax_c80eb879.mp3",
+    "duration": 2.14,
+    "text": "The seamount looks strewn with stars."
+   }
+  },
+  "ned_21855206": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_70534d0a.mp3",
+    "duration": 2.69,
+    "text": "水里有东西——抄家伙！它们要跳上来了！"
+   },
+   "en": {
+    "file": "en/ned_95039a29.mp3",
+    "duration": 3.19,
+    "text": "Something in the water. To arms! They are going to jump!"
+   }
+  },
+  "conseil_3512b480": {
+   "speaker": "conseil",
+   "zh": {
+    "file": "zh/conseil_de1976a2.mp3",
+    "duration": 4.31,
+    "text": "鱼群全逃了……先生，它们怕的不是我们，是那些船。"
+   },
+   "en": {
+    "file": "en/conseil_c782de2c.mp3",
+    "duration": 5.57,
+    "text": "The whole shoal has fled… Monsieur, it is not us they fear. It is those ships."
+   }
+  },
+  "ned_b8066d22": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_c4d6e359.mp3",
+    "duration": 4.06,
+    "text": "那条鬼船沉下去，把底下的东西吵醒了。听，船壳在响！"
+   },
+   "en": {
+    "file": "en/ned_a5b59c78.mp3",
+    "duration": 5.07,
+    "text": "That ghost ship has woken something on its way down. Listen, the hull is groaning!"
+   }
+  },
+  "nemo_a305d514": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_6a49ba6b.mp3",
+    "duration": 3.54,
+    "text": "它沉下去了。全员清点——都在。"
+   },
+   "en": {
+    "file": "en/nemo_6827fd62.mp3",
+    "duration": 2.93,
+    "text": "It has sunk. All hands accounted for."
+   }
+  },
+  "conseil_ca7c15e0": {
+   "speaker": "conseil",
+   "zh": {
+    "file": "zh/conseil_f4820d83.mp3",
+    "duration": 5.39,
+    "text": "先生受了点轻伤，尼德少了一支鱼叉。除此之外，我们一个人都没有少。"
+   },
+   "en": {
+    "file": "en/conseil_7d89ddb5.mp3",
+    "duration": 6.15,
+    "text": "Monsieur has a scratch and Ned has lost a harpoon. Beyond that, we have not lost a single man."
+   }
+  },
+  "nemo_1c83e1fe": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_3933d43b.mp3",
+    "duration": 6.57,
+    "text": "螺旋桨伤得不轻。我们往北走，去挪威海，找一片没有人的地方修船。"
+   },
+   "en": {
+    "file": "en/nemo_aa9806a8.mp3",
+    "duration": 6.26,
+    "text": "The propeller is badly hurt. We go north, to the Norwegian Sea, to mend her where no one will find us."
+   }
+  },
+  "aronnax_d7b592fe": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_1e2886a1.mp3",
+    "duration": 3.76,
+    "text": "大海放我们走了。可我知道，它还有话没说完。"
+   },
+   "en": {
+    "file": "en/aronnax_3dd1e818.mp3",
+    "duration": 3.59,
+    "text": "The sea let us go. But I knew it had not finished with us."
+   }
+  },
+  "conseil_7255d049": {
+   "speaker": "conseil",
+   "zh": {
+    "file": "zh/conseil_0d6e73c2.mp3",
+    "duration": 3.3,
+    "text": "龙涎香！还有一颗墨囊结晶，先生。"
+   },
+   "en": {
+    "file": "en/conseil_0b2cc7c4.mp3",
+    "duration": 3.03,
+    "text": "Ambergris! And an ink-sac crystal, sir."
+   }
+  },
+  "nemo_64e420e1": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_cfad706f.mp3",
+    "duration": 3.78,
+    "text": "当心！那是深海食人鱼，别让它们绕到身后。"
+   },
+   "en": {
+    "file": "en/nemo_b7409dcb.mp3",
+    "duration": 3.48,
+    "text": "Beware! Abyssal piranhas. Keep them in front of you."
+   }
+  },
+  "nemo_8b822a5a": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_06bedf3f.mp3",
+    "duration": 4.5,
+    "text": "够了。鱼群在往海面去，我们也该上去了。"
+   },
+   "en": {
+    "file": "en/nemo_db8865e6.mp3",
+    "duration": 3.32,
+    "text": "Enough. The shoal is heading up. So should we."
+   }
+  },
+  "aronnax_5e1d192b": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_64b3f2b9.mp3",
+    "duration": 4.17,
+    "text": "她在唱歌……唱的是一艘永远回不了港的绿帆船。"
+   },
+   "en": {
+    "file": "en/aronnax_9c0f8a59.mp3",
+    "duration": 4.07,
+    "text": "She sings… of a ship with green sails that can never come home."
+   }
+  },
+  "nemo_cf4afe89": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_1f28804e.mp3",
+    "duration": 7.3,
+    "text": "教授，看这片海。没有月光，海水却自己发亮——水手叫它乳白海。"
+   },
+   "en": {
+    "file": "en/nemo_0d8d267d.mp3",
+    "duration": 7.74,
+    "text": "Look at this sea, Professor. No moon, yet the water shines by itself. Sailors call it the Milky Sea."
+   }
+  },
+  "nemo_2bdd44eb": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_8d3afdd5.mp3",
+    "duration": 5.71,
+    "text": "那是亿万只夜光虫。取一份水样吧，再到望远镜那里看看。"
+   },
+   "en": {
+    "file": "en/nemo_be71b558.mp3",
+    "duration": 5.13,
+    "text": "Billions of noctiluca. Take a water sample, then try the telescope forward."
+   }
+  },
+  "ned_7568b2c3": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_b3633095.mp3",
+    "duration": 6.93,
+    "text": "水亮得像开了锅的牛奶，鱼却一条都不见。老猎手都知道，这不是好兆头。"
+   },
+   "en": {
+    "file": "en/ned_568378c1.mp3",
+    "duration": 6.01,
+    "text": "Water bright as boiling milk, and not one fish. Any old hunter knows that is a bad sign."
+   }
+  },
+  "ned_627d4bbe": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_8344940e.mp3",
+    "duration": 1.71,
+    "text": "我的鱼叉今晚就不离手了。"
+   },
+   "en": {
+    "file": "en/ned_c234055e.mp3",
+    "duration": 2.49,
+    "text": "My harpoon stays in my hand tonight."
+   }
+  },
+  "conseil_38aa55f8": {
+   "speaker": "conseil",
+   "zh": {
+    "file": "zh/conseil_1a04126c.mp3",
+    "duration": 5.83,
+    "text": "先生，夜光虫属于原生动物门、鞭毛纲。它们被搅动时才会发光。"
+   },
+   "en": {
+    "file": "en/conseil_6d3918e1.mp3",
+    "duration": 5.44,
+    "text": "Noctiluca, sir: phylum Protozoa, class Flagellata. They glow when the water is stirred."
+   }
+  },
+  "conseil_a3042ed6": {
+   "speaker": "conseil",
+   "zh": {
+    "file": "zh/conseil_b656cc3f.mp3",
+    "duration": 3.8,
+    "text": "如果先生要下水，我建议先去舱口换上潜水服。"
+   },
+   "en": {
+    "file": "en/conseil_02f2b99e.mp3",
+    "duration": 4.11,
+    "text": "If Monsieur wishes to dive, may I suggest the suits by the hatch."
+   }
+  },
+  "nemo_20425b4b": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_d219d107.mp3",
+    "duration": 3.39,
+    "text": "普通弹丸会弹回来！换声波炮，震它的壳！"
+   },
+   "en": {
+    "file": "en/nemo_31983dab.mp3",
+    "duration": 3.55,
+    "text": "Shots will ricochet! Use the sonic cannon on its shell!"
+   }
+  },
+  "nemo_cbe24fcc": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_cd2bb859.mp3",
+    "duration": 3.74,
+    "text": "它疯了。教授，它一跳起来您就往旁边冲！"
+   },
+   "en": {
+    "file": "en/nemo_c519fa05.mp3",
+    "duration": 2.7,
+    "text": "It has gone mad. When it leaps, dash aside!"
+   }
+  },
+  "nemo_a985f90b": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_6f42abbd.mp3",
+    "duration": 2.82,
+    "text": "地上有震波！按空格浮起来！"
+   },
+   "en": {
+    "file": "en/nemo_c1f815a8.mp3",
+    "duration": 2.5,
+    "text": "Shockwaves! Press Space and swim up!"
+   }
+  },
+  "nemo_3a5f93ff": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_da1bcd3d.mp3",
+    "duration": 3.15,
+    "text": "浮在上面也不安全，它会跳起来捞人！"
+   },
+   "en": {
+    "file": "en/nemo_b70a3931.mp3",
+    "duration": 2.15,
+    "text": "Floating won’t save you — it leaps!"
+   }
+  },
+  "nemo_85464113": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_48e16d91.mp3",
+    "duration": 1.94,
+    "text": "教授！撑住——我拖您回去！"
+   },
+   "en": {
+    "file": "en/nemo_5973c49e.mp3",
+    "duration": 1.99,
+    "text": "Professor! Hold on — I have you!"
+   }
+  },
+  "nemo_d02790cd": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_0efee7a1.mp3",
+    "duration": 1.69,
+    "text": "它夹住您了！快挥刀！"
+   },
+   "en": {
+    "file": "en/nemo_9ba796d4.mp3",
+    "duration": 2.3,
+    "text": "It has you! Swing your blade!"
+   }
+  },
+  "ned_e72f6588": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_be3618ab.mp3",
+    "duration": 2.0,
+    "text": "沙子……整片沙地都在动！"
+   },
+   "en": {
+    "file": "en/ned_079bc94a.mp3",
+    "duration": 2.3,
+    "text": "The sand… the whole seabed is moving!"
+   }
+  },
+  "nemo_8df66e49": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_d97491bc.mp3",
+    "duration": 3.36,
+    "text": "金子是它的窝。教授——那是深渊蟹王！"
+   },
+   "en": {
+    "file": "en/nemo_353c330f.mp3",
+    "duration": 3.9,
+    "text": "The gold is its nest. Professor — the Abyssal Crab King!"
+   }
+  },
+  "nemo_b4b9caaf": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_52eb3d5c.mp3",
+    "duration": 3.39,
+    "text": "翻过来了。它再也爬不起来了。"
+   },
+   "en": {
+    "file": "en/nemo_77360c0b.mp3",
+    "duration": 2.95,
+    "text": "It’s on its back. It will not rise again."
+   }
+  },
+  "nemo_b484df84": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_222d9592.mp3",
+    "duration": 7.72,
+    "text": "不急，教授。想看的都看看：石碑、幽灵船。走之前，去金库拿最后一箱。"
+   },
+   "en": {
+    "file": "en/nemo_2095f98a.mp3",
+    "duration": 6.42,
+    "text": "No hurry, Professor. See the stele, the ghost ship. Before we leave, take the last chest in the vault."
+   }
+  },
+  "aronnax_dfbbeb42": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_c3aacb00.mp3",
+    "duration": 4.77,
+    "text": "四件圣器，四道封印。二百年没有人打开过它。"
+   },
+   "en": {
+    "file": "en/aronnax_d961276c.mp3",
+    "duration": 5.25,
+    "text": "Four holy vessels, four seals. Unopened for two centuries."
+   }
+  },
+  "nemo_2cfa7f20": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_6928ba1e.mp3",
+    "duration": 5.43,
+    "text": "五亿里亚尔。1702 年，这里沉下去的是整个美洲。"
+   },
+   "en": {
+    "file": "en/nemo_f66f2b9f.mp3",
+    "duration": 3.91,
+    "text": "Five hundred millions. In 1702 all America went down here."
+   }
+  },
+  "ned_730a6c32": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_cc83229c.mp3",
+    "duration": 2.19,
+    "text": "……你们听见没有？船底下有东西。"
+   },
+   "en": {
+    "file": "en/ned_7a593be4.mp3",
+    "duration": 2.39,
+    "text": "…Did you hear that? Something’s under the ship."
+   }
+  },
+  "ned_83113813": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_d9c8b407.mp3",
+    "duration": 2.04,
+    "text": "跑！整条船都在散架！"
+   },
+   "en": {
+    "file": "en/ned_c9f0887a.mp3",
+    "duration": 2.21,
+    "text": "Run! The whole ship’s coming apart!"
+   }
+  },
+  "ned_ea569711": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_d12eeded.mp3",
+    "duration": 0.93,
+    "text": "别回头！快游！"
+   },
+   "en": {
+    "file": "en/ned_ad1821bf.mp3",
+    "duration": 1.45,
+    "text": "Don’t look back! Swim!"
+   }
+  },
+  "aronnax_dc882b3e": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_111a20f3.mp3",
+    "duration": 2.68,
+    "text": "从这里看，整个海湾都安静下来了。"
+   },
+   "en": {
+    "file": "en/aronnax_09c742c3.mp3",
+    "duration": 2.78,
+    "text": "From here the whole bay has fallen silent."
+   }
+  },
+  "aronnax_5535d1cc": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_863fa694.mp3",
+    "duration": 4.86,
+    "text": "“四器归位，金门自开。”——主船大舱最里面那扇门。"
+   },
+   "en": {
+    "file": "en/aronnax_f011b4d6.mp3",
+    "duration": 4.84,
+    "text": "“Four vessels home, the gold door opens.” — the door deep in the main hold."
+   }
+  },
+  "nemo_e6546049": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_cd947687.mp3",
+    "duration": 6.62,
+    "text": "教授，维哥湾。1702 年，西班牙的运金船队就沉在您脚下。"
+   },
+   "en": {
+    "file": "en/nemo_4b0019dd.mp3",
+    "duration": 5.98,
+    "text": "Vigo Bay, Professor. In 1702 Spain’s gold fleet sank beneath your feet."
+   }
+  },
+  "nemo_afd39a1a": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_edd5bb55.mp3",
+    "duration": 9.18,
+    "text": "主船金库上了四道印。船首、前舱、船长室、船尾各藏一件圣器，找齐了就能打开。"
+   },
+   "en": {
+    "file": "en/nemo_3fa82de8.mp3",
+    "duration": 8.02,
+    "text": "Four seals lock the vault. A vessel lies in the bow, the hold, the cabin and the stern — find them all."
+   }
+  },
+  "nemo_75ec7b7f": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_c6a09ba1.mp3",
+    "duration": 6.32,
+    "text": "集齐了。从这个破口进去，一直走到船尾方向——金库的门就在那里。"
+   },
+   "en": {
+    "file": "en/nemo_8b0fda51.mp3",
+    "duration": 5.08,
+    "text": "That’s all four. Enter by this breach and go aft — the vault door is there."
+   }
+  },
+  "nemo_758e12db": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_633e3efa.mp3",
+    "duration": 5.76,
+    "text": "集齐了。大舱里，往船尾方向走到底，就是金库的门。"
+   },
+   "en": {
+    "file": "en/nemo_0fff0edf.mp3",
+    "duration": 4.13,
+    "text": "That’s all four. In the hold, go aft to the end — the vault door."
+   }
+  },
+  "nemo_2ac0a38e": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_ad626c77.mp3",
+    "duration": 6.32,
+    "text": "五件神器，五颗怪物的心，全都焊进了它的骨头里。上去吧，教授。"
+   },
+   "en": {
+    "file": "en/nemo_2f0a79c5.mp3",
+    "duration": 6.18,
+    "text": "Five relics — the hearts of five monsters welded into its bones. Climb aboard, Professor."
+   }
+  },
+  "nemo_c8b5f5c0": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_54970e32.mp3",
+    "duration": 2.79,
+    "text": "触手缠住腿了！它在把你往下拖——"
+   },
+   "en": {
+    "file": "en/nemo_f79e5f0b.mp3",
+    "duration": 2.4,
+    "text": "It has your legs! It's dragging you under—"
+   }
+  },
+  "cthulhu_5c57781a": {
+   "speaker": "cthulhu",
+   "zh": {
+    "file": "zh/cthulhu_fbeaa54d.mp3",
+    "duration": 2.76,
+    "text": "你的眼睛……借我一用。"
+   },
+   "en": {
+    "file": "en/cthulhu_8345c44a.mp3",
+    "duration": 3.39,
+    "text": "Your eyes… lend them to me."
+   }
+  },
+  "nemo_582751a1": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_362591dc.mp3",
+    "duration": 1.91,
+    "text": "五颗心，一起开火！"
+   },
+   "en": {
+    "file": "en/nemo_0abca447.mp3",
+    "duration": 1.69,
+    "text": "Five hearts — fire as one!"
+   }
+  },
+  "aronnax_e38c3844": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_f21ff225.mp3",
+    "duration": 6.83,
+    "text": "古神崩塌了！热流正把我们托出大漩涡——看，那是挪威海上的金色日出！"
+   },
+   "en": {
+    "file": "en/aronnax_a443ba5c.mp3",
+    "duration": 8.65,
+    "text": "The ancient terror is collapsing! The current is lifting us free of the Maelstrom—look, a golden sunrise over the Norwegian Sea!"
+   }
+  },
+  "ned_22bbcfab": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_447704c0.mp3",
+    "duration": 2.95,
+    "text": "划，伙计们，划！前面就是陆地！"
+   },
+   "en": {
+    "file": "en/ned_ac750994.mp3",
+    "duration": 2.46,
+    "text": "Pull, lads, pull! There is land ahead!"
+   }
+  },
+  "aronnax_317527fb": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_18c4a5d1.mp3",
+    "duration": 4.74,
+    "text": "我回头看了最后一眼。鹦鹉螺号正在下潜，没有道别。"
+   },
+   "en": {
+    "file": "en/aronnax_57311014.mp3",
+    "duration": 5.46,
+    "text": "I looked back once. The Nautilus was sinking beneath the swell, without farewell."
+   }
+  },
+  "aronnax_c66ce00b": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_2a1381a4.mp3",
+    "duration": 6.45,
+    "text": "谁曾探过深渊的底？如今有两个人可以回答：尼摩船长，和我。"
+   },
+   "en": {
+    "file": "en/aronnax_77aa32b0.mp3",
+    "duration": 6.64,
+    "text": "Who has ever sounded the depths of the abyss? Two men may now answer: Captain Nemo, and I."
+   }
+  },
+  "nemo_7a35dd99": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_2a6a09f7.mp3",
+    "duration": 5.94,
+    "text": "您留下了，教授。那么，写下去吧。海里还有两万里等着我们。"
+   },
+   "en": {
+    "file": "en/nemo_3e642919.mp3",
+    "duration": 5.28,
+    "text": "You stayed, Professor. Then write on. Twenty thousand leagues more await us."
+   }
+  },
+  "aronnax_8f4deec0": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_1271ceed.mp3",
+    "duration": 3.27,
+    "text": "海就是一切。它的气息纯净而健康。"
+   },
+   "en": {
+    "file": "en/aronnax_bb96ca11.mp3",
+    "duration": 3.95,
+    "text": "The sea is everything. Its breath is pure and healthy."
+   }
+  },
+  "conseil_7aeab9b7": {
+   "speaker": "conseil",
+   "zh": {
+    "file": "zh/conseil_10f2c6fd.mp3",
+    "duration": 5.62,
+    "text": "先生，气压表跌到底了。挪威海这样的天气，不该有船出来。"
+   },
+   "en": {
+    "file": "en/conseil_a079e48b.mp3",
+    "duration": 4.32,
+    "text": "The glass has hit bottom, sir. No ship should be out in the Norwegian Sea today."
+   }
+  },
+  "ned_70caa811": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_6e526f17.mp3",
+    "duration": 2.8,
+    "text": "左舷！有艘军舰冲着我们来了，没挂旗！"
+   },
+   "en": {
+    "file": "en/ned_a7cb3d44.mp3",
+    "duration": 3.82,
+    "text": "Port bow! A man-of-war bearing down on us — flying no colours!"
+   }
+  },
+  "nemo_d457aee0": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_f9cadb87.mp3",
+    "duration": 8.67,
+    "text": "那是追杀我妻儿的战舰！全速下潜避开炮火，用三棱钢撞角劈开它的龙骨，再用莱顿电壳震碎炮弹！"
+   },
+   "en": {
+    "file": "en/nemo_4a7c3c35.mp3",
+    "duration": 8.18,
+    "text": "That warship hunted down my family! Dive beneath their broadside, cleave its keel with our steel spur ram, and unleash the electrified hull!"
+   }
+  },
+  "aronnax_49cf507c": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_266407ad.mp3",
+    "duration": 4.23,
+    "text": "她断成了两截……尼摩站在舱里，一句话也没有说。"
+   },
+   "en": {
+    "file": "en/aronnax_a4ade958.mp3",
+    "duration": 4.75,
+    "text": "She broke in two… and Nemo stood below and did not say a word."
+   }
+  },
+  "conseil_cfc703bd": {
+   "speaker": "conseil",
+   "zh": {
+    "file": "zh/conseil_c4f61cac.mp3",
+    "duration": 3.16,
+    "text": "水流在拉我们……先生，舵不听使唤了。"
+   },
+   "en": {
+    "file": "en/conseil_10044386.mp3",
+    "duration": 3.55,
+    "text": "The current has us, sir… she no longer answers the helm."
+   }
+  },
+  "ned_7188c96e": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_bc9c3d10.mp3",
+    "duration": 5.6,
+    "text": "老天爷，前方是挪威大漩涡！握紧舵轮，贴着涡壁冲刺，别被吸进黑洞里！"
+   },
+   "en": {
+    "file": "en/ned_ba6e7804.mp3",
+    "duration": 6.79,
+    "text": "Good Lord, the Moskstraumen Maelstrom dead ahead! Hold the helm steady, ride the vortex rim, don't let it drag us under!"
+   }
+  },
+  "aronnax_d95c2b55": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_95010f69.mp3",
+    "duration": 5.91,
+    "text": "乳白海！亿万夜光虫被卷进了漩涡，电池在自己充电！"
+   },
+   "en": {
+    "file": "en/aronnax_cb89a455.mp3",
+    "duration": 6.67,
+    "text": "The milky sea! A billion glowing infusoria drawn into the vortex — our cells are charging!"
+   }
+  },
+  "ned_aa70b79a": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_2b493869.mp3",
+    "duration": 3.25,
+    "text": "停住了？漩涡里怎么会停……窗外有东西在动！"
+   },
+   "en": {
+    "file": "en/ned_6686b571.mp3",
+    "duration": 3.86,
+    "text": "We've stopped? In the middle of the vortex… something's moving out there!"
+   }
+  },
+  "cthulhu_4469714c": {
+   "speaker": "cthulhu",
+   "zh": {
+    "file": "zh/cthulhu_d27b2c50.mp3",
+    "duration": 8.98,
+    "text": "沉眠于涡眼深渊的远古之影……凡人的钢铁之舟，敢直视深渊之眼吗……"
+   },
+   "en": {
+    "file": "en/cthulhu_fc02138b.mp3",
+    "duration": 9.9,
+    "text": "Ancient shadow slumbering in the vortex abyss... mortal vessel of iron, dare you gaze into the eye of the deep..."
+   }
+  },
+  "conseil_1fca875d": {
+   "speaker": "conseil",
+   "zh": {
+    "file": "zh/conseil_b6849464.mp3",
+    "duration": 2.41,
+    "text": "先生！那是……那是一只眼睛！"
+   },
+   "en": {
+    "file": "en/conseil_31bc5099.mp3",
+    "duration": 2.28,
+    "text": "Sir! That is… that is an eye!"
+   }
+  },
+  "nemo_e4e553ef": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_a2f90bab.mp3",
+    "duration": 3.06,
+    "text": "全员就位！上浮，全速上浮！"
+   },
+   "en": {
+    "file": "en/nemo_898d2606.mp3",
+    "duration": 2.62,
+    "text": "All hands! Surface — full speed to the surface!"
+   }
+  },
+  "aronnax_e1800a55": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_3f9e35c5.mp3",
+    "duration": 2.42,
+    "text": "海在沸腾……整片海在往上鼓！"
+   },
+   "en": {
+    "file": "en/aronnax_9564cd97.mp3",
+    "duration": 3.56,
+    "text": "The sea is boiling… the whole sea is heaving up!"
+   }
+  },
+  "ned_fc1aabb0": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_d1fbfcbc.mp3",
+    "duration": 2.31,
+    "text": "它把我们捏在手里！船壳要裂了！"
+   },
+   "en": {
+    "file": "en/ned_50d7b017.mp3",
+    "duration": 2.63,
+    "text": "It's got us in its fist! The hull is splitting!"
+   }
+  },
+  "nemo_39afcb4c": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_62931650.mp3",
+    "duration": 3.98,
+    "text": "船体破了，鱼雷对它没有用。……把机甲升上来！"
+   },
+   "en": {
+    "file": "en/nemo_6bf65923.mp3",
+    "duration": 4.4,
+    "text": "The hull is breached; torpedoes are useless against it. …Raise the Titan!"
+   }
+  },
+  "nemo_5aab0d6e": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_bf356bbe.mp3",
+    "duration": 6.34,
+    "text": "船体破了，鱼雷对它没有用。我们需要五件神器，铸成那台机甲。"
+   },
+   "en": {
+    "file": "en/nemo_dd398646.mp3",
+    "duration": 7.01,
+    "text": "The hull is breached; torpedoes are useless. We need the five relics, and the Titan they can forge."
+   }
+  },
+  "ned_9bfbd1df": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_58744157.mp3",
+    "duration": 3.93,
+    "text": "绿帆……没有舵手，没有灯。见鬼，是飞翔的荷兰人！"
+   },
+   "en": {
+    "file": "en/ned_b6900140.mp3",
+    "duration": 4.76,
+    "text": "Green sails… no helmsman, no lights. God help us, the Flying Dutchman!"
+   }
+  },
+  "nemo_3071ceb8": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_e47b04bc.mp3",
+    "duration": 4.83,
+    "text": "各就各位！炮门亮起就躲开落点，瞄准它的炮列和船尾灯。"
+   },
+   "en": {
+    "file": "en/nemo_91d1becc.mp3",
+    "duration": 4.87,
+    "text": "Stations! Move when the gunports glow. Aim for the batteries and the stern lantern."
+   }
+  },
+  "nemo_f6765cbe": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_52d25f3c.mp3",
+    "duration": 2.37,
+    "text": "它要接舷！准备白刃战！"
+   },
+   "en": {
+    "file": "en/nemo_bd685a97.mp3",
+    "duration": 2.38,
+    "text": "She means to board! Ready your blades!"
+   }
+  },
+  "nemo_447bf715": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_486961c1.mp3",
+    "duration": 3.88,
+    "text": "它掉头了，要撞船！到船首去，打碎它的船头！"
+   },
+   "en": {
+    "file": "en/nemo_9fcef69b.mp3",
+    "duration": 3.38,
+    "text": "She is coming about to ram us! To the bow, break her prow!"
+   }
+  },
+  "conseil_d91ec974": {
+   "speaker": "conseil",
+   "zh": {
+    "file": "zh/conseil_593f4b59.mp3",
+    "duration": 3.93,
+    "text": "桅杆断了……它在往下沉，像从来没存在过一样。"
+   },
+   "en": {
+    "file": "en/conseil_38472395.mp3",
+    "duration": 3.49,
+    "text": "The masts are gone… she sinks as if she had never been."
+   }
+  },
+  "ned_833ec769": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_978ca83b.mp3",
+    "duration": 2.02,
+    "text": "有只箱子被浪冲上了甲板！"
+   },
+   "en": {
+    "file": "en/ned_efa90869.mp3",
+    "duration": 1.69,
+    "text": "A chest has washed up on deck!"
+   }
+  },
+  "ned_cd8516d7": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_6d6a908b.mp3",
+    "duration": 1.58,
+    "text": "那个戴大帽子的是船长！"
+   },
+   "en": {
+    "file": "en/ned_1c89be18.mp3",
+    "duration": 2.03,
+    "text": "The one in the big hat is the captain!"
+   }
+  },
+  "aronnax_49ddd004": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_9ac4a191.mp3",
+    "duration": 0.93,
+    "text": "它缠住我了——"
+   },
+   "en": {
+    "file": "en/aronnax_7836fc89.mp3",
+    "duration": 0.68,
+    "text": "It has me—"
+   }
+  },
+  "ned_7b1e5770": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_6e0b139b.mp3",
+    "duration": 2.84,
+    "text": "见鬼！它卷住我了！教授，快砍断它！"
+   },
+   "en": {
+    "file": "en/ned_2d4818a5.mp3",
+    "duration": 2.63,
+    "text": "Damn! It’s got me! Cut it, Professor!"
+   }
+  },
+  "ned_1694cf3d": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_b14e9c7c.mp3",
+    "duration": 1.81,
+    "text": "教授，我欠你一笔救命债！"
+   },
+   "en": {
+    "file": "en/ned_308ca55f.mp3",
+    "duration": 2.18,
+    "text": "Professor, I owe you my life!"
+   }
+  },
+  "nemo_a0b5bd64": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_459b024b.mp3",
+    "duration": 2.72,
+    "text": "停船！有东西缠上来了——在右舷！"
+   },
+   "en": {
+    "file": "en/nemo_315a0e53.mp3",
+    "duration": 2.72,
+    "text": "All stop! Something has us. Starboard side!"
+   }
+  },
+  "conseil_6f517638": {
+   "speaker": "conseil",
+   "zh": {
+    "file": "zh/conseil_455fd4a9.mp3",
+    "duration": 3.12,
+    "text": "大王乌贼……先生，它比我们的船舱还高。"
+   },
+   "en": {
+    "file": "en/conseil_fef1a55f.mp3",
+    "duration": 3.81,
+    "text": "A giant squid… Monsieur, it towers over us."
+   }
+  },
+  "nemo_e779f312": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_96fadf6f.mp3",
+    "duration": 4.11,
+    "text": "它爬上船首了！瞄准眼睛，这是最后一击！"
+   },
+   "en": {
+    "file": "en/nemo_315965a3.mp3",
+    "duration": 3.27,
+    "text": "It is on the bow! Aim for the eyes and finish this!"
+   }
+  },
+  "nemo_c5e95883": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_73a9b2fa.mp3",
+    "duration": 5.75,
+    "text": "它潜到船尾，触手缠住了桨叶。不清掉它，我们一步也动不了！"
+   },
+   "en": {
+    "file": "en/nemo_951c73f4.mp3",
+    "duration": 4.14,
+    "text": "It dove astern and wrapped the blades. Until it is cleared we cannot move!"
+   }
+  },
+  "ned_b1a70589": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_b867b241.mp3",
+    "duration": 3.51,
+    "text": "桨叶转起来了！那怪物逃了——不，它往船首去了！"
+   },
+   "en": {
+    "file": "en/ned_f97ef214.mp3",
+    "duration": 4.41,
+    "text": "The blades are turning! It flees. No, it heads for the bow!"
+   }
+  },
+  "ned_330b68cb": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_46d79c97.mp3",
+    "duration": 2.55,
+    "text": "加拿大的鱼叉王在此——吃我这一叉！"
+   },
+   "en": {
+    "file": "en/ned_52bccc62.mp3",
+    "duration": 2.24,
+    "text": "From the king of harpooners—take this!"
+   }
+  },
+  "aronnax_ff859948": {
+   "speaker": "aronnax",
+   "zh": {
+    "file": "zh/aronnax_02b3c324.mp3",
+    "duration": 3.8,
+    "text": "巨眼粉碎了……黑墨深渊正在把它收回去。"
+   },
+   "en": {
+    "file": "en/aronnax_7fab34b1.mp3",
+    "duration": 4.27,
+    "text": "The colossal eye is shattered… the ink-black sea reclaims it."
+   }
+  },
+  "ned_ea6a40c7": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_af0f784a.mp3",
+    "duration": 2.82,
+    "text": "用鱼叉炮，教授！它还没到跟前就先打！"
+   },
+   "en": {
+    "file": "en/ned_6389c3aa.mp3",
+    "duration": 3.13,
+    "text": "Use the harpoon gun, Professor! Hit her before she gets here!"
+   }
+  },
+  "nemo_be44c99f": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_61e91950.mp3",
+    "duration": 3.26,
+    "text": "教授，到我这儿来，我有话对你说。"
+   },
+   "en": {
+    "file": "en/nemo_638daa67.mp3",
+    "duration": 2.6,
+    "text": "Over here, Professor. I must speak with you."
+   }
+  },
+  "ned_d44e4062": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_c0c3605d.mp3",
+    "duration": 2.6,
+    "text": "教授，这边！你得听听老猎手的看法。"
+   },
+   "en": {
+    "file": "en/ned_c052f7dd.mp3",
+    "duration": 3.23,
+    "text": "This way, Professor! You should hear what an old hunter thinks."
+   }
+  },
+  "conseil_af449929": {
+   "speaker": "conseil",
+   "zh": {
+    "file": "zh/conseil_c839991e.mp3",
+    "duration": 3.36,
+    "text": "先生，我在船尾这边，有件事想请您听听。"
+   },
+   "en": {
+    "file": "en/conseil_03ae91f7.mp3",
+    "duration": 3.58,
+    "text": "I am here by the stern, Monsieur, if you would lend me an ear."
+   }
+  },
+  "conseil_615b92a6": {
+   "speaker": "conseil",
+   "zh": {
+    "file": "zh/conseil_987af95e.mp3",
+    "duration": 4.87,
+    "text": "先生，水样还没取。到左舷栏杆边，弯腰就能舀到。"
+   },
+   "en": {
+    "file": "en/conseil_202b3827.mp3",
+    "duration": 4.25,
+    "text": "The sample, Monsieur. At the port rail, one need only bend down."
+   }
+  },
+  "nemo_b8b5832b": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_1fe35a7a.mp3",
+    "duration": 3.54,
+    "text": "左舷，教授。舀一瓶海水上来。"
+   },
+   "en": {
+    "file": "en/nemo_cac641fe.mp3",
+    "duration": 3.79,
+    "text": "The port side, Professor. Draw me a flask of that water."
+   }
+  },
+  "nemo_a66fbe52": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_cfeaeb39.mp3",
+    "duration": 3.68,
+    "text": "望远镜在船头，教授。看看那些黑影是什么。"
+   },
+   "en": {
+    "file": "en/nemo_f0502776.mp3",
+    "duration": 4.05,
+    "text": "The telescope is at the bow, Professor. See what those shapes are."
+   }
+  },
+  "ned_546c5e23": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_d51bb4c4.mp3",
+    "duration": 2.98,
+    "text": "船头！去船头看一眼，那东西越来越近了！"
+   },
+   "en": {
+    "file": "en/ned_b020be12.mp3",
+    "duration": 3.51,
+    "text": "The bow! Take a look from the bow. They are getting closer!"
+   }
+  },
+  "nemo_45b94b73": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_4e582188.mp3",
+    "duration": 3.38,
+    "text": "潜水服在甲板中间的舱口，教授。"
+   },
+   "en": {
+    "file": "en/nemo_a5dca699.mp3",
+    "duration": 2.65,
+    "text": "The suits are at the hatch amidships, Professor."
+   }
+  },
+  "conseil_bab87a7a": {
+   "speaker": "conseil",
+   "zh": {
+    "file": "zh/conseil_f9a49039.mp3",
+    "duration": 2.89,
+    "text": "先生，尼摩船长在舱口等您下水呢。"
+   },
+   "en": {
+    "file": "en/conseil_a4edb109.mp3",
+    "duration": 2.49,
+    "text": "Monsieur, the Captain is waiting for you at the hatch."
+   }
+  },
+  "nemo_3c141d0e": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_5733e0fc.mp3",
+    "duration": 3.16,
+    "text": "先把鱼群打退，别把后背露给它们。"
+   },
+   "en": {
+    "file": "en/nemo_ee000220.mp3",
+    "duration": 3.7,
+    "text": "Drive off the shoal first. Do not turn your back on them."
+   }
+  },
+  "nemo_c95b4d44": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_53f29979.mp3",
+    "duration": 3.64,
+    "text": "会发光的就是珊瑚，朝最亮的地方游。"
+   },
+   "en": {
+    "file": "en/nemo_3b93400d.mp3",
+    "duration": 3.47,
+    "text": "The corals are what glows. Swim toward the brightest light."
+   }
+  },
+  "nemo_9b31163e": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_51763771.mp3",
+    "duration": 3.67,
+    "text": "跟着罗盘上的标记，珊瑚就长在海山上。"
+   },
+   "en": {
+    "file": "en/nemo_78a0a413.mp3",
+    "duration": 4.18,
+    "text": "Follow the mark on your compass. The corals grow on the seamount."
+   }
+  },
+  "nemo_ce03781e": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_d6223e9b.mp3",
+    "duration": 3.23,
+    "text": "舷梯在船的右舷，往上游。"
+   },
+   "en": {
+    "file": "en/nemo_fd63f4ec.mp3",
+    "duration": 2.64,
+    "text": "The ladder is on the starboard side. Swim up."
+   }
+  },
+  "nemo_540c3a3e": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_cbdc19cc.mp3",
+    "duration": 2.91,
+    "text": "抓住舷梯，教授，我们得回甲板去！"
+   },
+   "en": {
+    "file": "en/nemo_5a29ddcf.mp3",
+    "duration": 2.79,
+    "text": "Take the ladder, Professor. We must get back on deck!"
+   }
+  },
+  "ned_6d1051ae": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_e617cace.mp3",
+    "duration": 2.56,
+    "text": "打跳上甲板的那些！别让它们咬住脚！"
+   },
+   "en": {
+    "file": "en/ned_64396193.mp3",
+    "duration": 2.64,
+    "text": "Hit the ones on deck! Keep them off your feet!"
+   }
+  },
+  "nemo_bacb3fbf": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_248a6618.mp3",
+    "duration": 4.19,
+    "text": "转过身来，教授，鱼在你背后的甲板上。"
+   },
+   "en": {
+    "file": "en/nemo_518d7aa0.mp3",
+    "duration": 3.47,
+    "text": "Turn around, Professor. They are on the deck behind you."
+   }
+  },
+  "ned_e8724d6e": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_938e1314.mp3",
+    "duration": 3.36,
+    "text": "船头有两门炮！等它转到那一边，点火轰它！"
+   },
+   "en": {
+    "file": "en/ned_2bb6f201.mp3",
+    "duration": 4.1,
+    "text": "Two guns at the bow! When she swings to that side, light the fuse!"
+   }
+  },
+  "nemo_e9cd2295": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_48832700.mp3",
+    "duration": 4.2,
+    "text": "瞄准它船尾的那盏灯，教授，那是它的命门。"
+   },
+   "en": {
+    "file": "en/nemo_f7f94a11.mp3",
+    "duration": 3.52,
+    "text": "Aim for the lantern at her stern, Professor. It is her heart."
+   }
+  },
+  "conseil_0de3d51b": {
+   "speaker": "conseil",
+   "zh": {
+    "file": "zh/conseil_53d977da.mp3",
+    "duration": 2.95,
+    "text": "海盗荡着绳子过来了，先生，落脚就砍！"
+   },
+   "en": {
+    "file": "en/conseil_66878882.mp3",
+    "duration": 2.88,
+    "text": "They are swinging across, Monsieur. Strike as they land!"
+   }
+  },
+  "nemo_9476a49f": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_11f82f31.mp3",
+    "duration": 3.23,
+    "text": "打不到触手就打它的眼睛，别停手！"
+   },
+   "en": {
+    "file": "en/nemo_1dda8457.mp3",
+    "duration": 2.96,
+    "text": "If you cannot reach an arm, shoot the eye. Do not let up!"
+   }
+  },
+  "ned_2e98d1e6": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_ff93b6f4.mp3",
+    "duration": 2.23,
+    "text": "桨叶！砍缠在桨叶上的那几条！"
+   },
+   "en": {
+    "file": "en/ned_3e6cbb8c.mp3",
+    "duration": 2.47,
+    "text": "The blades! Cut the ones round the blades!"
+   }
+  },
+  "ned_508c570f": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_987c72a0.mp3",
+    "duration": 1.89,
+    "text": "瞄准了再打，专打它的眼睛！"
+   },
+   "en": {
+    "file": "en/ned_c08db2b9.mp3",
+    "duration": 2.62,
+    "text": "Take aim before you fire. Go for the eyes!"
+   }
+  },
+  "nemo_aa79fefe": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_877127cf.mp3",
+    "duration": 3.18,
+    "text": "离它的嘴远一些，退到驾驶室后面再开火！"
+   },
+   "en": {
+    "file": "en/nemo_41dc9029.mp3",
+    "duration": 3.42,
+    "text": "Keep away from the beak. Fall back behind the pilot house and fire!"
+   }
+  },
+  "conseil_17026ec9": {
+   "speaker": "conseil",
+   "zh": {
+    "file": "zh/conseil_92420417.mp3",
+    "duration": 3.62,
+    "text": "先生，船头有只箱子，像是它留下的。"
+   },
+   "en": {
+    "file": "en/conseil_7c45d4bc.mp3",
+    "duration": 3.75,
+    "text": "There is a chest at the bow, Monsieur. It seems to have left it behind."
+   }
+  },
+  "ned_fc89964e": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_28ecacc1.mp3",
+    "duration": 2.59,
+    "text": "教授，船头那箱子你不要，我可要了！"
+   },
+   "en": {
+    "file": "en/ned_41db7bb1.mp3",
+    "duration": 3.07,
+    "text": "If you do not want that chest at the bow, Professor, I do!"
+   }
+  },
+  "nemo_5d318fc7": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_89cb956d.mp3",
+    "duration": 3.14,
+    "text": "下来吧，教授。海面上没有我们的事了。"
+   },
+   "en": {
+    "file": "en/nemo_63c7a254.mp3",
+    "duration": 2.96,
+    "text": "Come below, Professor. There is nothing more for us up here."
+   }
+  },
+  "ned_64b3bf56": {
+   "speaker": "ned",
+   "zh": {
+    "file": "zh/ned_bd36bc8c.mp3",
+    "duration": 3.26,
+    "text": "触手砸下来会在甲板上停一会儿，就趁那时候砍！"
+   },
+   "en": {
+    "file": "en/ned_fd188ba6.mp3",
+    "duration": 4.56,
+    "text": "When an arm slams down it lies on the deck a moment. That is when you cut!"
+   }
+  },
+  "nemo_6ea16492": {
+   "speaker": "nemo",
+   "zh": {
+    "file": "zh/nemo_d8d71aa4.mp3",
+    "duration": 4.74,
+    "text": "三条触手，一条一条砍。它往后缩的时候，赶紧躲开！"
+   },
+   "en": {
+    "file": "en/nemo_7862c7f3.mp3",
+    "duration": 3.9,
+    "text": "Three arms. Cut them one by one. When it draws back, get clear!"
+   }
+  },
+  "rose_1c7fac90": {
+   "speaker": "rose",
+   "zh": {
+    "file": "zh/rose_b8a820ef.mp3",
+    "duration": 5.78,
+    "text": "“别急着走嘛，远航者……留下来，听我们唱完这一曲。”"
+   },
+   "en": {
+    "file": "en/rose_10c57ff3.mp3",
+    "duration": 5.15,
+    "text": "“Don’t rush off, voyager… stay, and hear our song to the end.”"
+   }
+  },
+  "rose_50710c4e": {
+   "speaker": "rose",
+   "zh": {
+    "file": "zh/rose_93635239.mp3",
+    "duration": 5.08,
+    "text": "“……你竟然挣得开。拿着吧，这是塞壬之吻。”"
+   },
+   "en": {
+    "file": "en/rose_b486e218.mp3",
+    "duration": 4.6,
+    "text": "“…You actually broke free. Take it, then: a Siren’s Kiss.”"
+   }
+  },
+  "rose_b2fcebed": {
+   "speaker": "rose",
+   "zh": {
+    "file": "zh/rose_41d9a1c1.mp3",
+    "duration": 3.72,
+    "text": "“舍得走了？那就带上这个，别忘了我们。”"
+   },
+   "en": {
+    "file": "en/rose_e3c5b705.mp3",
+    "duration": 4.03,
+    "text": "“Leaving us already? Then take this, and don’t forget us.”"
+   }
+  },
+  "rose_955009db": {
+   "speaker": "rose",
+   "zh": {
+    "file": "zh/rose_42fcff43.mp3",
+    "duration": 3.16,
+    "text": "“这么快就走了？下次多留一会儿。”"
+   },
+   "en": {
+    "file": "en/rose_d69c595f.mp3",
+    "duration": 3.95,
+    "text": "“Leaving so soon? Stay a little longer next time.”"
+   }
+  },
+  "rose_9a2df6e2": {
+   "speaker": "rose",
+   "zh": {
+    "file": "zh/rose_66d08f8f.mp3",
+    "duration": 1.56,
+    "text": "“睡吧……睡吧……”"
+   },
+   "en": {
+    "file": "en/rose_f860ee8e.mp3",
+    "duration": 2.45,
+    "text": "“Sleep now… sleep…”"
+   }
+  },
+  "rose_9d2d1ea4": {
+   "speaker": "rose",
+   "zh": {
+    "file": "zh/rose_e8c89cf6.mp3",
+    "duration": 2.71,
+    "text": "“这个，送给你。”"
+   },
+   "en": {
+    "file": "en/rose_6fdea7fd.mp3",
+    "duration": 1.67,
+    "text": "“This one’s for you.”"
+   }
+  },
+  "teal_f95a3747": {
+   "speaker": "teal",
+   "zh": {
+    "file": "zh/teal_9445178a.mp3",
+    "duration": 4.48,
+    "text": "“累了吧？这里水暖，歇一会儿。”"
+   },
+   "en": {
+    "file": "en/teal_58acf66d.mp3",
+    "duration": 4.66,
+    "text": "“Tired? The water's warm here. Rest a while.”"
+   }
+  },
+  "teal_a2247438": {
+   "speaker": "teal",
+   "zh": {
+    "file": "zh/teal_d0d2d56a.mp3",
+    "duration": 6.01,
+    "text": "“海螺里存着我的歌。喘不上气的时候，贴在耳边听。”"
+   },
+   "en": {
+    "file": "en/teal_de1740eb.mp3",
+    "duration": 5.06,
+    "text": "“My song is kept in this shell. When your breath runs short, hold it to your ear.”"
+   }
+  },
+  "teal_6b4f4127": {
+   "speaker": "teal",
+   "zh": {
+    "file": "zh/teal_49dc4946.mp3",
+    "duration": 2.53,
+    "text": "“去吧，慢慢游。”"
+   },
+   "en": {
+    "file": "en/teal_dac01048.mp3",
+    "duration": 2.36,
+    "text": "“Go on. Swim slow.”"
+   }
+  },
+  "coral_49f8040b": {
+   "speaker": "coral",
+   "zh": {
+    "file": "zh/coral_0f2eb98e.mp3",
+    "duration": 2.56,
+    "text": "“喂，新来的！来追我呀！”"
+   },
+   "en": {
+    "file": "en/coral_4955edaa.mp3",
+    "duration": 2.24,
+    "text": "“Hey, new one! Come catch me!”"
+   }
+  },
+  "coral_a572c1e3": {
+   "speaker": "coral",
+   "zh": {
+    "file": "zh/coral_36aa7735.mp3",
+    "duration": 1.71,
+    "text": "“……行吧，算你快。”"
+   },
+   "en": {
+    "file": "en/coral_788dbccc.mp3",
+    "duration": 1.86,
+    "text": "“…Fine, fine. You're fast.”"
+   }
+  },
+  "coral_3a451861": {
+   "speaker": "coral",
+   "zh": {
+    "file": "zh/coral_729e7ae1.mp3",
+    "duration": 2.99,
+    "text": "“给，戴着。下次换我追你。”"
+   },
+   "en": {
+    "file": "en/coral_1ab5cff1.mp3",
+    "duration": 3.65,
+    "text": "“Here, wear it. Next time I'm the one chasing you.”"
+   }
+  },
+  "violet_e4f39a78": {
+   "speaker": "violet",
+   "zh": {
+    "file": "zh/violet_c310674b.mp3",
+    "duration": 2.06,
+    "text": "“……你、你好。”"
+   },
+   "en": {
+    "file": "en/violet_e09318d0.mp3",
+    "duration": 1.67,
+    "text": "“…H-hello.”"
+   }
+  },
+  "violet_41e46408": {
+   "speaker": "violet",
+   "zh": {
+    "file": "zh/violet_17752480.mp3",
+    "duration": 4.06,
+    "text": "“这个……是我出生的壳。很、很硬的。”"
+   },
+   "en": {
+    "file": "en/violet_ebc33e42.mp3",
+    "duration": 4.09,
+    "text": "“This… is the shell I was born in. It's, um, really tough.”"
+   }
+  },
+  "violet_a464bfde": {
+   "speaker": "violet",
+   "zh": {
+    "file": "zh/violet_b493128e.mp3",
+    "duration": 2.36,
+    "text": "“别、别一直看我……”"
+   },
+   "en": {
+    "file": "en/violet_656c3db6.mp3",
+    "duration": 1.68,
+    "text": "“D-don't keep looking at me…”"
+   }
+  },
+  "ink_75d755a2": {
+   "speaker": "ink",
+   "zh": {
+    "file": "zh/ink_c198439d.mp3",
+    "duration": 2.62,
+    "text": "“抬头，让我看看你。”"
+   },
+   "en": {
+    "file": "en/ink_5b4aceb5.mp3",
+    "duration": 2.12,
+    "text": "“Chin up. Let me look at you.”"
+   }
+  },
+  "ink_b0d6bdaa": {
+   "speaker": "ink",
+   "zh": {
+    "file": "zh/ink_051bbd62.mp3",
+    "duration": 1.92,
+    "text": "“嗯……还算顺眼。”"
+   },
+   "en": {
+    "file": "en/ink_968e1f3b.mp3",
+    "duration": 2.22,
+    "text": "“Mm… you'll do.”"
+   }
+  },
+  "ink_f5040393": {
+   "speaker": "ink",
+   "zh": {
+    "file": "zh/ink_a12280e5.mp3",
+    "duration": 2.91,
+    "text": "“这片鳞借你。记得还我。”"
+   },
+   "en": {
+    "file": "en/ink_b32c45b4.mp3",
+    "duration": 3.44,
+    "text": "“I'm lending you this scale. I expect it back.”"
+   }
+  },
+  "koi_c72b041c": {
+   "speaker": "koi",
+   "zh": {
+    "file": "zh/koi_40806243.mp3",
+    "duration": 1.27,
+    "text": "“手伸出来。”"
+   },
+   "en": {
+    "file": "en/koi_12d23227.mp3",
+    "duration": 1.4,
+    "text": "“Give me your hand.”"
+   }
+  },
+  "koi_d36a7270": {
+   "speaker": "koi",
+   "zh": {
+    "file": "zh/koi_aa07d65b.mp3",
+    "duration": 4.83,
+    "text": "“我从前也是条小鲤鱼，跳了好多次，才跳过龙门。”"
+   },
+   "en": {
+    "file": "en/koi_f36068f3.mp3",
+    "duration": 4.74,
+    "text": "“I was a little carp once. It took me so many leaps to clear the Dragon Gate.”"
+   }
+  },
+  "koi_ddb08a97": {
+   "speaker": "koi",
+   "zh": {
+    "file": "zh/koi_52e7920d.mp3",
+    "duration": 4.85,
+    "text": "“这片鳞跟着我跳过去了。现在，它跟着你。”"
+   },
+   "en": {
+    "file": "en/koi_8580fbd6.mp3",
+    "duration": 3.79,
+    "text": "“This scale made the leap with me. Now it goes with you.”"
+   }
+  }
+ }
+}

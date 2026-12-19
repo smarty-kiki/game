@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flower Fury — 第一关</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="desk-shell">
+    <header class="sketch-bar" aria-label="游戏控制">
+      <div class="sketch-brand">
+        <span class="sketch-title">“Flower Fury”</span>
+        <div class="stage-switcher" role="group" aria-label="选择关卡">
+          <button type="button" id="btn-stage-prev" class="stage-arrow-btn" aria-label="上一关" title="上一关">&lt;</button>
+          <span id="stage-tag" class="sketch-tag">第一关</span>
+          <button type="button" id="btn-stage-next" class="stage-arrow-btn" aria-label="下一关" title="下一关">&gt;</button>
+        </div>
+        <span id="pad-status" class="pad-pill" data-connected="false" aria-live="polite">
+          手柄：按任意键
+        </span>
+      </div>
+      <div class="sketch-toolbar">
+        <button type="button" id="btn-autofire" class="ink-btn" aria-pressed="false" title="自动射击开关 (T)">
+          自动射击：<span id="autofire-label">关</span>
+        </button>
+        <button type="button" id="btn-mute" class="ink-btn" aria-pressed="false" title="静音 / 取消静音 (M)">
+          声音：<span id="mute-label">开</span>
+        </button>
+        <button type="button" id="btn-pause" class="ink-btn" title="暂停游戏 (P)">
+          暂停
+        </button>
+        <button type="button" id="btn-controls" class="ink-btn" title="查看操作说明">
+          操作说明
+        </button>
+      </div>
+    </header>
+
+    <section class="paper-stage" aria-label="Flower Fury 街机游戏">
+      <canvas
+        id="game-canvas"
+        width="1280"
+        height="720"
+        tabindex="0"
+        aria-label="Flower Fury 游戏画布"
+      ></canvas>
+      <div id="touch-controls" class="touch-controls" hidden aria-label="屏幕触控操作">
+        <div id="touch-stick-surface" class="touch-stick-surface" aria-label="按住屏幕任意位置拖动来移动和瞄准"></div>
+        <span id="touch-move-hint" class="touch-move-hint" aria-hidden="true">拖动任意位置移动</span>
+        <div id="touch-stick" class="touch-stick" data-active="false" aria-hidden="true">
+          <span class="stick-arrow stick-up">&#9650;</span>
+          <span class="stick-arrow stick-down">&#9660;</span>
+          <span class="stick-arrow stick-left">&#9664;</span>
+          <span class="stick-arrow stick-right">&#9654;</span>
+          <div id="touch-stick-knob" class="touch-stick-knob"></div>
+        </div>
+        <div class="touch-actions" role="group" aria-label="动作按钮">
+          <button type="button" id="touch-dash" class="touch-btn touch-btn-sm" data-pressed="false"><span class="touch-label">冲刺</span></button>
+          <button type="button" id="touch-super" class="touch-btn touch-btn-sm touch-btn-super" data-pressed="false" data-ready="false"><span class="touch-label">超级</span></button>
+          <button type="button" id="touch-shoot" class="touch-btn touch-btn-lg" data-pressed="false"><span class="touch-label">射击</span></button>
+          <button type="button" id="touch-jump" class="touch-btn touch-btn-lg" data-pressed="false"><span class="touch-label">跳跃</span></button>
+        </div>
+      </div>
+    </section>
+
+    <footer id="quick-hint" class="quick-hint" aria-label="快捷按键提示">
+      <span><kbd>方向键</kbd> / <kbd>WASD</kbd> 移动与瞄准</span>
+      <span><kbd>空格</kbd> / <kbd>Z</kbd> 跳跃与弹反</span>
+      <span><kbd>X</kbd> / <kbd>J</kbd> 射击</span>
+      <span><kbd>Shift</kbd> / <kbd>C</kbd> / <kbd>K</kbd> 冲刺</span>
+      <span><kbd>E</kbd> / <kbd>V</kbd> 超级射击</span>
+      <span><kbd>T</kbd> 自动射击</span>
+    </footer>
+  </main>
+
+  <dialog id="controls-dialog" class="ink-dialog" closedby="any" aria-labelledby="controls-title">
+    <h1 id="controls-title">《Flower Fury》操作说明</h1>
+    <p class="dialog-lead">
+      穿过速写草地，迎战巨大的 <strong>Flower Fury</strong> Boss；也可以点 <strong>&lt; / &gt;</strong> 关卡箭头，在漂浮的云朵间穿梭，对决天空的 <strong>Cloud Dragon</strong>！
+    </p>
+    <div class="controls-grid">
+      <div class="control-head">
+        <span>动作</span>
+        <span>Xbox 手柄</span>
+        <span>键盘</span>
+      </div>
+      <div class="control-row">
+        <span class="control-action">移动与八方向瞄准</span>
+        <span class="control-keys"><kbd>左摇杆</kbd> / <kbd>十字键</kbd></span>
+        <span class="control-keys"><kbd>方向键</kbd> 或 <kbd>WASD</kbd></span>
+      </div>
+      <div class="control-row">
+        <span class="control-action">360° 自由瞄准</span>
+        <span class="control-keys"><kbd>右摇杆</kbd></span>
+        <span class="control-keys">鼠标瞄准 + 点击</span>
+      </div>
+      <div class="control-row">
+        <span class="control-action">跳跃 / 星之弹反</span>
+        <span class="control-keys"><kbd>A</kbd>（<kbd>下</kbd>+<kbd>A</kbd> 跳下碗台）</span>
+        <span class="control-keys"><kbd>空格</kbd> 或 <kbd>Z</kbd></span>
+      </div>
+      <div class="control-row">
+        <span class="control-action">手指枪射击</span>
+        <span class="control-keys"><kbd>X</kbd> 或 <kbd>RT</kbd></span>
+        <span class="control-keys"><kbd>X</kbd>、<kbd>J</kbd> 或鼠标点击</span>
+      </div>
+      <div class="control-row">
+        <span class="control-action">墨迹冲刺（闪避！）</span>
+        <span class="control-keys"><kbd>Y</kbd> 或 <kbd>LB</kbd></span>
+        <span class="control-keys"><kbd>Shift</kbd>、<kbd>C</kbd> 或 <kbd>K</kbd></span>
+      </div>
+      <div class="control-row">
+        <span class="control-action">超级吸管射击</span>
+        <span class="control-keys"><kbd>B</kbd>（超级槽满时）</span>
+        <span class="control-keys"><kbd>E</kbd>、<kbd>V</kbd> 或 <kbd>L</kbd></span>
+      </div>
+      <div class="control-row">
+        <span class="control-action">原地锁定瞄准</span>
+        <span class="control-keys">按住 <kbd>RB</kbd> 或 <kbd>LT</kbd></span>
+        <span class="control-keys">按住 <kbd>Q</kbd> 或 <kbd>I</kbd></span>
+      </div>
+      <div class="control-row">
+        <span class="control-action">自动射击 / 暂停</span>
+        <span class="control-keys"><kbd>View</kbd> 自动 · <kbd>Menu</kbd> 暂停</span>
+        <span class="control-keys"><kbd>T</kbd> 自动 · <kbd>P</kbd> 暂停 · <kbd>M</kbd> 静音</span>
+      </div>
+    </div>
+    <p class="dialog-tip">
+      <strong>Xbox 与触屏提示：</strong>按任意 Xbox 手柄按键即可切换到手柄模式；在触屏上点一下即可用「任意位置拖动」的浮动摇杆游玩，配合紧凑的射击、跳跃、冲刺与超级按钮（按任意键或推动摇杆即可切回键盘）。
+    </p>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="resume" class="ink-btn ink-btn-primary" autofocus>返回游戏</button>
+    </form>
+  </dialog>
+
+  <script defer src="src/sketch.js"></script>
+  <script defer src="src/audio.js"></script>
+  <script defer src="src/gamepad.js"></script>
+  <script defer src="src/touch.js"></script>
+  <script defer src="src/sprites.js"></script>
+  <script defer src="src/stage1.js"></script>
+  <script defer src="src/boss.js"></script>
+  <script defer src="src/stage2.js"></script>
+  <script defer src="src/dragon.js"></script>
+  <script defer src="src/game.js"></script>
+</body>
+</html>

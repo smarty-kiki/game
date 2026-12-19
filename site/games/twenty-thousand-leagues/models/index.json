@@ -1,0 +1,1617 @@
+{
+  "p02_aronnax_diver": {
+    "file": "p02_aronnax_diver.glb",
+    "size": [
+      0.7,
+      1.85,
+      0.55
+    ],
+    "tris": 40800,
+    "skins": 1,
+    "stage": "rig",
+    "model": "P2-20260801",
+    "params": {
+      "model": "P2-20260801",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed",
+      "quad": true,
+      "face_limit": 20000
+    },
+    "srcMtime": 1796726954997.037
+  },
+  "n11_lantern": {
+    "file": "n11_lantern.glb",
+    "size": [
+      3.2,
+      2,
+      3.2
+    ],
+    "tris": 30000,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "extreme",
+      "geometry_quality": "detailed",
+      "texture_alignment": "original_image"
+    },
+    "srcMtime": 1796727009730.317
+  },
+  "c08_manometer": {
+    "file": "c08_manometer.glb",
+    "size": [
+      0.5,
+      0.5,
+      0.16
+    ],
+    "tris": 31994,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "extreme",
+      "geometry_quality": "detailed",
+      "texture_alignment": "original_image"
+    },
+    "srcMtime": 1796726906310.7666
+  },
+  "c15_helmet": {
+    "file": "c15_helmet.glb",
+    "size": [
+      0.44,
+      0.46,
+      0.46
+    ],
+    "tris": 31998,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "extreme",
+      "geometry_quality": "detailed",
+      "texture_alignment": "original_image"
+    },
+    "srcMtime": 1796727031333.6714
+  },
+  "l05_sea_spider": {
+    "file": "l05_sea_spider.glb",
+    "size": [
+      3,
+      1.4,
+      3
+    ],
+    "tris": 25998,
+    "skins": 1,
+    "stage": "rig",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796727245061.8752
+  },
+  "n01_ram": {
+    "file": "n01_ram.glb",
+    "size": [
+      3,
+      3,
+      8
+    ],
+    "tris": 14631,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796759326382.6619
+  },
+  "n02_bow": {
+    "file": "n02_bow.glb",
+    "size": [
+      6,
+      6,
+      11.4
+    ],
+    "tris": 14922,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796759453005.8706
+  },
+  "n03_mid_upper": {
+    "file": "n03_mid_upper.glb",
+    "size": [
+      8,
+      4,
+      34
+    ],
+    "tris": 14869,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796759446611.4497
+  },
+  "n04_mid_lower": {
+    "file": "n04_mid_lower.glb",
+    "size": [
+      8,
+      4,
+      34
+    ],
+    "tris": 14967,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796759418684.6665
+  },
+  "n05_aft": {
+    "file": "n05_aft.glb",
+    "size": [
+      7.6,
+      7.6,
+      14
+    ],
+    "tris": 14987,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796759537411.828
+  },
+  "n06_stern": {
+    "file": "n06_stern.glb",
+    "size": [
+      5,
+      5,
+      8.6
+    ],
+    "tris": 14578,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796759590718.757
+  },
+  "n07_propeller": {
+    "file": "n07_propeller.glb",
+    "size": [
+      6,
+      6,
+      2.6
+    ],
+    "tris": 30000,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "extreme",
+      "geometry_quality": "detailed",
+      "texture_alignment": "original_image"
+    },
+    "srcMtime": 1796759766891.6443
+  },
+  "n08_rudder": {
+    "file": "n08_rudder.glb",
+    "size": [
+      0.5,
+      4.9,
+      2.4
+    ],
+    "tris": 14949,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796759673852.4917
+  },
+  "n09_planes": {
+    "file": "n09_planes.glb",
+    "size": [
+      3.8,
+      0.4,
+      3.2
+    ],
+    "tris": 14534,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796759710127.1323
+  },
+  "n10_pilot_house": {
+    "file": "n10_pilot_house.glb",
+    "size": [
+      3.2,
+      1.8,
+      3.2
+    ],
+    "tris": 29999,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "extreme",
+      "geometry_quality": "detailed",
+      "texture_alignment": "original_image"
+    },
+    "srcMtime": 1796759955560.072
+  },
+  "n12_deck": {
+    "file": "n12_deck.glb",
+    "size": [
+      3.6,
+      1.2,
+      19
+    ],
+    "tris": 14511,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796759922109.9436
+  },
+  "n13_hatch": {
+    "file": "n13_hatch.glb",
+    "size": [
+      1.4,
+      0.6,
+      1.4
+    ],
+    "tris": 14598,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796759973355.5798
+  },
+  "n14_shutters": {
+    "file": "n14_shutters.glb",
+    "size": [
+      0.3,
+      2.5,
+      6
+    ],
+    "tris": 14527,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796760012780.317
+  },
+  "n15_window": {
+    "file": "n15_window.glb",
+    "size": [
+      0.7,
+      2.8,
+      6.4
+    ],
+    "tris": 14974,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796760098065.1184
+  },
+  "n16_engine": {
+    "file": "n16_engine.glb",
+    "size": [
+      3,
+      3,
+      8
+    ],
+    "tris": 14777,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796760195248.7012
+  },
+  "n17_batteries": {
+    "file": "n17_batteries.glb",
+    "size": [
+      2,
+      1.4,
+      9.6
+    ],
+    "tris": 14887,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796760222793.5251
+  },
+  "n18_ballast": {
+    "file": "n18_ballast.glb",
+    "size": [
+      2,
+      2,
+      9
+    ],
+    "tris": 14966,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796760262106.837
+  },
+  "n19_air": {
+    "file": "n19_air.glb",
+    "size": [
+      2,
+      2,
+      4.4
+    ],
+    "tris": 14932,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796760336678.9092
+  },
+  "n20_pump_shaft": {
+    "file": "n20_pump_shaft.glb",
+    "size": [
+      1.6,
+      2.4,
+      13
+    ],
+    "tris": 14720,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796760382001.081
+  },
+  "l06_shark": {
+    "file": "l06_shark.glb",
+    "size": [
+      1.6,
+      1.2,
+      4.6
+    ],
+    "tris": 25997,
+    "skins": 1,
+    "stage": "rig",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796760734391.0247
+  },
+  "l07_air_gun": {
+    "file": "l07_air_gun.glb",
+    "size": [
+      0.1,
+      0.25,
+      1.1
+    ],
+    "tris": 14460,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796760688864.57
+  },
+  "s01_giant_squid": {
+    "file": "s01_giant_squid.glb",
+    "size": [
+      5,
+      5,
+      12
+    ],
+    "tris": 14965,
+    "skins": 1,
+    "stage": "rig",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796760895898.8367
+  },
+  "s02_tentacle": {
+    "file": "s02_tentacle.glb",
+    "size": [
+      0.8,
+      6,
+      0.8
+    ],
+    "tris": 29998,
+    "skins": 1,
+    "stage": "rig",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "extreme",
+      "geometry_quality": "detailed",
+      "texture_alignment": "original_image"
+    },
+    "srcMtime": 1796761065747.9783
+  },
+  "s03_axe": {
+    "file": "s03_axe.glb",
+    "size": [
+      0.35,
+      0.9,
+      0.06
+    ],
+    "tris": 14388,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796760856473.6174
+  },
+  "s04_harpoon": {
+    "file": "s04_harpoon.glb",
+    "size": [
+      0.14,
+      2.2,
+      0.06
+    ],
+    "tris": 10000,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796760821137.7695
+  },
+  "p01_aronnax": {
+    "file": "p01_aronnax.glb",
+    "size": [
+      0.6,
+      1.8,
+      0.4
+    ],
+    "tris": 42328,
+    "skins": 1,
+    "stage": "rig",
+    "model": "P2-20260801",
+    "params": {
+      "model": "P2-20260801",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed",
+      "quad": true,
+      "face_limit": 20000
+    },
+    "srcMtime": 1796760537668.7253
+  },
+  "p03_nemo": {
+    "file": "p03_nemo.glb",
+    "size": [
+      0.6,
+      1.83,
+      0.4
+    ],
+    "tris": 42489,
+    "skins": 1,
+    "stage": "rig",
+    "model": "P2-20260801",
+    "params": {
+      "model": "P2-20260801",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed",
+      "quad": true,
+      "face_limit": 20000
+    },
+    "srcMtime": 1796760586714.0247
+  },
+  "p04_ned": {
+    "file": "p04_ned.glb",
+    "size": [
+      0.65,
+      1.85,
+      0.45
+    ],
+    "tris": 43479,
+    "skins": 1,
+    "stage": "rig",
+    "model": "P2-20260801",
+    "params": {
+      "model": "P2-20260801",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed",
+      "quad": true,
+      "face_limit": 20000
+    },
+    "srcMtime": 1796760667929.3052
+  },
+  "p05_conseil": {
+    "file": "p05_conseil.glb",
+    "size": [
+      0.58,
+      1.76,
+      0.4
+    ],
+    "tris": 39733,
+    "skins": 1,
+    "stage": "rig",
+    "model": "P2-20260801",
+    "params": {
+      "model": "P2-20260801",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed",
+      "quad": true,
+      "face_limit": 20000
+    },
+    "srcMtime": 1796760699960.6067
+  },
+  "c01_organ": {
+    "file": "c01_organ.glb",
+    "size": [
+      3.6,
+      4.8,
+      1.6
+    ],
+    "tris": 22000,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796761318223.3433
+  },
+  "c02_organ_pipes": {
+    "file": "c02_organ_pipes.glb",
+    "size": [
+      3.1,
+      2.1,
+      0.4
+    ],
+    "tris": 31997,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "extreme",
+      "geometry_quality": "detailed",
+      "texture_alignment": "original_image"
+    },
+    "srcMtime": 1796761574076.1306
+  },
+  "c03_bookcase": {
+    "file": "c03_bookcase.glb",
+    "size": [
+      2.06,
+      2.9,
+      0.52
+    ],
+    "tris": 22000,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796761386293.7031
+  },
+  "c04_vitrine": {
+    "file": "c04_vitrine.glb",
+    "size": [
+      1.96,
+      1.42,
+      1.1
+    ],
+    "tris": 21999,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796761417952.6865
+  },
+  "c05_shells": {
+    "file": "c05_shells.glb",
+    "size": [
+      1.8,
+      0.12,
+      0.96
+    ],
+    "tris": 21999,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796761536319.1458
+  },
+  "c06_coral": {
+    "file": "c06_coral.glb",
+    "size": [
+      0.4,
+      0.6,
+      0.4
+    ],
+    "tris": 21999,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796761517346.9092
+  },
+  "c07_helm": {
+    "file": "c07_helm.glb",
+    "size": [
+      1.1,
+      1.9,
+      0.8
+    ],
+    "tris": 22000,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796761587632.4614
+  },
+  "c09_compass": {
+    "file": "c09_compass.glb",
+    "size": [
+      0.46,
+      0.98,
+      0.46
+    ],
+    "tris": 31998,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "extreme",
+      "geometry_quality": "detailed",
+      "texture_alignment": "original_image"
+    },
+    "srcMtime": 1796761896214.0132
+  },
+  "c10_sextant": {
+    "file": "c10_sextant.glb",
+    "size": [
+      0.3,
+      0.2,
+      0.3
+    ],
+    "tris": 32000,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "extreme",
+      "geometry_quality": "detailed",
+      "texture_alignment": "original_image"
+    },
+    "srcMtime": 1796761908852.5132
+  },
+  "c11_chronometer": {
+    "file": "c11_chronometer.glb",
+    "size": [
+      0.4,
+      0.22,
+      0.4
+    ],
+    "tris": 31999,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "extreme",
+      "geometry_quality": "detailed",
+      "texture_alignment": "original_image"
+    },
+    "srcMtime": 1796761989036.9128
+  },
+  "c12_barometer": {
+    "file": "c12_barometer.glb",
+    "size": [
+      0.42,
+      0.42,
+      0.14
+    ],
+    "tris": 31998,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "extreme",
+      "geometry_quality": "detailed",
+      "texture_alignment": "original_image"
+    },
+    "srcMtime": 1796761929418.3267
+  },
+  "c13_porthole": {
+    "file": "c13_porthole.glb",
+    "size": [
+      3.6,
+      2.45,
+      0.4
+    ],
+    "tris": 31999,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "extreme",
+      "geometry_quality": "detailed",
+      "texture_alignment": "original_image"
+    },
+    "srcMtime": 1796762175199.5498
+  },
+  "c14_diving_suit": {
+    "file": "c14_diving_suit.glb",
+    "size": [
+      0.9,
+      2,
+      0.6
+    ],
+    "tris": 22000,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796762108216.0317
+  },
+  "c16_fountain": {
+    "file": "c16_fountain.glb",
+    "size": [
+      2.1,
+      1.2,
+      1.7
+    ],
+    "tris": 31999,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "extreme",
+      "geometry_quality": "detailed",
+      "texture_alignment": "original_image"
+    },
+    "srcMtime": 1796762302829.5212
+  },
+  "c17_divan": {
+    "file": "c17_divan.glb",
+    "size": [
+      2.3,
+      1.1,
+      0.9
+    ],
+    "tris": 22000,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796762190873.552
+  },
+  "c18_chart_table": {
+    "file": "c18_chart_table.glb",
+    "size": [
+      2,
+      0.95,
+      1.1
+    ],
+    "tris": 21999,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796762324271.0945
+  },
+  "c19_statue": {
+    "file": "c19_statue.glb",
+    "size": [
+      0.62,
+      1.95,
+      0.62
+    ],
+    "tris": 22000,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796762331143.3716
+  },
+  "c20_rouquayrol": {
+    "file": "c20_rouquayrol.glb",
+    "size": [
+      0.36,
+      0.5,
+      0.2
+    ],
+    "tris": 21999,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796762385894.9158
+  },
+  "l01_kelp": {
+    "file": "l01_kelp.glb",
+    "size": [
+      1.4,
+      2,
+      1.4
+    ],
+    "tris": 14878,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "standard"
+    },
+    "srcMtime": 1796762462747.743
+  },
+  "l02_fucus": {
+    "file": "l02_fucus.glb",
+    "size": [
+      1.2,
+      0.9,
+      1.2
+    ],
+    "tris": 14712,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "standard"
+    },
+    "srcMtime": 1796762528422.2705
+  },
+  "l03_sea_fan": {
+    "file": "l03_sea_fan.glb",
+    "size": [
+      1.1,
+      1.3,
+      0.3
+    ],
+    "tris": 14765,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "standard"
+    },
+    "srcMtime": 1796762615615.7908
+  },
+  "l04_anemone_rock": {
+    "file": "l04_anemone_rock.glb",
+    "size": [
+      1.8,
+      1.2,
+      1.8
+    ],
+    "tris": 14948,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796762651885.282
+  },
+  "l08_jellyfish": {
+    "file": "l08_jellyfish.glb",
+    "size": [
+      1.2,
+      2.2,
+      1.2
+    ],
+    "tris": 14523,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796762645198.8357
+  },
+  "v01_galleon_bow": {
+    "file": "v01_galleon_bow.glb",
+    "size": [
+      9,
+      9,
+      14
+    ],
+    "tris": 14868,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796762751141.6733
+  },
+  "v02_galleon_stern": {
+    "file": "v02_galleon_stern.glb",
+    "size": [
+      9,
+      12,
+      14
+    ],
+    "tris": 14984,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796762834375.8137
+  },
+  "v04_ingot_pile": {
+    "file": "v04_ingot_pile.glb",
+    "size": [
+      2.4,
+      0.8,
+      2
+    ],
+    "tris": 14972,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796762859699.8745
+  },
+  "v05_gold_coin": {
+    "file": "v05_gold_coin.glb",
+    "size": [
+      0.04,
+      0.04,
+      0.004
+    ],
+    "tris": 29999,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "extreme",
+      "geometry_quality": "detailed",
+      "texture_alignment": "original_image"
+    },
+    "srcMtime": 1796762948228.46
+  },
+  "a01_doric_column": {
+    "file": "a01_doric_column.glb",
+    "size": [
+      1.6,
+      8,
+      1.6
+    ],
+    "tris": 14347,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796762970437.4607
+  },
+  "a02_broken_column": {
+    "file": "a02_broken_column.glb",
+    "size": [
+      2.4,
+      3,
+      2.4
+    ],
+    "tris": 14926,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "standard"
+    },
+    "srcMtime": 1796763012755.0925
+  },
+  "a03_temple_ruin": {
+    "file": "a03_temple_ruin.glb",
+    "size": [
+      16,
+      10,
+      10
+    ],
+    "tris": 14311,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796763086530.3335
+  },
+  "a04_statue_fallen": {
+    "file": "a04_statue_fallen.glb",
+    "size": [
+      4,
+      2.5,
+      7
+    ],
+    "tris": 14524,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796763132284.742
+  },
+  "a05_volcanic_rock": {
+    "file": "a05_volcanic_rock.glb",
+    "size": [
+      4,
+      4,
+      4
+    ],
+    "tris": 14516,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "standard"
+    },
+    "srcMtime": 1796763184570.269
+  },
+  "i01_iceberg": {
+    "file": "i01_iceberg.glb",
+    "size": [
+      30,
+      18,
+      24
+    ],
+    "tris": 14818,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796763230395.1616
+  },
+  "i02_ice_wall": {
+    "file": "i02_ice_wall.glb",
+    "size": [
+      8,
+      10,
+      5
+    ],
+    "tris": 14939,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796763326391.8354
+  },
+  "i03_pickaxe": {
+    "file": "i03_pickaxe.glb",
+    "size": [
+      0.7,
+      1,
+      0.1
+    ],
+    "tris": 14651,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796763293090.5427
+  },
+  "i04_penguin": {
+    "file": "i04_penguin.glb",
+    "size": [
+      0.35,
+      0.75,
+      0.35
+    ],
+    "tris": 14977,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "standard"
+    },
+    "srcMtime": 1796763375311.8687
+  },
+  "m01_longboat": {
+    "file": "m01_longboat.glb",
+    "size": [
+      1.8,
+      1.1,
+      6
+    ],
+    "tris": 14854,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796763447710.3225
+  },
+  "m02_wreck_timber": {
+    "file": "m02_wreck_timber.glb",
+    "size": [
+      4,
+      1,
+      4
+    ],
+    "tris": 14658,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "standard"
+    },
+    "srcMtime": 1796763489623.0525
+  },
+  "m03_broken_mast": {
+    "file": "m03_broken_mast.glb",
+    "size": [
+      3,
+      12,
+      3
+    ],
+    "tris": 14951,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "standard"
+    },
+    "srcMtime": 1796763541879.4907
+  },
+  "v03_treasure_chest": {
+    "file": "v03_treasure_chest.glb",
+    "size": [
+      1.2,
+      0.9,
+      0.8
+    ],
+    "tris": 14615,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796764923617.6626
+  },
+  "v06_silver_ewer": {
+    "file": "v06_silver_ewer.glb",
+    "size": [
+      0.3,
+      0.5,
+      0.22
+    ],
+    "tris": 14930,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796764862260.7388
+  },
+  "v_boss_crab": {
+    "file": "v_boss_crab.glb",
+    "size": [
+      5.5,
+      3.2,
+      5.5
+    ],
+    "tris": 14620,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796764933037.9832
+  },
+  "a_boss_leviathan": {
+    "file": "a_boss_leviathan.glb",
+    "size": [
+      6,
+      4.5,
+      16
+    ],
+    "tris": 14400,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796764893525.16
+  },
+  "i_boss_orca": {
+    "file": "i_boss_orca.glb",
+    "size": [
+      4.2,
+      3.6,
+      12
+    ],
+    "tris": 14598,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796765001677.7312
+  },
+  "m_boss_cthulhu": {
+    "file": "m_boss_cthulhu.glb",
+    "size": [
+      24,
+      32,
+      20
+    ],
+    "tris": 14837,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796765042391.209
+  },
+  "w_warship": {
+    "file": "w_warship.glb",
+    "size": [
+      14,
+      22,
+      58
+    ],
+    "tris": 14843,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796765056256.4248
+  },
+  "w_ghost_ship": {
+    "file": "w_ghost_ship.glb",
+    "size": [
+      12,
+      24,
+      46
+    ],
+    "tris": 14415,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796765128053.0298
+  },
+  "e_siren": {
+    "file": "e_siren.glb",
+    "size": [
+      1.1,
+      2.2,
+      1.4
+    ],
+    "tris": 14950,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796765110188.552
+  },
+  "e_whale": {
+    "file": "e_whale.glb",
+    "size": [
+      8,
+      7,
+      28
+    ],
+    "tris": 14678,
+    "skins": 0,
+    "stage": "image_to_model",
+    "model": "v3.1-20260211",
+    "params": {
+      "model": "v3.1-20260211",
+      "texture": true,
+      "pbr": true,
+      "texture_quality": "detailed"
+    },
+    "srcMtime": 1796765149888.6448
+  }
+}

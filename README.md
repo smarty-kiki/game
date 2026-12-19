@@ -210,12 +210,18 @@ game/
         ├── frost-hoard/        # 极寒末世囤货模拟器（lib/ + assets/img/）
         ├── eight-fronts/        # 八关战役（单文件 Three.js，Apache-2.0）
         ├── call-of-maiden/     # 少女召唤：神话行动（单文件 WebGL 2）
-        └── xingyun-moba/       # 星陨战纪 原创中文静态镜像（单文件 WebGL）
+        ├── xingyun-moba/       # 星陨战纪 原创中文静态镜像（单文件 WebGL）
             ├── index.html
             ├── CREDITS.md       # 原作信息与镜像说明
             ├── site.json
             ├── licenses/       # 第三方许可证（three.js MIT）
             └── …
+        ├── twenty-thousand-leagues/ # 海底两万里（Vite 构建 + 模型/贴图/语音，约 1.1 GB）
+        ├── pocket-atlas/       # Pocket Atlas（单文件 HTML，MIT）
+        ├── echo/               # ECHO ｜ 記憶の回廊（单文件 HTML）
+        ├── riptide/            # 逆潮（单文件 HTML + solo/ 资源包，约 60 MB）
+        ├── ev-rush/            # 新能源大乱斗（Vite 构建产物）
+        └── flower-fury/        # Flower Fury（静态 HTML/JS，Apache-2.0）
 ```
 
 `site/` 下的内容会原样对外提供。每个游戏放在独立目录中，删除对应目录即可移除该游戏及其全部静态依赖。
@@ -319,6 +325,18 @@ game/
 
 `eight-fronts/` 是 [Eight Fronts（八关战役）](https://bubucn.com/zh/ai-model-evals/eight-fronts)（mike007jd / Bubu Studio，由 GPT-6-ASTRA 制作，源码 [mike007jd/eightfront-3d](https://github.com/mike007jd/eightfront-3d)，Apache-2.0）的非商业静态镜像：向 8 位横版射击经典致敬的 Three.js 作品，八关战役贯穿横向卷轴、纵深基地与垂直瀑布三种形态；五种武器、手雷、可破坏的关底核心与本地双人合作。用户提供的 `contra-jungle-strike` 旧链接目前 404，作品现以 Eight Fronts 的名称发布，本页按当前正式版本制作。原作自带完整的简体中文、English 与日本語界面，镜像把默认语言设为简体中文并保留三语切换；从 v0.15.0 源码重新构建为单文件，玩法、画面与音频未改动。完整约 2.6 MB，页面不向任何外部地址发送请求；需要桌面浏览器与 WebGL 2，支持键鼠与手柄，不支持触屏战斗。随附 `LICENSE`、`NOTICE.md` 与 `licenses/`（three.js MIT）。
 `call-of-maiden/` 是 [少女召唤：神话行动 CALL OF MAIDEN: FABLE OPS](https://plaiers.ai/games/49b97059-db3f-461c-b385-ac5da32f6e84)（作者 Nenly，PLAIERS 玩造社区发布；页面版本 v0.2.0，游戏内构建 v0.1.2 · 5c4cdcf）的非商业静态镜像：07 号全自动工厂仍在运转，切换步枪干员赤隼、弓手白鹭与爆破手黄雀，穿越六个区段，关停生产线并挑战重型机甲 Boss；第三人称美少女射击 Demo，单局约 8–12 分钟。游戏本身即为简体中文，镜像不额外汉化；作者提供的构建为单个自包含 HTML（内嵌 three.js 0.187、模型、贴图、字体与音频，约 40 MB），已移除 PLAIERS / SageIn 的宿主桥接、资源缓存代理与截图 / 统计钩子，玩法、数值、场景、画面与音频未改动，正常游玩不向任何外部地址发送请求；进度与设置只写入浏览器 `localStorage`（`call-of-maiden:save`，兼容旧键 `dark-factory:save`）。支持键鼠、手柄与手机横屏触控。原作页面标注「保留所有权利」，按本站非商业、署名与联系即删原则收录；第三方组件与 CC0 素材声明保留在游戏页头部。随附 `CREDITS.md`。
+
+`twenty-thousand-leagues/` 是 [海底两万里](https://20000leagues.rionwu.com/)（作者 Rion Wu，B站 郡望昌黎__）的非商业静态镜像：改编自儒勒·凡尔纳原著的 3D 网页冒险，登上鹦鹉螺号穿越六章海底奇景、十场 Boss 战，界面中英双语。作者称用 17 天完成，结合 Opus 5.6、GPT-6.3 Astra、Gemini 4 Neon 与 Tripo API；片尾署名的原版插图为 1871 年公有领域（BnF Gallica），三维素材含 CC BY 4.0 与 CC0 开源资源，语音为本机 Qwen3-TTS 合成。镜像为 Vite 构建产物外加 `models/`、`textures/`、`cabin-lod/`、`anims/`、`locales/`、`refs/`、`music/`、`sfx/`、`audio/` 等静态资源，完整约 1.1 GB，页面不向任何外部地址发送请求；原站未声明整体许可，按非商业、署名与联系即删原则收录。随附 `CREDITS.md` 与 `licenses/`。
+
+`pocket-atlas/` 是 [Pocket Atlas](https://pocketatlas.vercel.app/)（作者 Harvey Yorke，X @yorkeccak，MIT 许可）的非商业静态镜像：把 300 个国家和地区的地图轮廓做成台球桌，Solo、One shot、Daily 与 Versus 四种玩法，带旋转、特技球杆与统计。单文件 `index.html` 约 650 KB，全部脚本、样式、地图数据、字体与音效均内嵌，页面不向任何外部地址发送请求；界面已汉化为简体中文（菜单、玩法说明、设置与 300 张国家/地区/州球桌名均已汉化，搜索仍支持英文原名与代码）；成绩与设置只写入浏览器 `localStorage`。随附 `CREDITS.md` 与 `licenses/`（含 Natural Earth、US Census、i18n-iso-countries、Manrope / Fraunces 字体等第三方声明）。
+
+`echo/` 是 [ECHO ｜ 記憶の回廊](https://futsalife24-bot.github.io/echo-play/)（作者 メロソ（コズミック），X @futsalOORer）的非商业静态镜像：极简 3D 时间循环解谜，共 20 室——录制自己的行动，与「过去的自己」的残像协作，点亮圆台、穿过白色的门。单文件 `index.html` 约 590 KB（内嵌 three.js，MIT），页面不向任何外部地址发送请求；界面已汉化为简体中文（标题、菜单、操作说明、20 间房间名与目标、每室三段提示及全部 HUD 文案均已汉化）；进度与设置只写入浏览器 `localStorage`。随附 `CREDITS.md` 与 `licenses/three-MIT.txt`。
+
+`riptide/` 是 [逆潮 · 单人行动 | RIPTIDE](https://riptide-d1gcj7ih47f52bc0b-1560521797.tcloudbaseapp.com/)（作者 宗华银民，B站 BV1deUizvEXV）的非商业静态镜像：深海特勤局 ABYSS DIVISION，单人 + 3 名 AI 队友、三个阶段约 9 分钟的「海角漩涡」行动，可选突击、侦察、工程等职业。原站标注 2–4 人联机「稍后上线」，当前为单人离线；镜像为单文件 `index.html` 加 `solo/` 下 14 个资源包（约 60 MB），全部同源读取，页面不向任何外部地址发送请求；游戏本身即为简体中文，无需汉化；进度与战报只写入浏览器 `localStorage`。第三方组件：three.js（MIT）、fflate（MIT）、Poly Haven（CC0）。随附 `CREDITS.md` 与 `licenses/`。
+
+`ev-rush/` 是 [新能源大乱斗](https://nev.theyouyi.site/)（作者 xanthichi，源码 [xanthichi/ev-rush](https://github.com/xanthichi/ev-rush)）的非商业静态镜像：单人 3D 城市驾驶，从交付中心开 6.8 公里回小区地库，六辆虚构品牌电动车、怀挡换挡、限速摄像头、道路救援与顺风车订单，以 5 分钟为基准按车况与通缉星计分。镜像为 Vite 构建产物（`index.html`、`mark.svg` 与 `assets/` 下 JS/CSS，约 4 MB），页面不向任何外部地址发送请求；游戏本身即为简体中文，无需汉化；源码仓库未声明许可证，按非商业、署名与联系即删原则收录。随附 `CREDITS.md`。
+
+`flower-fury/` 是 [Flower Fury](https://flower-fury-game.mattmakai.com/)（作者 Matt Makai，源码 [mattmakai/daily-hidden-gems](https://github.com/mattmakai/daily-hidden-gems/tree/main/261128-flower-fury)，Apache-2.0）的非商业静态镜像：用作者儿子手绘的涂鸦线条做成的横版街机射击，单关「Flower Fury」、向日葵 Boss 半血后切换攻击方式、可选 Easy 难度与结算评级，支持键盘、Xbox 手柄与触屏；由 Google Antigravity 中的 Gemini 4 Neon 模型制作。镜像包含 `index.html`、`styles.css` 与 `src/` 下 10 个脚本，页面不向任何外部地址发送请求；界面已汉化为简体中文（页面控件、操作说明、画布教学牌、弹窗与结算评级等均已汉化）；随附 `CREDITS.md` 与 `LICENSE`（Apache-2.0）。
 
 ## 本地预览
 
