@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=35420408-7418-4f47-8a67-22c9f88a388c
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#06283c">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Ki Rush – Battle for Namek</title>
+<link rel="icon" href="./art/icon.svg">
+<link rel="preload" href="./art/goku.webp" as="image">
+<link rel="preload" href="./art/namek.webp" as="image">
+<link rel="preload" href="./music/horizon.mp3" as="fetch" crossorigin>
+<link rel="stylesheet" href="./style.css?v=11">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="tv" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"><rect x="2" y="5" width="28" height="18" rx="2"/><path d="M8 28h16M16 23v5"/></g></symbol>
+<symbol id="notes" viewBox="0 0 32 32"><path d="M11 7l17-4v20a5.5 4.4 -18 1 1-3-4V10l-11 2.7V26a5.5 4.4 -18 1 1-3-4Z"/></symbol>
+<symbol id="sound" viewBox="0 0 32 32"><path d="M3 12h6l8-7v22l-8-7H3z"/><path d="M21 10q6 6 0 12M25 6q10 10 0 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="mute" viewBox="0 0 32 32"><path d="M3 12h6l8-7v22l-8-7H3z"/><path d="M21 12l8 8m0-8l-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="pad" viewBox="0 0 32 32"><path fill-rule="evenodd" d="M4 11Q5 6 11 7L14 8H18L21 7Q27 6 28 11L31 22Q31 29 25 26L20 21H12L7 26Q1 29 1 22ZM9 11v3H6v2.5h3v3h2.5v-3h3V14h-3v-3ZM22 16a1.7 1.7 0 1 0 0 .1ZM26 12a1.7 1.7 0 1 0 0 .1Z"/></symbol>
+<symbol id="full" viewBox="0 0 32 32"><path d="M5 13V5h8m6 0h8v8m0 6v8h-8m-6 0H5v-8" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/></symbol>
+<symbol id="play" viewBox="0 0 32 32"><path d="M5 3q0-2 2-1l22 13q1.8 1 0 2L7 30q-2 1-2-1Z"/></symbol>
+<symbol id="pause" viewBox="0 0 32 32"><path d="M6 4h7v24H6zM19 4h7v24h-7z"/></symbol>
+<symbol id="bolt" viewBox="0 0 32 32"><path d="M17 1L4 19h10L9 32l20-21H18l8-10Z"/></symbol>
+<symbol id="x" viewBox="0 0 32 32"><path d="M7 7L25 25M25 7L7 25" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+<symbol id="dash" viewBox="0 0 32 32"><path d="M1 6h8l9 10-9 10H1l9-10Zm13 0h8l9 10-9 10h-8l9-10Z"/></symbol>
+<symbol id="jump" viewBox="0 0 32 32"><path d="M16 1L2 16l10-3v14l4 4 4-4V13l10 3ZM3 19l5-2v8l-5 2ZM24 17l5 2v8l-5-2Z"/></symbol>
+<symbol id="strike" viewBox="0 0 32 32"><path d="M4 13l6-8 5 3-5 9Zm8 5 5-10 5 2-4 10Zm8 2 4-9 5 4-4 8Zm-15-3 7 5 6 1 5 3-4 5-10-2-8-9 1-8Zm-1-8 3-5 2 0Z" transform="rotate(-26 16 16)"/></symbol>
+<symbol id="fire" viewBox="0 0 32 32"><circle cx="20" cy="12" r="7"/><path d="M2 29L10 9l6-6-2 6-4 12 12-4 7-2-7 7Zm0-8L6 10l3-2Zm9 8L24 23l-4 4ZM19 2l4-2 5 1 4 5-6-2Z"/></symbol>
+<symbol id="heart" viewBox="0 0 32 32"><path d="M2 12C2 4 11 1 16 8c5-7 14-4 14 4 0 6-8 12-14 17C10 24 2 18 2 12Z"/></symbol>
+<symbol id="star" viewBox="0 0 32 32"><path d="M16 0l4 11 12 5-12 4-4 12-4-12-12-4 12-5Z"/></symbol>
+<symbol id="photo" viewBox="0 0 32 32"><rect x="2.5" y="5" width="27" height="22" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="10" cy="12" r="3"/><path d="M3 24l8-7 4 3 7-9 8 11v4H3Z"/></symbol>
+<symbol id="download" viewBox="0 0 32 32"><path d="M13 2h6v12h7L16 24 6 14h7zM2 21h4v5h20v-5h4v9H2z"/></symbol>
+<symbol id="back" viewBox="0 0 32 32"><path d="M14 3 1 16l13 13v-10h16v-6H14Z"/></symbol>
+</defs></svg>
+<main id="app">
+  <section id="titleScreen" aria-label="Choose a fighter">
+    <div class="horizon"></div><div class="rushLines"></div>
+    <div id="hero" aria-hidden="true">
+      <img src="art/goku.webp" alt="" fetchpriority="high" class="shown">
+      <img src="art/gohan.webp" alt=""><img src="art/vegeta.webp" alt=""><img src="art/piccolo.webp" alt="">
+    </div>
+    <div id="specks" aria-hidden="true"></div>
+    <div id="heroCaption" aria-live="polite">
+      <div id="fighterTitle">Goku</div>
+      <div class="signature"><svg><use href="#bolt"/></svg><span id="powerName">Kamehameha</span></div>
+    </div>
+    <div class="menu">
+      <h1><img src="./art/ki-rush.svg" alt="Ki Rush – Battle for Namek"></h1>
+      <div class="chooser">
+        <h2><i></i>Select fighter<i></i></h2>
+        <div id="roster"></div>
+        <button id="playBtn" class="impact"><span><svg><use href="#play"/></svg><b>Start battle</b></span></button>
+        <button id="newBtn" class="textBtn" hidden>New game</button>
+      </div>
+    </div>
+  </section>
+  <nav id="tools" aria-label="Game settings">
+    <button id="tvBtn" aria-label="TV mode with Xbox controller" aria-pressed="false" title="TV mode with Xbox controller"><svg><use href="#tv"/></svg><b>TV mode</b><span id="tvState">Off</span></button>
+    <button id="helpBtn" class="round" aria-label="How to play" title="How to play"><svg><use href="#pad"/></svg></button>
+    <button id="musicBtn" class="round" aria-label="Mute music" title="Mute music"><svg><use href="#notes"/></svg></button>
+    <button id="soundBtn" class="round" aria-label="Mute effects" title="Mute effects"><svg><use href="#sound"/></svg></button>
+    <button id="fsBtn" class="round" aria-label="Toggle fullscreen" title="Fullscreen"><svg><use href="#full"/></svg></button>
+    <div id="padStatus" role="status" hidden><svg><use href="#pad"/></svg><span></span></div>
+  </nav>
+  <section id="match" hidden aria-label="Battle for Namek">
+    <div id="sky"></div><canvas id="scene"></canvas><div id="vignette"></div>
+    <div id="hud">
+      <div id="profile">
+        <div class="frame"><div class="face"></div></div>
+        <div class="vitals">
+          <div><strong id="fighterName"></strong><span id="lives"></span></div>
+          <div class="meter"><div id="health"></div><b>HP</b></div>
+          <div class="meter"><div id="energy"></div><b>KI</b></div>
+        </div>
+      </div>
+      <div class="stageBox"><div id="stageLabel"></div><div id="track"></div><strong id="timer"></strong></div>
+      <div id="switches"></div>
+      <button id="pauseBtn" class="round" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+      <div id="cooldowns" hidden>
+        <span id="tvDash"><b>B</b> Dash</span>
+        <span id="tvSpecial"><b>Y</b> Special</span>
+      </div>
+      <div id="bossBox" hidden><span id="bossName"></span><div class="meter"><div id="bossHealth"></div></div></div>
+    </div>
+    <div id="banner" hidden><span></span><strong></strong><em></em></div>
+    <div id="toast" hidden></div>
+    <div id="moveHint" hidden role="img" aria-label="GO – Move right">
+      <svg viewBox="0 0 224 96" aria-hidden="true">
+        <defs>
+          <linearGradient id="goGold" x2="0" y2="1">
+            <stop stop-color="#ffff9a"/><stop offset=".24" stop-color="#ffed23"/>
+            <stop offset=".52" stop-color="#ffcf00"/><stop offset=".53" stop-color="#ff9f00"/>
+            <stop offset="1" stop-color="#ff5313"/>
+          </linearGradient>
+        </defs>
+        <path fill="#07152d" d="M5 20 140 14 135 0 223 45 117 96 127 78 1 79 31 63 9 60 46 47 0 43 43 33Z"/>
+        <path fill="url(#goGold)" d="M39 25 151 21 147 13 206 45 134 81 140 70 26 73 65 55 39 54 83 43 36 41 76 34Z"/>
+        <path fill="#fffebb" d="m64 26 87-5-4-8 59 32-50-21-1 3Z"/>
+        <path fill="#fff" d="m164 33 21 12-25 13 13-13Z"/>
+        <text x="97" y="67" text-anchor="middle">GO</text>
+      </svg>
+    </div>
+    <div id="touch">
+      <div id="padZone"><div id="stick"><i></i><i></i><i></i><i></i><div id="knob"></div></div></div>
+      <div class="actions">
+        <button id="fireBtn" data-act="fire" aria-label="Fire ki blasts"><svg><use href="#fire"/></svg><b>Blast</b></button>
+        <button id="jumpBtn" data-act="jump" aria-label="Jump"><svg><use href="#jump"/></svg><b>Jump</b></button>
+        <button id="strikeBtn" data-act="strike" aria-label="Melee strike"><svg><use href="#strike"/></svg><b>Strike</b></button>
+        <button id="dashBtn" data-act="dash" aria-label="Dash"><svg><use href="#dash"/></svg><b>Dash</b></button>
+        <button id="specialBtn" data-act="special" aria-label="Special move"><svg><use href="#bolt"/></svg><b>Special</b></button>
+      </div>
+    </div>
+  </section>
+  <section id="victory" hidden aria-labelledby="winHeading">
+    <img id="winArt" src="./art/victory.webp" fetchpriority="low" alt="Goku, Gohan, Vegeta and Piccolo celebrate together on Namek.">
+    <div class="winShade"></div>
+    <div id="results">
+      <div class="winLogo">
+        <h2 id="winHeading" tabindex="-1"><i></i>Congratulations!<i></i></h2>
+        <img src="./art/victory-title.svg" alt="Victory!">
+        <svg class="shine" aria-hidden="true"><use href="#star"/></svg>
+        <svg class="shine" aria-hidden="true"><use href="#star"/></svg>
+      </div>
+      <p>You defeated Frieza and escaped Namek!</p>
+      <dl id="winStats">
+        <div><dt>Fighter</dt><dd id="winHero"></dd></div>
+        <div><dt>Enemies defeated</dt><dd id="winKills"></dd></div>
+        <div><dt>Lives left</dt><dd id="winLives"></dd></div>
+      </dl>
+      <div id="winRibbon" hidden><svg aria-hidden="true"><use href="#star"/></svg>All six stages clear<svg aria-hidden="true"><use href="#star"/></svg></div>
+      <button id="replayBtn" class="impact"><span><svg aria-hidden="true"><use href="#play"/></svg><b>Play again</b></span></button>
+      <button id="fighterBtn" class="textBtn">Fighter select</button>
+    </div>
+    <button id="artBtn" aria-label="View artwork" title="View artwork">
+      <span class="artOpen"><svg aria-hidden="true"><use href="#photo"/></svg>View art</span>
+      <span class="artBack"><svg aria-hidden="true"><use href="#back"/></svg>Back</span>
+    </button>
+    <a id="downloadArt" class="impact" href="./art/Ki-Rush-Namek-Victory.png" download="Ki-Rush-Namek-Victory.png" target="_blank" rel="noopener" title="Download full-size PNG (1672 × 941)">
+      <span><svg aria-hidden="true"><use href="#download"/></svg><b>Download art</b></span>
+    </a>
+  </section>
+  <section id="veil" hidden>
+    <article id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+      <button id="close" class="round" aria-label="Close"><svg><use href="#x"/></svg></button>
+      <div id="panelKicker"></div><h2 id="panelTitle"></h2>
+      <div id="panelContent"></div><div id="panelActions"></div>
+    </article>
+  </section>
+  <div id="wipe"></div>
+</main>
+<script src="./ki-rush.js?v=10"></script>
+</body></html>

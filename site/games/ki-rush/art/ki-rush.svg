@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 796 292">
+<defs>
+  <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffffaa"/><stop offset=".09" stop-color="#fff745"/><stop offset=".53" stop-color="#ffcf05"/><stop offset=".55" stop-color="#ffae00"/><stop offset="1" stop-color="#ff6503"/></linearGradient>
+  <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".56" stop-color="#fff"/><stop offset=".57" stop-color="#ccf9ff"/><stop offset="1" stop-color="#53dafa"/></linearGradient>
+  <path id="ki" d="M0 0 H46 V54 L84 0 H135 L78 74 L132 151 H78 L46 97 V151 H0 Z M143 0 H190 V151 H143 Z"/>
+  <path id="rush" fill-rule="evenodd" d="M 224 0 H315 L340 24 V78 L316 97 L349 151 H296 L269 101 V151 H224 Z M269 36 V67 H292 L297 61 V42 L291 36 Z M353 0 H398 V107 L404 113 H422 L428 107 V0 H473 V127 L449 151 H377 L353 127 Z M509 0 H599 V37 H540 L534 42 V54 L598 83 V127 L575 151 H485 V114 H547 L552 108 V102 L486 72 V23 Z M611 0 H656 V55 H689 V0 H734 V151 H689 V95 H656 V151 H611 Z"/>
+  <g id="letters"><use xlink:href="#ki"/><use xlink:href="#rush"/></g>
+  <path id="spark" d="M0 -25 L3 -4 L20 0 L3 3 L0 26 L-3 3 L-20 0 L-3 -4Z" fill="white"/>
+</defs>
+<g transform="translate(2 24) rotate(-5 402 117)">
+<path fill="#071424" d="M3 73 L140 56 L97 35 L773 25 L671 105 L751 118 L720 194 L622 194 L660 219 L17 225 L97 197 L0 193 L121 139 L13 138 L115 115 L0 100 L134 90Z"/>
+<path fill="#f93a18" d="M34 154L182 136L710 178L623 190L680 192L71 214L146 188L10 185L168 164Z"/>
+<g transform="translate(89 30) skewX(-16) scale(.92 1.02)" stroke-linejoin="miter" stroke-miterlimit="3">
+<g fill="#081322" stroke="#081322"><use xlink:href="#letters" y="16" stroke-width="21"/><use xlink:href="#letters" stroke-width="21"/></g>
+<use xlink:href="#letters" stroke="#080f1e" stroke-width="4" y="9" fill="#db381a"/>
+<use xlink:href="#ki" fill="url(#ice)" stroke="#fff" stroke-width="3"/>
+<use xlink:href="#rush" fill="url(#gold)" stroke="#ffed56" stroke-width="3"/>
+<path d="M1 5H46 M88 5H128 M144 5H190 M224 5H314 M354 5H398 M429 5H472 M506 5H599 M612 5H656 M689 5H734 M269 95L293 95 M485 118H546 M656 60H689" stroke="#fffebd" stroke-width="4"/>
+<path d="M0 148H45 M80 148H125 M143 148H190 M224 148H269 M296 148H344 M377 148H449 M486 148H575 M612 148H656 M689 148H734" stroke="#081322" stroke-opacity=".23" stroke-width="4"/>
+<path d="M 221 -25 L181 78 H204 L165 175 L234 61 H210 L251 -25Z" stroke="#091425" stroke-width="11" fill="#0b1321"/>
+<path d="M 221 -25 L181 78 H204 L165 175 L234 61 H210 L251 -25Z" fill="#ffee2d"/>
+<path d="M222 -25L181 78L198 74Z" fill="white"/>
+</g>
+<use xlink:href="#spark" transform="translate(112 30) scale(1.35)"/>
+<use xlink:href="#spark" transform="translate(705 125) scale(.88)"/>
+<use xlink:href="#spark" transform="translate(347 181) scale(.68)"/>
+<path fill="#061222" d="M12 230 L112 218 L65 202 L703 190 L683 209 L765 216 L667 222 L641 252 L116 252 L156 237 L43 238 L102 231Z"/>
+<g transform="skewX(-18)" fill="#ffd21a"><path d="M228 221h32v19h-32zm-15 0h9v19h-9zm-17 0h9v19h-9zm475 0h32v19h-32zm38 0h9v19h-9zm17 0h9v19h-9z"/></g>
+<text x="397" y="241" fill="white" text-anchor="middle" style="font:italic 900 31px Arial,sans-serif;letter-spacing:4px" textLength="380" lengthAdjust="spacingAndGlyphs">BATTLE FOR NAMEK</text>
+</g></svg>

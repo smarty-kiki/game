@@ -1,0 +1,273 @@
+{
+  "character_id": "rin",
+  "display_name": "Rin",
+  "cost": 2500,
+  "hp_max": 680,
+  "boost_max": 238,
+  "move_speed_ground": 5.8,
+  "move_speed_air": 5.1,
+  "awaken_type": "assault",
+  "awaken_max": 100,
+  "awaken_duration_ticks": 600,
+  "npr_rim_color": [
+    0.71,
+    0.84,
+    1,
+    1
+  ],
+  "npr_shadow_tint": [
+    0.35,
+    0.39,
+    0.61,
+    1
+  ],
+  "mecha": {},
+  "moves": {
+    "main_shot": {
+      "move_id": "main_shot",
+      "animation_name": "main_shot",
+      "startup_ticks": 8,
+      "active_ticks": 4,
+      "recovery_ticks": 17,
+      "damage": 58,
+      "down_value": 14,
+      "visual_color": [
+        0.71,
+        0.84,
+        1,
+        1
+      ],
+      "projectile_visual_style": "saya_wave",
+      "projectile_speed_mps": 31,
+      "projectile_radius_m": 0.44,
+      "projectile_range_m": 20,
+      "red_lock_range_m": 19,
+      "homing_turn_rate_rad_per_sec": 0.38,
+      "ammo_max": 4,
+      "ammo_recover_ticks": 76,
+      "cooldown_ticks": 13,
+      "cancel_window_start": 10,
+      "cancel_window_end": 28,
+      "note": "横拔一刀，送出一道二十米剑气。出手后可接横雷或气势猛撞。"
+    },
+    "charge_shot": {
+      "move_id": "charge_shot",
+      "animation_name": "charge_shot",
+      "startup_ticks": 12,
+      "active_ticks": 23,
+      "recovery_ticks": 22,
+      "damage": 162,
+      "down_value": 100,
+      "visual_color": [
+        1,
+        0.22,
+        0.035,
+        1
+      ],
+      "variant": "flameRush",
+      "rush_distance_m": 18,
+      "rush_speed_mps": 50,
+      "homing_turn_rate_rad_per_sec": 4.8,
+      "homing_pitch_rate_rad_per_sec": 3.6,
+      "travel": {
+        "start": 0.72,
+        "end": 0.18
+      },
+      "stop_on_contact": true,
+      "melee_hitbox_forward_m": 1.1,
+      "melee_hitbox_radius_m": 0.58,
+      "red_lock_range_m": 21,
+      "super_armor_start_tick": 6,
+      "super_armor_end_tick": 34,
+      "is_ashidome": true,
+      "note": "蓄满主射后松开，持火刀冲锋约 17 米。红锁时持续追踪，敌人切诱导后沿原方向冲出。冲锋时可顶住普通攻击，命中即停并击倒对手。"
+    },
+    "sub_shot": {
+      "move_id": "sub_shot",
+      "animation_name": "sub_shot",
+      "startup_ticks": 12,
+      "active_ticks": 4,
+      "recovery_ticks": 19,
+      "damage": 68,
+      "down_value": 24,
+      "visual_color": [
+        0.46,
+        0.57,
+        1,
+        1
+      ],
+      "projectile_visual_style": "thunder_wave",
+      "projectile_speed_mps": 42,
+      "projectile_span_m": 6,
+      "projectile_radius_m": 0.43,
+      "projectile_range_m": 30,
+      "red_lock_range_m": 30,
+      "homing_turn_rate_rad_per_sec": 0,
+      "applies_stun_ticks": 66,
+      "ammo_max": 1,
+      "ammo_recover_ticks": 180,
+      "cooldown_ticks": 24,
+      "cancel_window_start": 13,
+      "cancel_window_end": 35,
+      "note": "横斩放出六米宽的雷光剑气，命中麻痹 70 帧。出波后可接气势猛撞、特格，或松开满蓄主射接火刀冲锋。"
+    },
+    "special_shot": {
+      "move_id": "special_shot",
+      "animation_name": "special_shot",
+      "startup_ticks": 5,
+      "active_ticks": 16,
+      "recovery_ticks": 22,
+      "damage": 65,
+      "down_value": 30,
+      "visual_color": [
+        0.71,
+        0.84,
+        1,
+        1
+      ],
+      "variant": "rinDrive",
+      "authoredTiming": true,
+      "rush_distance_m": 14,
+      "rush_speed_mps": 54,
+      "travel": {
+        "start": 1.42,
+        "end": 0.34
+      },
+      "red_lock_range_m": 17,
+      "melee_hitbox_forward_m": 1.55,
+      "melee_hitbox_radius_m": 1.08,
+      "stop_on_contact": true,
+      "is_ashidome": true,
+      "hitstop_ticks_override": 9,
+      "hitstun_ticks_override": 42,
+      "melee_followup": "hit",
+      "ammo_max": 2,
+      "ammo_recover_ticks": 210,
+      "cooldown_ticks": 72,
+      "cancel_window_start": 21,
+      "cancel_window_end": 40,
+      "note": "中立或前推高速猛撞 14 米，正面对拼优先于普通格斗。命中急停，可接格斗。不能挡射击。"
+    },
+    "melee": {
+      "move_id": "melee",
+      "animation_name": "melee",
+      "startup_ticks": 8,
+      "active_ticks": 13,
+      "recovery_ticks": 16,
+      "damage": 64,
+      "down_value": 15,
+      "visual_color": [
+        0.35,
+        0.74,
+        1,
+        1
+      ],
+      "travel": {
+        "limit": 8.6,
+        "exit": 2.9,
+        "arc": 0.68,
+        "start": 2,
+        "end": 0.08,
+        "exitYaw": -2.35,
+        "approach": true,
+        "swordPass": true
+      },
+      "melee_hitbox_forward_m": 0.76,
+      "melee_hitbox_radius_m": 0.67,
+      "hitstun_ticks_override": 32,
+      "cancel_window_start": 20,
+      "cancel_window_end": 36,
+      "note": "俯身拔刀，从侧面掠到对手背后。命中停顿时可提前输入下一刀。"
+    },
+    "melee_2": {
+      "move_id": "melee_2",
+      "animation_name": "melee_2",
+      "startup_ticks": 8,
+      "active_ticks": 12,
+      "recovery_ticks": 18,
+      "damage": 76,
+      "down_value": 20,
+      "visual_color": [
+        0.62,
+        0.44,
+        1,
+        1
+      ],
+      "travel": {
+        "limit": 7.6,
+        "exit": 2.8,
+        "arc": 0.82,
+        "start": 0.75,
+        "end": 0.07,
+        "exitYaw": 2.4,
+        "approach": true,
+        "swordPass": true
+      },
+      "melee_hitbox_forward_m": 0.76,
+      "melee_hitbox_radius_m": 0.67,
+      "hitstun_ticks_override": 32,
+      "cancel_window_start": 19,
+      "cancel_window_end": 37,
+      "note": "外脚蹬地折返，从低处反手上挑，穿回对手另一侧。"
+    },
+    "melee_3": {
+      "move_id": "melee_3",
+      "animation_name": "melee_3",
+      "startup_ticks": 12,
+      "active_ticks": 13,
+      "recovery_ticks": 24,
+      "damage": 108,
+      "down_value": 65,
+      "visual_color": [
+        1,
+        0.78,
+        0.4,
+        1
+      ],
+      "travel": {
+        "limit": 7.4,
+        "exit": 2.25,
+        "arc": -0.52,
+        "start": 1.38,
+        "end": 0.06,
+        "approach": true,
+        "swordPass": true
+      },
+      "melee_hitbox_forward_m": 0.76,
+      "melee_hitbox_radius_m": 0.67,
+      "hitstun_ticks_override": 32,
+      "cancel_window_start": 24,
+      "cancel_window_end": 48,
+      "note": "短暂蓄势后踏步横斩，在对手身后亮刃，再收刀入鞘。"
+    },
+    "special_melee": {
+      "move_id": "special_melee",
+      "animation_name": "special_melee",
+      "startup_ticks": 10,
+      "active_ticks": 6,
+      "recovery_ticks": 18,
+      "damage": 0,
+      "down_value": 0,
+      "visual_color": [
+        0.05,
+        0.52,
+        1,
+        1
+      ],
+      "variant": "rinSpirit",
+      "authoredTiming": true,
+      "ammo_max": 1,
+      "ammo_recover_ticks": 1140,
+      "is_ashidome": true,
+      "cancel_window_start": 16,
+      "cancel_window_end": 31,
+      "cancel_routes": [
+        "melee",
+        "main_shot",
+        "sub_shot",
+        "special_melee"
+      ],
+      "note": "展开 300 点全身射击盾，最多持续 12 秒，受击会加速消耗。附体中 CS 只需 1 秒，诱导增强，格斗缠蓝焰，BD 格可突进 26 米。盾耗尽后冷却 19 秒。"
+    }
+  }
+}

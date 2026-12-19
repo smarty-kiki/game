@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#160e2c">
+<title>Voidbloom · Echoes of the End</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23cb93ff' d='M8 0 14 8 8 16 2 8Z'/%3E%3Cpath fill='%23fef4d9' d='m8 4 3 4-3 4-3-4Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body data-view="loading">
+<canvas id="scene" aria-label="Voidbloom first-person world"></canvas>
+<div id="shade"></div>
+<div id="loading"><div class="star"></div><div id="loadText">Growing the islands…</div></div>
+<main id="home" hidden>
+  <div class="brand">
+    <canvas id="logo" aria-label="Voidbloom" role="img"></canvas>
+    <div class="sub"><i></i><span>Echoes of the End</span><i></i></div>
+  </div>
+  <div class="actions">
+    <button class="primary" id="enter"><span data-icon="play"></span><span class="pixel">Enter World</span></button>
+    <button data-open="controls"><span data-icon="pad"></span><span class="pixel">Controls</span></button>
+    <button data-open="settings"><span data-icon="gear"></span><span class="pixel">Settings</span></button>
+  </div>
+  <button id="scenic" title="Fly through ten views with J and K"><span>✦</span> Scenic flight <small>J / K</small></button>
+</main>
+<div id="utility" hidden>
+  <a id="watch" href="?trailer">▶ Watch trailer</a>
+  <button id="audio" aria-label="Toggle sound" title="Toggle sound"></button>
+  <button id="full" aria-label="Toggle fullscreen" title="Toggle fullscreen"><span data-icon="full"></span></button>
+</div>
+<div id="version" hidden><b>✦</b> VOIDBLOOM &nbsp; v1.1.0 <span>· Created by <a href="https://x.com/alwayspriyesh" target="_blank" rel="noopener noreferrer">@alwayspriyesh</a></span></div>
+<div class="panel" id="pause" hidden>
+  <h1 class="pixel">Paused</h1>
+  <button class="primary" id="resume">Resume</button>
+  <button data-open="controls">Controls</button>
+  <button data-open="settings">Settings</button>
+  <a id="clip" hidden>Download latest clip</a><button id="video">Start recording</button>
+  <button id="respawn">Return to spawn</button>
+  <button id="leave">Main menu</button>
+</div>
+<div class="panel" id="settings" hidden>
+  <h1 class="pixel">Settings</h1>
+  <label>Graphics <button id="quality"></button></label>
+  <label>Mouse sensitivity <input type="range" id="sense" min="20" max="200" step="5" value="100"></label>
+  <label>Show FPS <button id="counter"></button></label>
+  <label>Sound <button id="sound"></button></label>
+  <label>Fullscreen <button id="fullscreen"></button></label>
+  <button class="back primary">Done</button>
+</div>
+<div class="panel wide" id="controls" hidden>
+  <h1 class="pixel">Controls</h1>
+  <div class="guide">
+    <div><kbd>W A S D</kbd> Move</div><div><kbd>Mouse</kbd> Look around</div>
+    <div><kbd>Shift</kbd> Sprint</div><div><kbd>Space</kbd> Jump or fly up</div>
+    <div><kbd>F</kbd> Toggle flight</div><div><kbd>Ctrl / Q</kbd> Fly down</div>
+    <div><kbd>Left click</kbd> Break</div><div><kbd>Right click</kbd> Place</div>
+    <div><kbd>1–9 / Scroll</kbd> Select slot</div><div><kbd>I</kbd> Inventory</div>
+    <div><kbd>R</kbd> Weave a bridge</div><div><kbd>E</kbd> Tune core or enter gate</div>
+    <div><kbd>C</kbd> Cinematic view</div><div><kbd>Esc</kbd> Pause</div>
+    <div><kbd>J / K</kbd> Next / previous vista</div><div><kbd>Arrows</kbd> Turn the camera</div>
+    <div><kbd>V</kbd> Start or save video</div><div><kbd>Middle click</kbd> Pick block</div>
+  </div>
+  <p>Follow the gold diamond to each of the three echo cores. Stand on solid ground and press R to grow a path toward your next destination. Tune the cores to open the Hollow Gate.</p>
+  <button class="back primary">Back</button>
+</div>
+<div class="panel wide" id="inventory" hidden>
+  <h1 class="pixel">Inventory</h1>
+  <p>Choose a slot with 1–9, then click a block to equip it.</p>
+  <div id="grid"></div><div id="choice"></div>
+  <div class="slots" id="invbar"></div>
+  <button class="back primary">Resume</button>
+</div>
+<div id="hud" hidden>
+  <div id="objective"><b id="gems"></b> <span id="goal"></span></div>
+  <div id="rec" hidden>● &nbsp;REC</div><div id="flight" hidden>FLIGHT</div>
+  <div id="marker"><b>◆</b><span></span></div>
+  <div id="aim"></div>
+  <div id="hint"></div>
+  <div id="item"></div><div class="slots" id="bar"></div>
+  <div id="quick">I &nbsp;Inventory &nbsp;·&nbsp; F &nbsp;Fly &nbsp;·&nbsp; Esc &nbsp;Pause</div>
+</div>
+<div id="fps" hidden></div><div id="toast" hidden></div><div id="flash"></div>
+<noscript>Enable JavaScript to play Voidbloom.</noscript>
+<script src="./world.js"></script><script src="./art.js"></script>
+<script src="./landmarks.js"></script><script src="./shaders.js"></script><script src="./pipeline.js"></script><script src="./fauna.js"></script><script src="./render.js"></script><script src="./interface.js"></script>
+<script src="./trailer.js"></script><script src="./game.js"></script>
+</body>
+</html>

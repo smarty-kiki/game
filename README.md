@@ -221,7 +221,21 @@ game/
         ├── echo/               # ECHO ｜ 記憶の回廊（单文件 HTML）
         ├── riptide/            # 逆潮（单文件 HTML + solo/ 资源包，约 60 MB）
         ├── ev-rush/            # 新能源大乱斗（Vite 构建产物）
-        └── flower-fury/        # Flower Fury（静态 HTML/JS，Apache-2.0）
+        ├── flower-fury/        # Flower Fury（静态 HTML/JS，Apache-2.0）
+        ├── skybound-press/     # 云上活字局（Egret Rebuild 引擎副本，约 8 MB）
+        ├── storm-passage/      # Storm Passage（单文件 HTML，MIT）
+        ├── starwatch/          # Starwatch（Vite 构建 + GLB 模型/贴图/音频，约 97 MB）
+        ├── aurora-circuit/     # 极光回路（版本化发布资源，约 716 MB）
+        ├── azeroth-frontlines/ # 艾泽拉斯战线（assets/ 静态资源，约 179 MB）
+        ├── the-wandering-house/ # The Wandering House（patch.gg）
+        ├── voidbloom/          # Voidbloom（ES modules + WebGL2）
+        ├── konbini/            # Konbini（单文件 HTML）
+        ├── hard-dock/          # Hard Dock（game.js + 字体/音频/贴图）
+        ├── barovia/            # Barovia — Through the Mists（构建产物 + 贴图）
+        ├── ki-rush/            # Ki Rush（ki-rush.js + art/ + music/）
+        ├── heisei-game-castle/ # HEISEIゲームの城（单文件 HTML）
+        ├── summit-valley/      # Summit Valley（构建产物 + music/）
+        └── torchlight-depths/  # Torchlight Depths（单文件 HTML + 本地字体）
 ```
 
 `site/` 下的内容会原样对外提供。每个游戏放在独立目录中，删除对应目录即可移除该游戏及其全部静态依赖。
@@ -337,6 +351,34 @@ game/
 `ev-rush/` 是 [新能源大乱斗](https://nev.theyouyi.site/)（作者 xanthichi，源码 [xanthichi/ev-rush](https://github.com/xanthichi/ev-rush)）的非商业静态镜像：单人 3D 城市驾驶，从交付中心开 6.8 公里回小区地库，六辆虚构品牌电动车、怀挡换挡、限速摄像头、道路救援与顺风车订单，以 5 分钟为基准按车况与通缉星计分。镜像为 Vite 构建产物（`index.html`、`mark.svg` 与 `assets/` 下 JS/CSS，约 4 MB），页面不向任何外部地址发送请求；游戏本身即为简体中文，无需汉化；源码仓库未声明许可证，按非商业、署名与联系即删原则收录。随附 `CREDITS.md`。
 
 `flower-fury/` 是 [Flower Fury](https://flower-fury-game.mattmakai.com/)（作者 Matt Makai，源码 [mattmakai/daily-hidden-gems](https://github.com/mattmakai/daily-hidden-gems/tree/main/261128-flower-fury)，Apache-2.0）的非商业静态镜像：用作者儿子手绘的涂鸦线条做成的横版街机射击，单关「Flower Fury」、向日葵 Boss 半血后切换攻击方式、可选 Easy 难度与结算评级，支持键盘、Xbox 手柄与触屏；由 Google Antigravity 中的 Gemini 4 Neon 模型制作。镜像包含 `index.html`、`styles.css` 与 `src/` 下 10 个脚本，页面不向任何外部地址发送请求；界面已汉化为简体中文（页面控件、操作说明、画布教学牌、弹窗与结算评级等均已汉化）；随附 `CREDITS.md` 与 `LICENSE`（Apache-2.0）。
+
+`skybound-press/` 是 [云上活字局 · Skybound Press](https://cnedwin.github.io/PortedGamesEgret/SkyboundPress/)（作者 Edwin Chen / [@cnedwin](https://github.com/cnedwin)，源码 [cnedwin/PortedGamesEgret](https://github.com/cnedwin/PortedGamesEgret)）的非商业静态镜像：小墨狸在云海活字浮岛间跳跃，每次落脚压下一块梨木活字、在云海上印出纸桥；穿过「山」「风」两道分岔，带着三枚可选字印抵达卷末，三卷十二关，每关藏着三句金字；支持键盘、手柄与触屏，界面中英双语。基于 Egret Rebuild 7.3.0 引擎副本构建；镜像包含 `index.html`、`style.css`、`assets/`、`src/` 与 `shared/egret/` 引擎副本（约 700 个文件，约 8 MB），importmap 改为相对路径，页面不向任何外部地址发送请求；游戏本身即为简体中文，无需汉化；仓库根目录未声明整体许可，引擎副本以 Apache-2.0 授权（`vendor/LICENSE`、`vendor/NOTICE`、`vendor/SOURCE.md`）。随附 `CREDITS.md` 与原 README。
+
+`storm-passage/` 是 [Storm Passage](https://stormpassage.xyz/)（作者 Heldeneye，源码 [heldeneye/storm-passage](https://github.com/heldeneye/storm-passage)，MIT）的非商业静态镜像：大西洋风暴夜驾驶小型领航船，在实时海洋模拟里保持船身、驶向港口，闪电、鲸鱼、水母、遗迹与疯狗浪随机出现；支持键盘（A/D 转向、W 加速、S 减速）、触屏与 Meta Quest WebXR。单文件 `index.html`（约 4.8 MB）自包含，另保留原站 `privacy.html`；已移除 Cloudflare Insights 统计信标，原页内嵌的 AdSense 代码仅在原站域名下才启用（原代码自带的 origin 判断）；页面不向任何外部地址发送请求；游戏为英文，未汉化。随附 `CREDITS.md` 与 `LICENSE`（MIT）。
+
+`starwatch/` 是 [Starwatch — Space-Opera Tower Defense](https://starwatch-game.vercel.app/)（原页面未署名作者）的非商业静态镜像：太空歌剧风浮空岛塔防，修建轨道炮（Rail Battery）、迫击炮（Mortar）、驻军（Garrison）、棱镜（Prism）与弧光（Arc Coil）塔并解锁专精，在 Tar Hollow、Basalt Reach、Ash Dunes、Cryo Shelf、Foundry Scar 等战场抵御一波波来袭单位，守住基地；由 Gemini 4 Neon 制作。镜像为 Vite 构建产物加 `assets/models/`（GLB 模型）、`assets/tex/`、`assets/fx/`、`assets/fx_m/` 与音效、音乐，约 97 MB，页面不向任何外部地址发送请求；游戏为英文，未汉化。随附 `CREDITS.md`。
+
+`aurora-circuit/` 是 [Aurora Circuit · 极光回路](https://acgame.net/)（作者 SwordElucidator 与贡献者，源码 [SwordElucidator/AuroraCircuit](https://github.com/SwordElucidator/AuroraCircuit)，B站 夕風SE BV1s5UizJEQA）的非商业静态镜像：类 EXVS 的 3D 空中竞技，1v1、2v2 与求生模式，单人对战、本地多人与线上对战，界面含简体中文、English、日本語、한국어。抓取自原站版本化发布 `releases/1867226eff4970b3`（`index.html`、`web/` 与 664 个版本化资源，约 716 MB）；原 `asset-worker.js` Service Worker 改为空实现，`web/main.js` 的统计上报已移除，页面不向任何外部地址发送请求；线上对战依赖原站在线服务，静态镜像离线可玩单人与本地多人。许可为 CC BY-NC 4.0。随附 `CREDITS.md`。
+
+`azeroth-frontlines/` 是 [艾泽拉斯战线：部落与联盟](https://dl.merkyorlynn.com/azeroth-frontlines/)（作者 Merkyor，B站 BV1P4UMzqECT / BV1FbUPzSEAm / BV1oBCDzhEKh）的非商业静态镜像：基于 Three.js（WebGL2）与 TypeScript 的双桥实时策略卡牌对战，部落与联盟 108 张卡牌、6 位神话红卡统帅、10 组三英雄羁绊、6 大立体战场；离线可玩单人对战 AI 教官。镜像含 `index.html` 与 `assets/` 下约 475 个静态资源（约 179 MB），页面不向任何外部地址发送请求；游戏本身即为简体中文，无需汉化；作品为《魔兽世界》《炉石传说》等题材的同人二创，按本站非商业、署名与联系即删原则收录。随附 `CREDITS.md`。
+
+`the-wandering-house/` 是 [The Wandering House](https://patch.gg/blendi/the-wandering-house)（作者 @blendi，patch.gg 平台）的非商业静态镜像：一座会走路的城堡在草丘山谷间漫步，热气球与风车在远处漂浮，WASD 移动自由探索。镜像包含 `index.html`、`boot.js`、`patch-block.js`、`main.js`、`style.css` 与两段音频（约 3.8 MB）；原页面内嵌的 patch.gg 平台 SDK 保留，本地单人游玩不发起外部请求；游戏为英文，未汉化。随附 `CREDITS.md`。
+
+`voidbloom/` 是 [Voidbloom · Echoes of the End](https://alwayspriyesh.github.io/voidbloom/)（作者 @alwayspriyesh，源码 [alwayspriyesh/voidbloom](https://github.com/alwayspriyesh/voidbloom)）的非商业静态镜像：受《Minecraft》末地更新启发的霓虹浮岛 3D 冒险，飞行、搭桥、挖放方块，在紫色虚空的浮岛间穿越传送门、触碰岛屿核心。镜像包含 `index.html`、`style.css`、11 个脚本与 `score.mp3`（约 1.4 MB），页面不向任何外部地址发送请求；游戏为英文，未汉化；作品为同人二创，按非商业、署名与联系即删原则收录。随附 `CREDITS.md`。
+
+`konbini/` 是 [Konbini · A seaside 7-Eleven](https://www.bubbbly.com/games/konbini.html)（原页面未署名作者）的非商业静态镜像：海边 7-Eleven 便利店的 3D 小游戏——带着 ¥2,000 进店，挑饭团、三明治、零食与饮料，到柜台找小猫 Mochi 结账，ATM 可以再取钱，还有自动售货机与昼夜切换。单文件自包含 `index.html`（约 2.3 MB，内嵌 three.js r185），页面不向任何外部地址发送请求；游戏为英文，未汉化；以 7-Eleven 为题材的同人作品，与品牌方无关。随附 `CREDITS.md`。
+
+`hard-dock/` 是 [Hard Dock • Endurance](https://sepehr071.github.io/interstellar-tars/)（作者 sepehr071，源码 [sepehr071/interstellar-tars](https://github.com/sepehr071/interstellar-tars)）的非商业静态镜像：《星际穿越》名场面的互动二创——Endurance 空间站气闸即将失效，接管推进器，匹配 67–68 RPM 的自转，在 07:02 内把飞船带回空间站。镜像包含 `index.html`、`style.css`、`game.js`、字体、贴图与电影对白音频（约 21 MB），页面不向任何外部地址发送请求；游戏为英文，未汉化。随附 `CREDITS.md` 与 `licenses/`（three.js MIT、Barlow / Plex 字体 OFL、Solar System Scope CC BY 4.0、NASA 星图声明）。
+
+`barovia/` 是 [Barovia — Through the Mists](https://lazyluigi.github.io/BaroviAstra/)（作者 LazyLuigi，源码 [LazyLuigi/BaroviAstra](https://github.com/LazyLuigi/BaroviAstra)）的非商业静态镜像：《龙与地下城》「斯特拉德诅咒」冒险背景的同人 3D 飞行漫游——在迷雾中的巴洛维亚上空飞过鸦阁城堡、巴洛维亚村、茨尔湖、圣马尔科维亚修道院与安珀神庙等地标，含 Cinematic flights 与 Explore locations。镜像包含 `index.html`、`assets/` 与 20 张环境贴图（约 9.5 MB），页面不向任何外部地址发送请求；游戏为英文，未汉化。随附 `CREDITS.md`。
+
+`ki-rush/` 是 [Ki Rush – Battle for Namek](https://kirush.netlify.app/)（原页面未署名作者）的非商业静态镜像：《龙珠 Z》同人横版格斗，悟空、悟饭、贝吉塔、比克四名角色可选，六关一路打到那美克星迎战弗利萨，支持 TV 模式与角色立绘下载。镜像包含 `index.html`、`style.css`、`ki-rush.js`、`fonts/`、`art/` 与 `music/`（约 9 MB），页面不向任何外部地址发送请求；游戏为英文，未汉化。随附 `CREDITS.md`。
+
+`heisei-game-castle/` 是 [HEISEIゲームの城](https://heisei-game-castle.pages.dev/)（原页面未署名作者）的非商业静态镜像：日文网页小游戏合集——宵の糸、夕焼けペダル、星屑エクスプレス三款「平成レトロ 2D」小游戏，以及各自的「令和リミックス 3D」重制版；单文件自包含 `index.html`（约 820 KB，各小游戏内嵌为字符串经 iframe 加载），已移除 Cloudflare Insights 统计脚本；在线排行榜接口在静态镜像中不可用，成绩保存在本机浏览器；页面不向任何外部地址发送请求；游戏为日文，未汉化。随附 `CREDITS.md`。
+
+`summit-valley/` 是 [Summit Valley · Ski Resort Tycoon](https://www.playsummitvalley.com/)（原页面未署名作者）的非商业静态镜像：3D 滑雪场经营 + 滑雪——画雪道、修缆车、建村庄、雇员工、看财报，再亲自滑下自己设计的线路。镜像取自原站 `/play` 页面，包含 `index.html`、`assets/` 构建产物、`landing/`、`fonts/`、`music/`（14 首 m4a）与图标（约 23 MB）；Vercel Analytics 已替换为本地空文件 `noop-analytics.js`，`/play...` 路由改写为相对路径；原站的云存档（`/api/game`）、排行榜与活动接口依赖线上后端，静态镜像中不可用，离线仍可完整游玩；分享链接仍指向原站；游戏为英文，未汉化。随附 `CREDITS.md`。
+
+`torchlight-depths/` 是 [Torchlight Depths](https://kevintngo.github.io/dungeon-game/)（作者 kevintngo，源码 [kevintngo/dungeon-game](https://github.com/kevintngo/dungeon-game)）的非商业静态镜像：不到 100 KB、完全由着色器绘制光影的等距地牢爬行游戏，会自动游玩，随时按 WASD / 方向键 + 空格接管；由 Gemini 4 Neon 制作。单文件 `index.html`（约 96 KB）加本地化的 Press Start 2P 字体（`fonts/`），页面不向任何外部地址发送请求；游戏为英文，未汉化。随附 `CREDITS.md`。
 
 ## 本地预览
 

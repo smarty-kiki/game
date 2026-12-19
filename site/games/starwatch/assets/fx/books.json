@@ -1,0 +1,57 @@
+{
+ "blast": {
+  "grid": 8,
+  "frames": 64,
+  "size": 4.7273,
+  "anchor": [
+   0.5212,
+   0.256
+  ],
+  "loop": false,
+  "seconds": 3.0
+ },
+ "smoke": {
+  "grid": 8,
+  "frames": 64,
+  "size": 4.1974,
+  "anchor": [
+   0.4971,
+   0.2451
+  ],
+  "loop": false,
+  "seconds": 3.0
+ },
+ "dust": {
+  "grid": 8,
+  "frames": 64,
+  "size": 6.528,
+  "anchor": [
+   0.5,
+   0.3871
+  ],
+  "loop": false,
+  "seconds": 2.67
+ },
+ "jet": {
+  "grid": 8,
+  "frames": 64,
+  "size": 6.267,
+  "anchor": [
+   0.5,
+   0.1471
+  ],
+  "loop": false,
+  "seconds": 3.0
+ },
+ "flames": {
+  "grid": 8,
+  "frames": 64,
+  "size": 2.9915,
+  "anchor": [
+   0.5,
+   0.144
+  ],
+  "loop": true,
+  "seconds": 5.17
+ }
+}

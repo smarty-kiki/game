@@ -1,0 +1,7 @@
+body{margin:0;overflow:hidden;background:#88b9cd;color:#fff7d9;font:16px Georgia,serif}
+#world{outline:none;display:block;width:100vw;height:100vh;cursor:grab;touch-action:none}
+#world:active{cursor:grabbing}
+#world.indoors{cursor:default}
+#hud,#error{position:absolute;left:0;right:0;bottom:6%;text-align:center;pointer-events:none;text-shadow:0 1px 4px #000}
+#hud span{background:#172521ca;border:1px solid #ead08888;padding:6px 15px;border-radius:20px;font-size:clamp(13px,2vh,18px)}
+#page{position:absolute;top:49%;left:50%;width:min(78vh,88vw);box-shadow:0 13px 40px #0e161adb,0 0 0 200vmax #16161987,0 0 0 3px #835932;pointer-events:none}

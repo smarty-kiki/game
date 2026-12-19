@@ -1,0 +1,1 @@
+/* analytics removed for static archive */

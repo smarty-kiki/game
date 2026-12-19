@@ -1,0 +1,372 @@
+{
+  "character_id": "doubao",
+  "display_name": "Doubao · 豆包",
+  "cost": 2000,
+  "hp_max": 630,
+  "boost_max": 242,
+  "move_speed_ground": 5.45,
+  "move_speed_air": 5.9,
+  "awaken_type": "blast",
+  "awaken_max": 100,
+  "awaken_duration_ticks": 600,
+  "npr_rim_color": [
+    0.27,
+    0.94,
+    1,
+    1
+  ],
+  "npr_shadow_tint": [
+    0.36,
+    0.37,
+    0.58,
+    1
+  ],
+  "mecha": {},
+  "moves": {
+    "main_shot": {
+      "move_id": "main_shot",
+      "animation_name": "main_shot",
+      "name": "呵。",
+      "authoredTiming": true,
+      "startup_ticks": 9,
+      "active_ticks": 4,
+      "recovery_ticks": 31,
+      "damage": 70,
+      "down_value": 35,
+      "damage_correction_per_hit_pct": 30,
+      "visual_color": [
+        1,
+        0.68,
+        0.135,
+        1
+      ],
+      "burst_alt_visual_color": [
+        0.27,
+        0.94,
+        1,
+        1
+      ],
+      "projectile_visual_style": "milk_pop",
+      "projectile_speed_mps": 46,
+      "projectile_radius_m": 0.29,
+      "projectile_range_m": 53,
+      "red_lock_range_m": 38,
+      "homing_turn_rate_rad_per_sec": 1.32,
+      "frogMode": "ping",
+      "note": "掌心弹出一声冷笑。命中三次倒地，可接夹击、方阵或追击。",
+      "ammo_max": 7,
+      "ammo_recover_ticks": 175,
+      "cooldown_ticks": 15,
+      "cancel_window_start": 15,
+      "cancel_window_end": 43,
+      "cancel_routes": [
+        "sub_shot",
+        "special_shot",
+        "special_melee"
+      ],
+      "hitstun_ticks_override": 41
+    },
+    "charge_shot": {
+      "move_id": "charge_shot",
+      "animation_name": "charge_shot",
+      "name": "笑到起飞",
+      "authoredTiming": true,
+      "startup_ticks": 17,
+      "active_ticks": 6,
+      "recovery_ticks": 25,
+      "damage": 115,
+      "down_value": 100,
+      "damage_correction_per_hit_pct": 30,
+      "visual_color": [
+        1,
+        0.68,
+        0.135,
+        1
+      ],
+      "burst_alt_visual_color": [
+        0.27,
+        0.94,
+        1,
+        1
+      ],
+      "projectile_visual_style": "milk_pop",
+      "projectile_speed_mps": 52,
+      "projectile_radius_m": 0.58,
+      "projectile_range_m": 57,
+      "red_lock_range_m": 42,
+      "homing_turn_rate_rad_per_sec": 0.85,
+      "frogMode": "solo",
+      "note": "蓄力 1.5 秒，抱着肚子的大奶蛙笑到起飞，正面撞飞对手。横移可躲。",
+      "charge_ticks": 90,
+      "is_ashidome": true,
+      "shotMaterial": "solid",
+      "cancel_window_start": 24,
+      "cancel_window_end": 46,
+      "cancel_routes": [
+        "special_melee"
+      ]
+    },
+    "sub_shot": {
+      "move_id": "sub_shot",
+      "animation_name": "sub_shot",
+      "name": "禁止对视",
+      "authoredTiming": true,
+      "startup_ticks": 11,
+      "active_ticks": 5,
+      "recovery_ticks": 24,
+      "damage": 36,
+      "down_value": 24,
+      "damage_correction_per_hit_pct": 13,
+      "visual_color": [
+        1,
+        0.68,
+        0.135,
+        1
+      ],
+      "burst_alt_visual_color": [
+        0.27,
+        0.94,
+        1,
+        1
+      ],
+      "projectile_visual_style": "milk_pop",
+      "projectile_speed_mps": 40,
+      "projectile_radius_m": 0.38,
+      "projectile_range_m": 51,
+      "red_lock_range_m": 36,
+      "homing_turn_rate_rad_per_sec": 0.85,
+      "frogMode": "duet",
+      "note": "左右各两只奶蛙跑向目标两侧，对视后每隔 4 帧交替挺肚夹击。豆包可以移动，横 Step 可断诱导。",
+      "ammo_max": 2,
+      "ammo_recover_ticks": 270,
+      "cooldown_ticks": 80,
+      "funnel_count": 4,
+      "funnel_deploy_ticks": 16,
+      "frogGap": 4,
+      "funnel_volley_count": 1,
+      "funnel_volley_interval_ticks": 16,
+      "shotMaterial": "solid",
+      "funnel_lifetime_ticks": 45,
+      "cancel_window_start": 16,
+      "cancel_window_end": 38,
+      "cancel_routes": [
+        "main_shot",
+        "special_shot",
+        "special_melee"
+      ]
+    },
+    "special_shot": {
+      "move_id": "special_shot",
+      "animation_name": "special_shot",
+      "name": "奶蛙方阵",
+      "authoredTiming": true,
+      "startup_ticks": 20,
+      "active_ticks": 8,
+      "recovery_ticks": 27,
+      "damage": 28,
+      "down_value": 15,
+      "damage_correction_per_hit_pct": 9,
+      "visual_color": [
+        1,
+        0.68,
+        0.135,
+        1
+      ],
+      "burst_alt_visual_color": [
+        0.27,
+        0.94,
+        1,
+        1
+      ],
+      "projectile_visual_style": "milk_pop",
+      "projectile_speed_mps": 42,
+      "projectile_radius_m": 0.25,
+      "projectile_range_m": 55,
+      "red_lock_range_m": 40,
+      "homing_turn_rate_rad_per_sec": 0.85,
+      "frogMode": "choir",
+      "note": "六只奶蛙排成两行三列，转身后每隔 5 帧笑出一发。横 Step 能断诱导，击倒豆包可打断方阵。",
+      "ammo_max": 1,
+      "ammo_recover_ticks": 390,
+      "cooldown_ticks": 390,
+      "funnel_count": 6,
+      "funnel_deploy_ticks": 18,
+      "frogGap": 5,
+      "funnel_volley_count": 1,
+      "funnel_volley_interval_ticks": 30,
+      "funnel_lifetime_ticks": 61,
+      "cancel_window_start": 28,
+      "cancel_window_end": 53,
+      "cancel_routes": [
+        "special_melee"
+      ],
+      "is_ashidome": true,
+      "slideDeployment": true,
+      "directionalVariants": [
+        {
+          "input": "back",
+          "name": "全体憋笑",
+          "frogMode": "stack",
+          "voiceCue": "frog_stack",
+          "startup_ticks": 23,
+          "funnel_count": 4,
+          "funnel_deploy_ticks": 16,
+          "frogGap": 0,
+          "damage": 39,
+          "down_value": 26,
+          "damage_correction_per_hit_pct": 13,
+          "note": "后＋特射，四只奶蛙在高处列成一排。憋笑 16 帧后同时俯射，看到仰头就横 Step。"
+        }
+      ]
+    },
+    "melee": {
+      "move_id": "melee",
+      "animation_name": "melee",
+      "name": "拍一拍",
+      "startup_ticks": 12,
+      "active_ticks": 6,
+      "recovery_ticks": 20,
+      "damage": 57,
+      "down_value": 18,
+      "visual_color": [
+        0.76,
+        1,
+        0.31,
+        1
+      ],
+      "melee_lunge_max_range_m": 10,
+      "melee_lunge_speed": 24,
+      "melee_lunge_stop_distance_m": 1.1,
+      "melee_hitbox_radius_m": 1.18,
+      "melee_hitbox_forward_m": 1.22,
+      "hitstun_ticks_override": 32,
+      "cancel_window_start": 15,
+      "cancel_window_end": 36,
+      "skillCancel": "special_melee"
+    },
+    "melee_2": {
+      "move_id": "melee_2",
+      "animation_name": "melee_2",
+      "name": "再拍一下",
+      "startup_ticks": 10,
+      "active_ticks": 6,
+      "recovery_ticks": 23,
+      "damage": 66,
+      "down_value": 22,
+      "visual_color": [
+        0.27,
+        0.94,
+        1,
+        1
+      ],
+      "melee_lunge_max_range_m": 10,
+      "melee_lunge_speed": 24,
+      "melee_lunge_stop_distance_m": 1.1,
+      "melee_hitbox_radius_m": 1.18,
+      "melee_hitbox_forward_m": 1.22,
+      "hitstun_ticks_override": 32,
+      "cancel_window_start": 13,
+      "cancel_window_end": 34,
+      "skillCancel": "special_melee"
+    },
+    "melee_3": {
+      "move_id": "melee_3",
+      "animation_name": "melee_3",
+      "name": "一键发送",
+      "startup_ticks": 14,
+      "active_ticks": 6,
+      "recovery_ticks": 26,
+      "damage": 91,
+      "down_value": 60,
+      "visual_color": [
+        0.76,
+        1,
+        0.31,
+        1
+      ],
+      "melee_lunge_max_range_m": 10,
+      "melee_lunge_speed": 24,
+      "melee_lunge_stop_distance_m": 1.1,
+      "melee_hitbox_radius_m": 1.18,
+      "melee_hitbox_forward_m": 1.22,
+      "hitstun_ticks_override": 32,
+      "cancel_window_start": 17,
+      "cancel_window_end": 38,
+      "skillCancel": "special_melee"
+    },
+    "special_melee": {
+      "move_id": "special_melee",
+      "animation_name": "special_melee",
+      "name": "奶蛙，追他！",
+      "authoredTiming": true,
+      "startup_ticks": 7,
+      "active_ticks": 16,
+      "recovery_ticks": 23,
+      "damage": 44,
+      "down_value": 30,
+      "damage_correction_per_hit_pct": 16,
+      "visual_color": [
+        1,
+        0.68,
+        0.135,
+        1
+      ],
+      "burst_alt_visual_color": [
+        0.27,
+        0.94,
+        1,
+        1
+      ],
+      "projectile_visual_style": "milk_pop",
+      "projectile_speed_mps": 22,
+      "projectile_radius_m": 0.45,
+      "projectile_range_m": 42,
+      "red_lock_range_m": 33,
+      "homing_turn_rate_rad_per_sec": 3.65,
+      "frogMode": "echo",
+      "note": "豆包后滑 5.6 米，三只奶蛙隔 8 帧一只，迈着小短腿追过去用肚子撞。横 Step 断追，正面可盾防。",
+      "ammo_max": 1,
+      "ammo_recover_ticks": 320,
+      "cooldown_ticks": 320,
+      "funnel_count": 3,
+      "funnel_deploy_ticks": 12,
+      "frogGap": 8,
+      "funnel_volley_count": 1,
+      "funnel_volley_interval_ticks": 24,
+      "funnel_lifetime_ticks": 49,
+      "cancel_window_start": 22,
+      "cancel_window_end": 44,
+      "cancel_routes": [
+        "main_shot",
+        "sub_shot"
+      ],
+      "directional_dash": true,
+      "dash_direction_mode": "back",
+      "dash_distance_m": 5.6,
+      "travel": {
+        "frames": 16,
+        "start": 1.42,
+        "end": 0.18
+      },
+      "directionalVariants": [
+        {
+          "input": "side",
+          "name": "包抄，懂吗？",
+          "frogMode": "switch",
+          "voiceCue": "frog_flank",
+          "dash_direction_mode": "lateral",
+          "dash_distance_m": 5.1,
+          "travel": {
+            "frames": 16,
+            "start": 0.82,
+            "end": 0.2,
+            "height": 1.1
+          },
+          "note": "横＋特格，豆包侧跃 5.1 米，三只奶蛙从另一边绕弧追撞。与后滑共用一发。"
+        }
+      ],
+      "homing_pitch_rate_rad_per_sec": 2.45,
+      "shotMaterial": "solid"
+    }
+  }
+}

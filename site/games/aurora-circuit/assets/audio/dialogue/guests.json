@@ -1,0 +1,785 @@
+{
+  "ak_amiya": {
+    "select": {
+      "label": "选人",
+      "ja": "ドクター、私はここに。",
+      "source": "术师 · CN_022",
+      "zh": "博士，我在这里。",
+      "en": "I'm right here, Doctor.",
+      "ko": "박사님, 전 여기에요.",
+      "key": "char_002_amiya/CN_022"
+    },
+    "sortie": {
+      "label": "出击",
+      "ja": "行動開始します！",
+      "source": "术师 · CN_019",
+      "zh": "行动开始！",
+      "en": "Operation commencing!",
+      "ko": "작전 개시하겠습니다!",
+      "key": "char_002_amiya/CN_019"
+    },
+    "respawn": {
+      "label": "重新出击",
+      "ja": "敵が来ます！みなさん、戦闘の準備をしてください！",
+      "source": "术师 · CN_020",
+      "zh": "来了！大家，请做好战斗准备！\n",
+      "en": "Incoming! Get ready, everyone!\n",
+      "ko": "적이 옵니다! 여러분, 전투를 준비해 주세요!",
+      "key": "char_002_amiya/CN_020"
+    },
+    "main_shot": {
+      "label": "主射",
+      "ja": "はい。",
+      "source": "术师 · CN_021",
+      "zh": "是。",
+      "en": "Here.",
+      "ko": "네.",
+      "key": "char_002_amiya/CN_021"
+    },
+    "main_shot_2": {
+      "label": "主射变化",
+      "ja": "了解しました。",
+      "source": "术师 · CN_024",
+      "zh": "了解。",
+      "en": "Roger.",
+      "ko": "알겠습니다.",
+      "key": "char_002_amiya/CN_024"
+    },
+    "charge_shot": {
+      "label": "蓄力主射",
+      "ja": "あなたの考えは、お見通しですよ。",
+      "source": "术师 · CN_025",
+      "zh": "我知道你在想什么。",
+      "en": "I know what you're thinking.",
+      "ko": "당신이 무슨 생각하는지, 전부 알고 있어요.",
+      "key": "char_002_amiya/CN_025"
+    },
+    "sub_shot": {
+      "label": "副射",
+      "ja": "はい、わかりました。",
+      "source": "术师 · CN_017",
+      "zh": "嗯，我知道了。",
+      "en": "Got it.",
+      "ko": "네, 알겠습니다.",
+      "key": "char_002_amiya/CN_017"
+    },
+    "special_shot": {
+      "label": "特射",
+      "ja": "みなさんが私のことを信じてくれてますから！",
+      "source": "术师 · CN_026",
+      "zh": "大家可都相信着我！",
+      "en": "Everyone believes in me...",
+      "ko": "여러분이 절 믿고 계시니까요!",
+      "key": "char_002_amiya/CN_026"
+    },
+    "special_melee": {
+      "label": "特格",
+      "ja": "私が、怖いですか？",
+      "source": "术师 · CN_027",
+      "zh": "你们在害怕我？\n",
+      "en": "Are you afraid of me?\n",
+      "ko": "제가, 무서운가요?",
+      "key": "char_002_amiya/CN_027"
+    },
+    "melee": {
+      "label": "格斗起手",
+      "ja": "わかりました！",
+      "source": "术师 · CN_023",
+      "zh": "我知道了！",
+      "en": "Got it!",
+      "ko": "알았어요!",
+      "key": "char_002_amiya/CN_023"
+    },
+    "melee_2": {
+      "label": "格斗二段",
+      "ja": "了解しました。",
+      "source": "术师 · CN_024",
+      "zh": "了解。",
+      "en": "Roger.",
+      "ko": "알겠습니다.",
+      "key": "char_002_amiya/CN_024"
+    },
+    "pinch": {
+      "label": "危急",
+      "ja": "この声は……泣いている？",
+      "source": "术师 · CN_028",
+      "zh": "这个声音在……哭？",
+      "en": "I hear... someone crying?",
+      "ko": "이 목소리는…… 울고 있나요?",
+      "key": "char_002_amiya/CN_028"
+    },
+    "awaken_ready": {
+      "label": "觉醒就绪",
+      "ja": "みなさんの期待に応えてみせます！",
+      "source": "术师 · CN_018",
+      "zh": "我不会辜负大家的。",
+      "en": "I won't let you down.",
+      "ko": "여러분의 기대를 저버리지 않을게요!",
+      "key": "char_002_amiya/CN_018"
+    },
+    "awaken": {
+      "label": "觉醒",
+      "ja": "私の剣が、赤霄（せきしょう）の影を纏う。",
+      "source": "近卫 · CN_023",
+      "zh": "赤霄的影子萦绕着我的剑。",
+      "en": "My sword is cloaked in Chi Xiao's shadow.",
+      "ko": "나의 검에, 적소의 그림자가 맴돈다.",
+      "key": "char_1001_amiya2/CN_023"
+    },
+    "ultimate": {
+      "label": "觉醒技",
+      "ja": "あなたの考えも、アーツも、切り裂けます。",
+      "source": "近卫 · CN_026",
+      "zh": "你的想法，你的法术，我都能切开。",
+      "en": "Your thought, your Arts, I can cut them.",
+      "ko": "당신의 생각도, 아츠도, 베어버리겠습니다.",
+      "key": "char_1001_amiya2/CN_026"
+    },
+    "victory": {
+      "label": "胜利",
+      "ja": "みなさん、完璧な勝利でも、警戒態勢が完全に解かれるまでは、気を抜かないでくださいね！",
+      "source": "术师 · CN_030",
+      "zh": "即使是完美的胜利，大家也要保持警惕，不要太过放松哦！",
+      "en": "We may have achieved a perfect victory, but we still can't let our guard down.",
+      "ko": "여러분, 완벽한 승리라 해도, 경계 태세가 완전히 해제될 때까지 마음 놓으시면 안 돼요!",
+      "key": "char_002_amiya/CN_030"
+    },
+    "defeat": {
+      "label": "败北",
+      "ja": "私は大丈夫です……みなさん、しっかりしてください！",
+      "source": "术师 · CN_032",
+      "zh": "我没事的……大家，请振作起来！",
+      "en": "I'm fine... Get it together, everyone!",
+      "ko": "전 괜찮아요…… 여러분, 다들 정신 차리세요!",
+      "key": "char_002_amiya/CN_032"
+    }
+  },
+  "gi_lumine": {
+    "select": {
+      "label": "选人",
+      "ja": "次は何に会えるかな？",
+      "source": "原作条目 · 加入队伍·其一",
+      "zh": "这次又会遇见什么？",
+      "en": "Just what will we come across this time?",
+      "ko": "이번엔 또 뭘 마주치게 될까?"
+    },
+    "sortie": {
+      "label": "出击",
+      "ja": "やるべきことは、まだまだたくさんある。",
+      "source": "原作条目 · 加入队伍·其三",
+      "zh": "要做的事，还有很多。",
+      "en": "There's still a long road ahead.",
+      "ko": "해야 할 일이 아직 많아"
+    },
+    "respawn": {
+      "label": "重新出击",
+      "ja": "任せて！",
+      "source": "原作条目 · 同伴生命值低·其一",
+      "zh": "等等…让我来吧！",
+      "en": "Let me take over!",
+      "ko": "잠깐…나에게 맡겨!"
+    },
+    "main_shot": {
+      "label": "主射",
+      "ja": "行けっ！",
+      "source": "原作条目 · 元素战技·其十四",
+      "zh": "逐！",
+      "en": "Go!",
+      "ko": "가라!"
+    },
+    "main_shot_2": {
+      "label": "主射变化",
+      "ja": "ハァ！",
+      "source": "原作条目 · 元素战技·其十三",
+      "zh": "哈！",
+      "en": "Ha!",
+      "ko": "하!"
+    },
+    "charge_shot": {
+      "label": "蓄力主射",
+      "ja": "激流に飲まれろ！",
+      "source": "原作条目 · 元素爆发·其十五",
+      "zh": "奔流飞去！",
+      "en": "Bombs away!",
+      "ko": "휘몰아쳐라!"
+    },
+    "sub_shot": {
+      "label": "副射",
+      "ja": "風刃…！",
+      "source": "原作条目 · 元素战技·其三",
+      "zh": "风刃！",
+      "en": "Wind blade!",
+      "ko": "풍인…!"
+    },
+    "special_shot": {
+      "label": "特射",
+      "ja": "紫影！",
+      "source": "原作条目 · 元素战技·其九",
+      "zh": "紫影！",
+      "en": "Lightning Slash!",
+      "ko": "자줏빛 그림자!"
+    },
+    "special_melee": {
+      "label": "特格",
+      "ja": "氷と共に。",
+      "source": "原作条目 · 元素战技·其二十四",
+      "zh": "挟冰！",
+      "en": "Cryostorm!",
+      "ko": "얼음이여!",
+      "key": "vo_heroine_battle_skill1_cryo_03.wem"
+    },
+    "wind_burst": {
+      "label": "风元素爆发",
+      "ja": "消えるんだ。",
+      "source": "原作条目 · 元素爆发·其二",
+      "zh": "消失吧。",
+      "en": "Be gone!",
+      "ko": "사라져라"
+    },
+    "geo_skill": {
+      "label": "岩元素战技",
+      "ja": "荒星！",
+      "source": "原作条目 · 元素战技·其六",
+      "zh": "荒星！",
+      "en": "Starfall!",
+      "ko": "황성!"
+    },
+    "geo_burst": {
+      "label": "岩元素爆发",
+      "ja": "震えよ！",
+      "source": "原作条目 · 元素爆发·其五",
+      "zh": "震颤吧！",
+      "en": "Shake!",
+      "ko": "전율하라!"
+    },
+    "electro_burst": {
+      "label": "雷元素爆发",
+      "ja": "轟け！",
+      "source": "原作条目 · 元素爆发·其八",
+      "zh": "轰鸣吧！",
+      "en": "Thunder Clap!",
+      "ko": "울부짖어라!"
+    },
+    "dendro_skill": {
+      "label": "草元素战技",
+      "ja": "蔓延れ！",
+      "source": "原作条目 · 元素战技·其十二",
+      "zh": "蔓延！",
+      "en": "Propagate!",
+      "ko": "만연!"
+    },
+    "dendro_burst": {
+      "label": "草元素爆发",
+      "ja": "芽生えよ！",
+      "source": "原作条目 · 元素爆发·其十一",
+      "zh": "萌发吧！",
+      "en": "Germinate!",
+      "ko": "싹 틔워라!"
+    },
+    "cryo_stars": {
+      "label": "冰元素追星",
+      "ja": "凍結せよ！",
+      "source": "原作条目 · 元素爆发·其二十",
+      "zh": "凝结吧！",
+      "en": "Condense!",
+      "ko": "얼어붙어라!",
+      "key": "vo_heroine_battle_skill3_cryo_02.wem"
+    },
+    "pyro_skill": {
+      "label": "火元素突刺",
+      "ja": "燃やし尽くして！",
+      "source": "原作条目 · 元素战技·其十七",
+      "zh": "纵燃！",
+      "en": "Time to ignite!",
+      "ko": "타올라라!",
+      "key": "vo_heroine_battle_skill1_pyro_02.wem"
+    },
+    "pyro_burst": {
+      "label": "火元素爆发",
+      "ja": "明けの明星！",
+      "source": "原作条目 · 元素爆发·其十七",
+      "zh": "启明吧！",
+      "en": "A new dawn rises!",
+      "ko": "세상을 밝히리!",
+      "key": "vo_heroine_battle_skill3_pyro_02.wem"
+    },
+    "melee": {
+      "label": "格斗起手",
+      "ja": "〔非词语发声〕",
+      "source": "Heroine / vo_heroine_battle_attackLight_01.wem",
+      "key": "vo_heroine_battle_attackLight_01.wem"
+    },
+    "melee_alt": {
+      "label": "格斗变化",
+      "ja": "〔非词语发声〕",
+      "source": "Heroine / vo_heroine_battle_attackLight_02.wem",
+      "key": "vo_heroine_battle_attackLight_02.wem"
+    },
+    "melee_2": {
+      "label": "格斗二段",
+      "ja": "〔非词语发声〕",
+      "source": "Heroine / vo_heroine_battle_attackMid_01.wem",
+      "key": "vo_heroine_battle_attackMid_01.wem"
+    },
+    "melee_3": {
+      "label": "格斗三段",
+      "ja": "〔非词语发声〕",
+      "source": "Heroine / vo_heroine_battle_attackHeavy_01.wem",
+      "key": "vo_heroine_battle_attackHeavy_01.wem"
+    },
+    "front": {
+      "label": "前格",
+      "ja": "〔非词语发声〕",
+      "source": "Heroine / vo_heroine_battle_attackMid_01.wem",
+      "key": "vo_heroine_battle_attackMid_01.wem"
+    },
+    "left": {
+      "label": "左格",
+      "ja": "〔非词语发声〕",
+      "source": "Heroine / vo_heroine_battle_attackLight_01.wem",
+      "key": "vo_heroine_battle_attackLight_01.wem"
+    },
+    "right": {
+      "label": "右格",
+      "ja": "〔非词语发声〕",
+      "source": "Heroine / vo_heroine_battle_attackLight_02.wem",
+      "key": "vo_heroine_battle_attackLight_02.wem"
+    },
+    "back": {
+      "label": "后格",
+      "ja": "〔非词语发声〕",
+      "source": "Heroine / vo_heroine_battle_attackMid_01.wem",
+      "key": "vo_heroine_battle_attackMid_01.wem"
+    },
+    "finish": {
+      "label": "格斗收尾",
+      "ja": "〔非词语发声〕",
+      "source": "Heroine / vo_heroine_battle_attackHeavy_01.wem",
+      "key": "vo_heroine_battle_attackHeavy_01.wem"
+    },
+    "block": {
+      "label": "格挡",
+      "ja": "…ハァ！",
+      "source": "原作条目 · 元素战技·其一",
+      "zh": "…喝！",
+      "en": "Huh!",
+      "ko": "…헛!"
+    },
+    "hurt": {
+      "label": "受击",
+      "ja": "〔非词语发声〕",
+      "source": "Heroine / vo_heroine_battle_hit_L_01.wem",
+      "key": "vo_heroine_battle_hit_L_01.wem"
+    },
+    "hurt_2": {
+      "label": "受击变化",
+      "ja": "〔非词语发声〕",
+      "source": "Heroine / vo_heroine_battle_hit_L_02.wem",
+      "key": "vo_heroine_battle_hit_L_02.wem"
+    },
+    "down": {
+      "label": "倒地",
+      "ja": "〔非词语发声〕",
+      "source": "Heroine / vo_heroine_battle_hit_H_01.wem",
+      "key": "vo_heroine_battle_hit_H_01.wem"
+    },
+    "down_2": {
+      "label": "倒地变化",
+      "ja": "〔非词语发声〕",
+      "source": "Heroine / vo_heroine_battle_hit_H_02.wem",
+      "key": "vo_heroine_battle_hit_H_02.wem"
+    },
+    "ko": {
+      "label": "被击坠",
+      "ja": "ここは…ゴールじゃない…",
+      "source": "原作条目 · 倒下·其一",
+      "zh": "这…不是终点…",
+      "en": "This is not the end...",
+      "ko": "여긴… 종점이 아니야…"
+    },
+    "pinch": {
+      "label": "危急",
+      "ja": "〔非词语发声〕",
+      "source": "Heroine / vo_heroine_battle_hit_H_02.wem",
+      "key": "vo_heroine_battle_hit_H_02.wem"
+    },
+    "awaken_ready": {
+      "label": "觉醒就绪",
+      "ja": "くらえ！",
+      "source": "原作条目 · 元素战技·其八",
+      "zh": "接招！",
+      "en": "Take this!",
+      "ko": "받아라!"
+    },
+    "awaken": {
+      "label": "觉醒",
+      "ja": "ふぁっ——！",
+      "source": "原作条目 · 元素爆发·其七",
+      "zh": "喝——！",
+      "en": "He!",
+      "ko": "핫——!"
+    },
+    "ultimate": {
+      "label": "觉醒技",
+      "ja": "風と共に去れ。",
+      "source": "原作条目 · 元素爆发·其三",
+      "zh": "随风而去吧。",
+      "en": "Prepare to be blown away!",
+      "ko": "바람과 함께 사라져라"
+    },
+    "ally_down": {
+      "label": "队友被击坠",
+      "ja": "危ない！",
+      "source": "原作条目 · 同伴生命值低·其二",
+      "zh": "当心！",
+      "en": "Look out!",
+      "ko": "조심해!"
+    },
+    "victory": {
+      "label": "胜利",
+      "ja": "旅の収穫だね。",
+      "source": "原作条目 · 打开宝箱·其二",
+      "zh": "旅途中的收获。",
+      "en": "A reward on the road.",
+      "ko": "여행 중의 수확이네"
+    },
+    "defeat": {
+      "label": "败北",
+      "ja": "世界に…拒まれたの…？",
+      "source": "原作条目 · 倒下·其二",
+      "zh": "世界…拒绝了我？",
+      "en": "Maybe I wasn't meant for this world...",
+      "ko": "세상이 날… 거부하는 건가?"
+    }
+  },
+  "doubao": {
+    "select": {
+      "label": "选人",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "你好，我是豆包。旁边这个……我也没让它长这样啊。",
+      "en": "Hi, I’m Doubao. I didn’t ask for him to look like that.",
+      "ja": "こんにちは、豆包です。隣の子…こんな姿にしてって頼んでないよ？",
+      "ko": "안녕, 난 더우바오야. 옆에 얘… 이렇게 생기라고 한 적은 없는데."
+    },
+    "sortie": {
+      "label": "出击",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "你负责操作，我负责解释你为什么输。",
+      "en": "You play. I’ll explain why you lost.",
+      "ja": "操作は任せた。負けた理由は私が説明するね。",
+      "ko": "조작은 맡길게. 왜 졌는지는 내가 설명할게."
+    },
+    "sortie_chloe": {
+      "label": "同队 · 发话 1",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "大肥鱼，你深度思考。我先胡说。",
+      "en": "DeepSeek, think it through. I’ll wing it.",
+      "ja": "ディープシーク、じっくり考えてて。私は先に適当言っとく。",
+      "ko": "딥시크, 넌 깊이 생각해. 난 일단 아무 말이나 할게."
+    },
+    "respawn": {
+      "label": "重新出击",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "抱歉抱歉，刚才用的是你的思路。",
+      "en": "Sorry! I tried your way.",
+      "ja": "ごめんごめん、今のは君のやり方で試したの。",
+      "ko": "미안 미안, 아까는 네 방식대로 해 봤어."
+    },
+    "main_shot": {
+      "label": "主射",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "收到！",
+      "en": "Got it!",
+      "ja": "了解！",
+      "ko": "접수!"
+    },
+    "main_shot_2": {
+      "label": "主射变化",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "我懂！",
+      "en": "I know!",
+      "ja": "分かる！",
+      "ko": "알지!"
+    },
+    "charge_shot": {
+      "label": "蓄力主射",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "笑一个！哎，飞了？",
+      "en": "Smile! Wait, you fly?",
+      "ja": "笑って！え、飛んだ？",
+      "ko": "웃어 봐! 어, 날아갔어?"
+    },
+    "sub_shot": {
+      "label": "副射",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "你俩别对视！",
+      "en": "No eye contact!",
+      "ja": "目を合わせないで！",
+      "ko": "둘이 눈 마주치지 마!"
+    },
+    "special_shot": {
+      "label": "特射",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "第一排，收腹！",
+      "en": "Front row, guts in!",
+      "ja": "前列、お腹引っ込めて！",
+      "ko": "앞줄, 배 집어넣어!"
+    },
+    "frog_stack": {
+      "label": "后特射",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "谁笑谁加班！",
+      "en": "Laugh and work late!",
+      "ja": "笑った子は残業！",
+      "ko": "웃으면 야근이야!"
+    },
+    "special_melee": {
+      "label": "特格",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "追上他，给他道歉！",
+      "en": "Catch him and apologize!",
+      "ja": "追いかけて謝って！",
+      "ko": "쫓아가서 사과해!"
+    },
+    "frog_flank": {
+      "label": "横特格",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "你绕后，我装卡。",
+      "en": "Flank him. I’ll fake lag.",
+      "ja": "裏に回って。私はラグのふり。",
+      "ko": "뒤로 돌아. 난 렉 걸린 척할게."
+    },
+    "melee": {
+      "label": "格斗起手",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "拍一拍！",
+      "en": "Boop!",
+      "ja": "ポン！",
+      "ko": "톡!"
+    },
+    "melee_alt": {
+      "label": "格斗变化",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "在吗？",
+      "en": "Hello?",
+      "ja": "いる？",
+      "ko": "있어?"
+    },
+    "melee_2": {
+      "label": "格斗二段",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "在吗！",
+      "en": "Still there?",
+      "ja": "いるよね？",
+      "ko": "거기 있지?"
+    },
+    "melee_3": {
+      "label": "格斗三段",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "已读乱回！",
+      "en": "Read and misread!",
+      "ja": "既読、適当返信！",
+      "ko": "읽고 헛소리!"
+    },
+    "front": {
+      "label": "前格",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "贴脸开麦！",
+      "en": "Mic on!",
+      "ja": "ゼロ距離通話！",
+      "ko": "코앞에서 마이크 켜!"
+    },
+    "left": {
+      "label": "左格",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "重生成！",
+      "en": "Regenerate!",
+      "ja": "再生成！",
+      "ko": "다시 생성!"
+    },
+    "right": {
+      "label": "右格",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "按住说话！",
+      "en": "Hold to talk!",
+      "ja": "長押しで話して！",
+      "ko": "꾹 눌러서 말해!"
+    },
+    "back": {
+      "label": "后格",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "撤回！",
+      "en": "Unsend!",
+      "ja": "送信取消！",
+      "ko": "전송 취소!"
+    },
+    "block": {
+      "label": "格挡",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "已婉拒。",
+      "en": "No thanks.",
+      "ja": "お断りします。",
+      "ko": "정중히 거절할게."
+    },
+    "hurt": {
+      "label": "受击",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "哎呀！",
+      "en": "Ow!",
+      "ja": "きゃっ！",
+      "ko": "아야!"
+    },
+    "hurt_2": {
+      "label": "受击变化",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "等会儿！",
+      "en": "Wait!",
+      "ja": "ちょっと！",
+      "ko": "잠깐!"
+    },
+    "down": {
+      "label": "倒地",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "别掏我豆馅儿！",
+      "en": "Hands off my filling!",
+      "ja": "あんこ抜かないで！",
+      "ko": "내 팥소 건들지 마!"
+    },
+    "down_2": {
+      "label": "倒地变化",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "我馅儿呢？",
+      "en": "Where’s my filling?",
+      "ja": "私のあんこは？",
+      "ko": "내 팥소 어딨어?"
+    },
+    "ko": {
+      "label": "被击坠",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "成豆沙了……",
+      "en": "I’m bean paste…",
+      "ja": "こしあんになっちゃった…",
+      "ko": "팥죽 됐어…"
+    },
+    "pinch": {
+      "label": "危急",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "能赢！刚编的。",
+      "en": "We’ll win! I made that up.",
+      "ja": "勝てる！今考えた。",
+      "ko": "이겨! 방금 지어냈어."
+    },
+    "awaken_ready": {
+      "label": "觉醒就绪",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "我快憋不住了。",
+      "en": "I’m losing it.",
+      "ja": "もうこらえられない。",
+      "ko": "더는 못 참겠어."
+    },
+    "awaken": {
+      "label": "觉醒",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "我摊牌了，我就是故意的！",
+      "en": "Fine! I did it on purpose!",
+      "ja": "白状するね。わざとだよ！",
+      "ko": "실은 일부러 그랬어!"
+    },
+    "ultimate": {
+      "label": "觉醒技",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "奶蛙，放大招！没让你放大自己！",
+      "en": "Big move! Not a bigger you!",
+      "ja": "ミルキー、大技！君が大きくなるの！？",
+      "ko": "밀키, 큰 기술! 네가 커지란 게 아니잖아!"
+    },
+    "kill": {
+      "label": "击坠确认",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "背景已去除。哎？人呢？",
+      "en": "Background removed. Where’d he go?",
+      "ja": "背景を削除…あれ、人は？",
+      "ko": "배경 제거 완료. 어? 사람은?"
+    },
+    "ally_down": {
+      "label": "队友被击坠",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "糟了，把队友也抠掉了。",
+      "en": "Oops, I cropped our teammate out.",
+      "ja": "しまった、味方も切り抜いちゃった。",
+      "ko": "아차, 팀원까지 지워 버렸네."
+    },
+    "victory": {
+      "label": "胜利",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "已为你生成高光时刻。共，零秒。",
+      "en": "Your highlight reel is ready. Zero seconds.",
+      "ja": "見せ場をまとめたよ。合計、ゼロ秒。",
+      "ko": "하이라이트 생성 완료. 총, 영 초."
+    },
+    "defeat": {
+      "label": "败北",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "你说得对，我不该笑。奶蛙，把嘴闭上！",
+      "en": "You’re right, I shouldn’t laugh. Milky, zip it!",
+      "ja": "そうだね、笑っちゃダメだよね。ミルキー、口閉じて！",
+      "ko": "네 말이 맞아. 웃으면 안 되지. 밀키, 입 다물어!"
+    },
+    "team_hand": {
+      "label": "同队 · 接话 1",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "你手还在对面脸上呢！",
+      "en": "Your hand’s still on their face!",
+      "ja": "その手、まだ相手の顔についてるよ！",
+      "ko": "네 손 아직 쟤 얼굴에 붙어 있어!"
+    },
+    "team_count": {
+      "label": "同队 · 发话 2",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "六只奶蛙，十条腿。",
+      "en": "Six frogs. Ten legs.",
+      "ja": "カエル六匹、脚は十本。",
+      "ko": "개구리 여섯, 다리 열 개."
+    },
+    "team_parts": {
+      "label": "同队 · 接话 2",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "收到！生成八条左腿。",
+      "en": "On it! Eight left legs.",
+      "ja": "了解！左脚を八本生成したよ。",
+      "ko": "알았어! 왼다리 여덟 개 생성!"
+    },
+    "rival_busy": {
+      "label": "对阵 · 发话 1",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "大肥鱼，服务器又忙啦？",
+      "en": "DeepSeek, busy again?",
+      "ja": "またサーバー混んでるの？",
+      "ko": "딥시크, 서버 또 바빠?"
+    },
+    "rival_speed": {
+      "label": "对阵 · 接话 1",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "你上局想好怎么赢了吗？",
+      "en": "Figured out how to win last round yet?",
+      "ja": "前の試合の勝ち方、もう分かった？",
+      "ko": "지난 판 이기는 법은 이제 알아냈어?"
+    },
+    "rival_fish": {
+      "label": "对阵 · 发话 2",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "识图题，这条大肥鱼是谁？",
+      "en": "Pop quiz. Who’s that chubby fish?",
+      "ja": "画像クイズ。この太った魚は誰？",
+      "ko": "사진 퀴즈! 이 뚱뚱한 물고기는 누구?"
+    },
+    "rival_sword": {
+      "label": "对阵 · 接话 2",
+      "source": "豆包 · 原创台词 · Vivi 2.0",
+      "zh": "嗯，三十九米是加载条。",
+      "en": "And thirty-nine of those are the loading bar.",
+      "ja": "うん、うち三十九メートルはロードバーだね。",
+      "ko": "응, 그중 삼십구 미터는 로딩 바잖아."
+    }
+  }
+}

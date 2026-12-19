@@ -1,0 +1,2744 @@
+{
+  "caster_a": {
+    "select": {
+      "zh": "星光在呼唤我。",
+      "en": "The starlight is calling.",
+      "ko": "별빛이 저를 부르네요."
+    },
+    "sortie": {
+      "zh": "晶体的声音调好了。",
+      "en": "The crystals are in tune.",
+      "ko": "결정의 조율이 끝났어요."
+    },
+    "respawn": {
+      "zh": "还有一丝光。",
+      "en": "There's still some light.",
+      "ko": "아직 빛이 남아 있어요."
+    },
+    "main_shot": {
+      "zh": "在那里。",
+      "en": "Right there.",
+      "ko": "저기예요."
+    },
+    "main_shot_2": {
+      "zh": "一束光。",
+      "en": "One ray.",
+      "ko": "한 줄기."
+    },
+    "charge_shot": {
+      "zh": "风啊，凝成晶体。",
+      "en": "Air, turn to crystal.",
+      "ko": "대기여, 결정이 되어라."
+    },
+    "sub_shot": {
+      "zh": "四道光，散开。",
+      "en": "Four lights, scatter.",
+      "ko": "네 줄기 빛, 흩어져요."
+    },
+    "special_shot": {
+      "zh": "冰之光，贯穿吧！",
+      "en": "Light of ice, pierce through!",
+      "ko": "얼음의 빛이여, 꿰뚫어라!"
+    },
+    "special_melee": {
+      "zh": "请让开。",
+      "en": "Make way, please.",
+      "ko": "길을 열어 주세요."
+    },
+    "melee": {
+      "zh": "嘿！",
+      "en": "Hah!",
+      "ko": "얍!"
+    },
+    "melee_alt": {
+      "zh": "散开！",
+      "en": "Scatter!",
+      "ko": "흩어져요!"
+    },
+    "melee_2": {
+      "zh": "再来一次！",
+      "en": "Once more!",
+      "ko": "한 번 더!"
+    },
+    "melee_3": {
+      "zh": "碎开！",
+      "en": "Shatter!",
+      "ko": "부서져요!"
+    },
+    "front": {
+      "zh": "聚于一点。",
+      "en": "To a single point.",
+      "ko": "한 점으로."
+    },
+    "left": {
+      "zh": "在这边。",
+      "en": "Over here.",
+      "ko": "이쪽이에요."
+    },
+    "right": {
+      "zh": "起来吧！",
+      "en": "Up you go!",
+      "ko": "띄울게요!"
+    },
+    "back": {
+      "zh": "离我远一点。",
+      "en": "Step away.",
+      "ko": "떨어져요."
+    },
+    "finish": {
+      "zh": "请安静。",
+      "en": "Quiet, please.",
+      "ko": "조용히 해 주세요."
+    },
+    "skill.seleneColors": {
+      "zh": "这回有三种颜色。你穿得过去吗？",
+      "en": "Three colors this time. Can you slip through?",
+      "ko": "이번엔 세 가지 색이에요. 빠져나올 수 있겠어요?"
+    },
+    "block": {
+      "zh": "我来挡！",
+      "en": "I'll block it!",
+      "ko": "막을게요!"
+    },
+    "hurt": {
+      "zh": "啊！",
+      "en": "Ah!",
+      "ko": "앗!"
+    },
+    "down": {
+      "zh": "我的法术乱了……",
+      "en": "My spell… it's slipping…",
+      "ko": "술식이… 흐트러져요…"
+    },
+    "ko": {
+      "zh": "对不起……我看不见星星了……",
+      "en": "I'm sorry. I can't see the stars…",
+      "ko": "미안해요. 별이… 보이지 않아요…"
+    },
+    "pinch": {
+      "zh": "我的晶体裂开了……",
+      "en": "The crystal… it's cracked…",
+      "ko": "결정에… 금이…"
+    },
+    "hurt_2": {
+      "zh": "好痛！",
+      "en": "Ow!",
+      "ko": "아파!"
+    },
+    "down_2": {
+      "zh": "光一点点散了……",
+      "en": "The light's coming apart…",
+      "ko": "빛이 풀려요…"
+    },
+    "awaken": {
+      "zh": "听见了。星星在唱歌！",
+      "en": "I hear them. The stars are singing!",
+      "ko": "들려요. 별들이 노래하고 있어요!"
+    },
+    "ultimate": {
+      "zh": "六道光，化作极光吧！",
+      "en": "Six lights, become the aurora!",
+      "ko": "여섯 줄기 빛이여, 오로라가 되어라!"
+    },
+    "awaken_ready": {
+      "zh": "星星的歌声合上了。",
+      "en": "The stars are singing as one.",
+      "ko": "별들의 목소리가 하나가 됐어요."
+    },
+    "kill": {
+      "zh": "有一颗，熄灭了。",
+      "en": "One light has gone out.",
+      "ko": "하나가 꺼졌어요."
+    },
+    "ally_down": {
+      "zh": "我没能守住那道光……",
+      "en": "I couldn't protect that light…",
+      "ko": "저 빛을 지키지 못했어요…"
+    },
+    "victory": {
+      "zh": "星星也在高兴呢。",
+      "en": "Even the stars seem happy.",
+      "ko": "별들도 기뻐하네요."
+    },
+    "defeat": {
+      "zh": "我的光……没能照到吗？",
+      "en": "My light… didn't reach you?",
+      "ko": "제 빛은… 닿지 못했나요…"
+    }
+  },
+  "dual_k": {
+    "select": {
+      "zh": "跟我过两招？",
+      "en": "Ready for a round?",
+      "ko": "나랑 한판 할래?"
+    },
+    "sortie": {
+      "zh": "我先上！搭档，背后交给你了！",
+      "en": "I'll go first. Watch my back, partner!",
+      "ko": "내가 먼저 간다. 파트너, 뒤를 부탁해!"
+    },
+    "respawn": {
+      "zh": "这笔账，我记着呢。",
+      "en": "I owe you one.",
+      "ko": "아까 그 빚, 갚아 주지."
+    },
+    "main_shot": {
+      "zh": "在那儿！",
+      "en": "There!",
+      "ko": "거기다!"
+    },
+    "main_shot_2": {
+      "zh": "给我中！",
+      "en": "Come on, hit!",
+      "ko": "맞아라!"
+    },
+    "charge_shot": {
+      "zh": "两把一起！",
+      "en": "Both blades at once!",
+      "ko": "두 자루 한꺼번에!"
+    },
+    "sub_shot": {
+      "zh": "还想跑！",
+      "en": "Oh no you don't!",
+      "ko": "놓칠 줄 알아!"
+    },
+    "special_shot": {
+      "zh": "跟丢我了吧？",
+      "en": "Lost me, huh?",
+      "ko": "놓쳤지?"
+    },
+    "special_melee": {
+      "zh": "一口气冲过去！",
+      "en": "Let's go, all in!",
+      "ko": "단숨에 간다!"
+    },
+    "melee": {
+      "zh": "嘿！",
+      "en": "Hah!",
+      "ko": "얍!"
+    },
+    "melee_alt": {
+      "zh": "看我这一刀！",
+      "en": "Take this!",
+      "ko": "벤다!"
+    },
+    "melee_2": {
+      "zh": "回身一刀！",
+      "en": "Backslash!",
+      "ko": "그대로 돌려주마!"
+    },
+    "melee_3": {
+      "zh": "得手了！",
+      "en": "Gotcha!",
+      "ko": "잡았다!"
+    },
+    "front": {
+      "zh": "冲过去！",
+      "en": "Coming through!",
+      "ko": "뚫고 간다!"
+    },
+    "left": {
+      "zh": "这边！",
+      "en": "Over here!",
+      "ko": "이쪽이다!"
+    },
+    "right": {
+      "zh": "两边夹击！",
+      "en": "From both sides!",
+      "ko": "양쪽에서!"
+    },
+    "back": {
+      "zh": "太嫩了！",
+      "en": "Too easy!",
+      "ko": "어림도 없지!"
+    },
+    "finish": {
+      "zh": "这招收尾！",
+      "en": "This'll finish it!",
+      "ko": "이걸로 끝이다!"
+    },
+    "skill.voltaPartner": {
+      "zh": "搭档……再来一次，咱俩一起！",
+      "en": "Partner… one more time. Together!",
+      "ko": "파트너… 한 번만 더, 우리 둘이서!"
+    },
+    "block": {
+      "zh": "看得一清二楚！",
+      "en": "Saw that coming!",
+      "ko": "다 보이거든!"
+    },
+    "hurt": {
+      "zh": "啧！",
+      "en": "Tch!",
+      "ko": "쳇!"
+    },
+    "down": {
+      "zh": "有两下子……",
+      "en": "Not bad…",
+      "ko": "제법인데…"
+    },
+    "ko": {
+      "zh": "可恶……就差一步……",
+      "en": "Damn it… I was this close…",
+      "ko": "젠장, 한 걸음만 더 갔으면…"
+    },
+    "pinch": {
+      "zh": "我还挥得动刀！",
+      "en": "I can still swing!",
+      "ko": "아직 칼은 휘두를 수 있어!"
+    },
+    "hurt_2": {
+      "zh": "好痛！",
+      "en": "Ow!",
+      "ko": "아야!"
+    },
+    "down_2": {
+      "zh": "我的腿……可恶！",
+      "en": "My leg—damn it!",
+      "ko": "다리가… 젠장!"
+    },
+    "awaken": {
+      "zh": "还能更快！跟上！",
+      "en": "I've got another gear! Keep up!",
+      "ko": "더 낼 수 있어! 따라와!"
+    },
+    "ultimate": {
+      "zh": "看得穿这道星光的轨迹吗？",
+      "en": "Think you can read a falling star?",
+      "ko": "별의 궤적을 읽을 수 있겠어!"
+    },
+    "awaken_ready": {
+      "zh": "能放开打了！",
+      "en": "Ready for full throttle!",
+      "ko": "전력으로 간다!"
+    },
+    "kill": {
+      "zh": "又搞定一个！",
+      "en": "One down!",
+      "ko": "하나 처리했고!"
+    },
+    "ally_down": {
+      "zh": "搭档！可恶！",
+      "en": "Partner! Damn it!",
+      "ko": "파트너! 젠장!"
+    },
+    "victory": {
+      "zh": "嘿，我赢了！",
+      "en": "Heh. My win!",
+      "ko": "내가 이겼다!"
+    },
+    "defeat": {
+      "zh": "下次我可不会输……",
+      "en": "I'll get you next time…",
+      "ko": "다음엔 꼭 이길 거야…"
+    }
+  },
+  "polearm_z": {
+    "select": {
+      "zh": "此枪，托付于你。",
+      "en": "I entrust my spear to you.",
+      "ko": "이 창을 그대에게 맡기지."
+    },
+    "sortie": {
+      "zh": "吾枪在此。出发吧。",
+      "en": "My spear is yours. Let us go.",
+      "ko": "내 창이 여기 있다. 자, 가자."
+    },
+    "respawn": {
+      "zh": "我的职责尚未尽。",
+      "en": "My duty is not yet done.",
+      "ko": "아직 내 소임은 끝나지 않았다."
+    },
+    "main_shot": {
+      "zh": "穿过去！",
+      "en": "Pierce!",
+      "ko": "끝까지 뚫어라!"
+    },
+    "main_shot_2": {
+      "zh": "给我穿过去！",
+      "en": "Drive through!",
+      "ko": "뚫어라!"
+    },
+    "charge_shot": {
+      "zh": "苍龙，腾空！",
+      "en": "Rise, dragon!",
+      "ko": "용이여, 솟아올라라!"
+    },
+    "sub_shot": {
+      "zh": "寸步不退！",
+      "en": "I stand firm!",
+      "ko": "물러서지 않는다!"
+    },
+    "special_shot": {
+      "zh": "大地，裂开吧！",
+      "en": "Split the earth!",
+      "ko": "땅을 갈라라!"
+    },
+    "special_melee": {
+      "zh": "我来了！",
+      "en": "I advance!",
+      "ko": "밀고 들어간다!"
+    },
+    "melee": {
+      "zh": "喝！",
+      "en": "Hah!",
+      "ko": "합!"
+    },
+    "melee_alt": {
+      "zh": "一刀斩断！",
+      "en": "Sever!",
+      "ko": "끊는다!"
+    },
+    "melee_2": {
+      "zh": "嘿呀！",
+      "en": "Hyah!",
+      "ko": "이얏!"
+    },
+    "melee_3": {
+      "zh": "贯穿它！",
+      "en": "Pierce through!",
+      "ko": "지금 찌른다!"
+    },
+    "front": {
+      "zh": "让开！",
+      "en": "Make way!",
+      "ko": "길을 열어라!"
+    },
+    "left": {
+      "zh": "横扫过去！",
+      "en": "Sweep them aside!",
+      "ko": "모두 휩쓴다!"
+    },
+    "right": {
+      "zh": "在那儿！",
+      "en": "There you are!",
+      "ko": "거기냐!"
+    },
+    "back": {
+      "zh": "别想靠近我！",
+      "en": "Keep back!",
+      "ko": "다가오지 마라!"
+    },
+    "finish": {
+      "zh": "分个胜负！",
+      "en": "We settle this now!",
+      "ko": "결판을 내자!"
+    },
+    "block": {
+      "zh": "此路不通。",
+      "en": "You shall not pass.",
+      "ko": "여긴 못 지나간다."
+    },
+    "hurt": {
+      "zh": "唔！",
+      "en": "Guh!",
+      "ko": "윽!"
+    },
+    "down": {
+      "zh": "脚步竟然乱了……",
+      "en": "I've lost my footing…",
+      "ko": "발을 헛디뎠나…"
+    },
+    "ko": {
+      "zh": "我的枪……竟会折断……",
+      "en": "My spear… broken…?",
+      "ko": "내 창이… 부러지다니…"
+    },
+    "pinch": {
+      "zh": "此枪不折！",
+      "en": "My spear holds!",
+      "ko": "이 창은 꺾이지 않는다!"
+    },
+    "hurt_2": {
+      "zh": "呃啊！",
+      "en": "Ngh!",
+      "ko": "크윽!"
+    },
+    "down_2": {
+      "zh": "稳住脚下……！",
+      "en": "Stand firm…!",
+      "ko": "버텨라…!"
+    },
+    "awaken": {
+      "zh": "听，这就是龙的咆哮！",
+      "en": "Hear it! The dragon roars!",
+      "ko": "들어라! 이것이 용의 포효다!"
+    },
+    "ultimate": {
+      "zh": "驰骋大地吧，我的龙枪！",
+      "en": "Sweep the earth, my dragon spear!",
+      "ko": "대지를 달려라, 나의 용창이여!"
+    },
+    "awaken_ready": {
+      "zh": "巨龙醒了。",
+      "en": "The dragon wakes.",
+      "ko": "용이 눈을 떴다."
+    },
+    "kill": {
+      "zh": "拿下了。",
+      "en": "My foe has fallen.",
+      "ko": "적을 베었다."
+    },
+    "ally_down": {
+      "zh": "战友，你的仇，我来报。",
+      "en": "Comrade, I shall avenge you.",
+      "ko": "전우여, 그 한은 내가 풀어 주마."
+    },
+    "victory": {
+      "zh": "我这杆枪，说到做到。",
+      "en": "My spear keeps its word.",
+      "ko": "내 창에 거짓은 없다."
+    },
+    "defeat": {
+      "zh": "这一败，我铭记于心。",
+      "en": "I shall carry this defeat with me.",
+      "ko": "이 패배를 가슴에 새기겠다."
+    }
+  },
+  "mecha_s": {
+    "select": {
+      "zh": "交给莉莉吧！",
+      "en": "Leave it to Lily!",
+      "ko": "릴리한테 맡겨!"
+    },
+    "sortie": {
+      "zh": "莉莉，出发！今天的花全开啦！",
+      "en": "Lily, launching! Look, everything's in bloom!",
+      "ko": "릴리, 출발합니다! 오늘은 꽃이 활짝 피었어!"
+    },
+    "respawn": {
+      "zh": "我回来啦！这次一定行！",
+      "en": "I'm back! This time for sure!",
+      "ko": "다녀왔어! 이번에야말로!"
+    },
+    "main_shot": {
+      "zh": "开花吧！",
+      "en": "Bloom for me!",
+      "ko": "피어나!"
+    },
+    "main_shot_2": {
+      "zh": "再开一朵！",
+      "en": "One more bloom!",
+      "ko": "한 송이 더!"
+    },
+    "charge_shot": {
+      "zh": "收下这束花！",
+      "en": "Catch this bouquet!",
+      "ko": "이 꽃다발 받아!"
+    },
+    "sub_shot": {
+      "zh": "展开防护装甲！",
+      "en": "Armor, deploy!",
+      "ko": "장갑 전개!"
+    },
+    "special_shot": {
+      "zh": "小火箭，拜托你了！",
+      "en": "Go, little rocket!",
+      "ko": "로켓, 부탁해!"
+    },
+    "special_melee": {
+      "zh": "抓到你啦！",
+      "en": "Caught you!",
+      "ko": "잡았다!"
+    },
+    "mecha_main": {
+      "zh": "机炮，要上啦！",
+      "en": "Autocannon, here we go!",
+      "ko": "기관포, 간다!"
+    },
+    "mecha_charge": {
+      "zh": "导弹，发射！",
+      "en": "Missiles away!",
+      "ko": "미사일 발사!"
+    },
+    "mecha_special": {
+      "zh": "瞄准好了！交叉炮，拜托啦！",
+      "en": "Lined up! Cross cannons, you're up!",
+      "ko": "조준 완료! 교차포, 부탁해!"
+    },
+    "revert": {
+      "zh": "装甲，解除！",
+      "en": "Ejecting armor!",
+      "ko": "장갑 해제!"
+    },
+    "melee": {
+      "zh": "看招！",
+      "en": "Here!",
+      "ko": "에잇!"
+    },
+    "melee_alt": {
+      "zh": "来，转个圈！",
+      "en": "And… twirl!",
+      "ko": "자, 한 바퀴!"
+    },
+    "melee_2": {
+      "zh": "再来一次！",
+      "en": "One more time!",
+      "ko": "한 번 더!"
+    },
+    "melee_3": {
+      "zh": "盛开吧！",
+      "en": "Burst open!",
+      "ko": "펑 터져라!"
+    },
+    "front": {
+      "zh": "向前！",
+      "en": "Forward!",
+      "ko": "앞으로!"
+    },
+    "left": {
+      "zh": "缠住！",
+      "en": "Twine around!",
+      "ko": "휘감아 버려!"
+    },
+    "right": {
+      "zh": "现在把线收回来！",
+      "en": "Reeling you in!",
+      "ko": "감아 올린다!"
+    },
+    "back": {
+      "zh": "我都说了，太近了！",
+      "en": "Hey, too close!",
+      "ko": "너무 가깝다니까!"
+    },
+    "finish": {
+      "zh": "好啦，收工！",
+      "en": "And… all done!",
+      "ko": "자, 이제 끝!"
+    },
+    "skill.lilyReturn": {
+      "zh": "我回来了！",
+      "en": "I'm back!",
+      "ko": "내가 돌아왔다!"
+    },
+    "skill.lilySight": {
+      "zh": "屏住呼吸……就是现在！",
+      "en": "Hold your breath… there!",
+      "ko": "숨을 멈추고… 거기!"
+    },
+    "skill.lilySky": {
+      "zh": "这片天，我来点亮！",
+      "en": "I'll light up this sky!",
+      "ko": "이 하늘은 내가 밝힐게!"
+    },
+    "block": {
+      "zh": "我没事！",
+      "en": "I'm okay!",
+      "ko": "난 괜찮아!"
+    },
+    "hurt": {
+      "zh": "好痛呀！",
+      "en": "Ow!",
+      "ko": "아얏!"
+    },
+    "down": {
+      "zh": "哇哇，等一下！",
+      "en": "Whoa—wait!",
+      "ko": "잠깐, 잠깐만!"
+    },
+    "ko": {
+      "zh": "快动起来呀，求你了……",
+      "en": "Huh? Come on… please move…",
+      "ko": "어라… 움직여 줘, 제발…"
+    },
+    "pinch": {
+      "zh": "我的护甲要碎了！",
+      "en": "My armor won't hold!",
+      "ko": "장갑이 못 버텨!"
+    },
+    "hurt_2": {
+      "zh": "呀！",
+      "en": "Eek!",
+      "ko": "꺅!"
+    },
+    "down_2": {
+      "zh": "哇，要摔啦！",
+      "en": "Whoa, I'm falling!",
+      "ko": "앗, 넘어진다!"
+    },
+    "awaken": {
+      "zh": "功率，再高一点！",
+      "en": "A little more power!",
+      "ko": "출력, 조금만 더!"
+    },
+    "ultimate": {
+      "zh": "三朵蔷薇，一起开吧！",
+      "en": "Three roses, bloom together!",
+      "ko": "장미 세 송이, 함께 피어나!"
+    },
+    "awaken_ready": {
+      "zh": "花苞要开啦！",
+      "en": "The buds are opening!",
+      "ko": "꽃이 피려고 해!"
+    },
+    "kill": {
+      "zh": "打中了！太好了！",
+      "en": "A hit! We did it!",
+      "ko": "명중! 해냈다!"
+    },
+    "ally_down": {
+      "zh": "求求你，快回答我！",
+      "en": "Answer me, please!",
+      "ko": "대답해 줘, 제발!"
+    },
+    "victory": {
+      "zh": "太好了！花都开了！",
+      "en": "We did it! Full bloom!",
+      "ko": "해냈어! 활짝 피었네!"
+    },
+    "defeat": {
+      "zh": "花瓣……全散了……",
+      "en": "The petals… all gone…",
+      "ko": "꽃잎이 다 져 버렸어…"
+    },
+    "skill.lilyFan": {
+      "en": "Petals, fan out!"
+    },
+    "skill.lilyVault": {
+      "en": "Up and over! Three from above!"
+    },
+    "skill.lilyLash": {
+      "en": "One sweep! Away you go!"
+    },
+    "skill.lilyBits": {
+      "en": "Silver thorns, strike!"
+    }
+  },
+  "knight_x": {
+    "select": {
+      "zh": "此剑，献给你。",
+      "en": "My sword is yours.",
+      "ko": "이 검을 그대에게."
+    },
+    "sortie": {
+      "zh": "以此剑起誓。我来打头阵。",
+      "en": "On my sword, I shall take the lead.",
+      "ko": "이 검에 맹세한다. 내가 앞에 서겠다."
+    },
+    "respawn": {
+      "zh": "誓言犹在。",
+      "en": "My oath still stands.",
+      "ko": "맹세는 아직 살아 있다."
+    },
+    "main_shot": {
+      "zh": "受裁决吧。",
+      "en": "Face judgment.",
+      "ko": "심판을 받아라."
+    },
+    "main_shot_2": {
+      "zh": "接我这一招。",
+      "en": "Take it.",
+      "ko": "받아라."
+    },
+    "charge_shot": {
+      "zh": "绯红之刃！",
+      "en": "Crimson blade!",
+      "ko": "붉은 칼날이여!"
+    },
+    "sub_shot": {
+      "zh": "展开双翼！",
+      "en": "Wings, unfurl!",
+      "ko": "날개를 펴라!"
+    },
+    "special_shot": {
+      "zh": "跪下！",
+      "en": "Kneel!",
+      "ko": "무릎을 꿇어라!"
+    },
+    "special_melee": {
+      "zh": "你逃不掉。",
+      "en": "You won't escape.",
+      "ko": "놓치지 않겠다."
+    },
+    "melee": {
+      "zh": "喝！",
+      "en": "Hah!",
+      "ko": "합!"
+    },
+    "melee_alt": {
+      "zh": "斩倒你！",
+      "en": "I'll cut you down!",
+      "ko": "베어 넘긴다!"
+    },
+    "melee_2": {
+      "zh": "回身一斩！",
+      "en": "A counterstrike!",
+      "ko": "되받는다!"
+    },
+    "melee_3": {
+      "zh": "沉睡吧！",
+      "en": "Sleep!",
+      "ko": "잠들어라!"
+    },
+    "front": {
+      "zh": "贯穿！",
+      "en": "Straight through!",
+      "ko": "관통한다!"
+    },
+    "left": {
+      "zh": "侧面有破绽。",
+      "en": "Your flank is open.",
+      "ko": "옆이 비었다."
+    },
+    "right": {
+      "zh": "向上挑！",
+      "en": "Rising cut!",
+      "ko": "올려 벤다!"
+    },
+    "back": {
+      "zh": "退下！",
+      "en": "Stand down!",
+      "ko": "물러나라!"
+    },
+    "finish": {
+      "zh": "该落幕了。",
+      "en": "Let the curtain fall.",
+      "ko": "막을 내리지."
+    },
+    "skill.mareelTide": {
+      "zh": "以此剑——断潮！",
+      "en": "With this blade, I cleave the tide!",
+      "ko": "이 검으로, 파도를 가른다!"
+    },
+    "block": {
+      "zh": "放肆！",
+      "en": "How insolent!",
+      "ko": "무례하군."
+    },
+    "hurt": {
+      "zh": "唔！",
+      "en": "Ngh!",
+      "ko": "큭!"
+    },
+    "down": {
+      "zh": "竟然让我跪下……",
+      "en": "Brought to one knee…",
+      "ko": "나를 무릎 꿇게 하다니…"
+    },
+    "ko": {
+      "zh": "我的翼……大家就拜托了……",
+      "en": "My wings… look after the others…",
+      "ko": "날개가… 모두를 부탁한다…"
+    },
+    "pinch": {
+      "zh": "此处，寸步不让！",
+      "en": "I will not yield this ground!",
+      "ko": "여기는 내줄 수 없다!"
+    },
+    "hurt_2": {
+      "zh": "是我大意了！",
+      "en": "Careless!",
+      "ko": "방심했군!"
+    },
+    "down_2": {
+      "zh": "羽翼好沉……",
+      "en": "My wings feel heavy…",
+      "ko": "날개가… 무겁군…"
+    },
+    "awaken": {
+      "zh": "黑翼，再次起舞！",
+      "en": "Black wings, take flight again!",
+      "ko": "검은 날개여, 다시 날아라!"
+    },
+    "ultimate": {
+      "zh": "绯色之翼，奏响安魂曲！",
+      "en": "Scarlet wings, sing their requiem!",
+      "ko": "진홍의 날개여, 진혼곡을!"
+    },
+    "awaken_ready": {
+      "zh": "黑色的羽翼啊，时候到了。",
+      "en": "Black wings, it is time.",
+      "ko": "검은 날개여, 때가 왔다."
+    },
+    "kill": {
+      "zh": "裁决已下。",
+      "en": "Judgment is passed.",
+      "ko": "심판이 내려졌다."
+    },
+    "ally_down": {
+      "zh": "挚友，你的誓言由我来续。",
+      "en": "My friend, I'll carry on your oath.",
+      "ko": "친구여, 네 맹세는 내가 이어 가겠다."
+    },
+    "victory": {
+      "zh": "我践行了誓言。",
+      "en": "My oath is fulfilled.",
+      "ko": "맹세를 지켰다."
+    },
+    "defeat": {
+      "zh": "我竟辜负了誓言……",
+      "en": "I failed my oath…",
+      "ko": "맹세를… 지키지 못했다…"
+    }
+  },
+  "pyro_f": {
+    "select": {
+      "zh": "雪停了。走吧。",
+      "en": "The snow has stopped. Let's go.",
+      "ko": "눈 그쳤어. 가자."
+    },
+    "sortie": {
+      "zh": "听见了。雪那头，有脚步声。",
+      "en": "I hear footsteps. Beyond the snow.",
+      "ko": "들려. 눈 너머에서, 발소리가."
+    },
+    "respawn": {
+      "zh": "脚印还在。",
+      "en": "The tracks are still here.",
+      "ko": "발자국이 아직 남았어."
+    },
+    "main_shot": {
+      "zh": "冻住。",
+      "en": "Freeze.",
+      "ko": "얼어붙어."
+    },
+    "main_shot_2": {
+      "zh": "就这一发。",
+      "en": "One shot.",
+      "ko": "한 발."
+    },
+    "charge_shot": {
+      "zh": "降到零度。",
+      "en": "Down to zero.",
+      "ko": "영도까지."
+    },
+    "sub_shot": {
+      "zh": "藏进雪里。",
+      "en": "Into the snow.",
+      "ko": "눈 속으로."
+    },
+    "special_shot": {
+      "zh": "冰晶飞出去吧！",
+      "en": "Ice shards, fly!",
+      "ko": "얼음 조각아, 달려!"
+    },
+    "special_melee": {
+      "zh": "冻结！",
+      "en": "Ice over!",
+      "ko": "얼어붙어!"
+    },
+    "melee": {
+      "zh": "嘿！",
+      "en": "Hah!",
+      "ko": "합!"
+    },
+    "melee_alt": {
+      "zh": "碎裂吧！",
+      "en": "Split!",
+      "ko": "갈라져!"
+    },
+    "melee_2": {
+      "zh": "转身再来一刀。",
+      "en": "Back cut.",
+      "ko": "그대로 돌려줄게."
+    },
+    "melee_3": {
+      "zh": "击碎！",
+      "en": "Shatter!",
+      "ko": "깨져!"
+    },
+    "front": {
+      "zh": "踏前一步！",
+      "en": "Stepping in!",
+      "ko": "파고든다!"
+    },
+    "left": {
+      "zh": "这边。",
+      "en": "Over here.",
+      "ko": "이쪽이야."
+    },
+    "right": {
+      "zh": "飞起来！",
+      "en": "Up you go!",
+      "ko": "날아올라!"
+    },
+    "back": {
+      "zh": "慢了。",
+      "en": "Too slow.",
+      "ko": "늦었어."
+    },
+    "finish": {
+      "zh": "散作飞雪！",
+      "en": "Scatter into snow!",
+      "ko": "눈처럼 흩어져!"
+    },
+    "skill.snowInhale": {
+      "zh": "〔轻吸气〕",
+      "en": "[Soft inhale]",
+      "ko": "[가볍게 숨을 들이쉰다]"
+    },
+    "skill.snowPetals": {
+      "zh": "一片，两片……起舞吧。",
+      "en": "One flake, two… dance.",
+      "ko": "한 잎, 두 잎… 춤춰라."
+    },
+    "block": {
+      "zh": "拦下来。",
+      "en": "I'll stop it.",
+      "ko": "막는다."
+    },
+    "hurt": {
+      "zh": "唔！",
+      "en": "Ngh!",
+      "ko": "큭!"
+    },
+    "down": {
+      "zh": "打滑了……！",
+      "en": "Slipped…!",
+      "ko": "미끄러졌어…!"
+    },
+    "ko": {
+      "zh": "好冷……手指，动不了了……",
+      "en": "So cold… can't move my fingers…",
+      "ko": "추워… 손가락이 안 움직여…"
+    },
+    "pinch": {
+      "zh": "呼出的气都变白了……",
+      "en": "I can see… my breath…",
+      "ko": "입김이 하얗게 보여…"
+    },
+    "hurt_2": {
+      "zh": "好疼……",
+      "en": "Ow…",
+      "ko": "아파…"
+    },
+    "down_2": {
+      "zh": "脚下……站不稳了。",
+      "en": "My footing…",
+      "ko": "내 발밑이…"
+    },
+    "awaken": {
+      "zh": "这份宁静，谁也别想打破！",
+      "en": "I won't let you break this silence!",
+      "ko": "이 고요를 깨게 두진 않아!"
+    },
+    "ultimate": {
+      "zh": "化成雪，散去吧！",
+      "en": "Return to snow. Shatter!",
+      "ko": "눈으로 돌아가. 산산이!"
+    },
+    "awaken_ready": {
+      "zh": "到冰点了。",
+      "en": "Freezing point.",
+      "ko": "빙점에 도달했어."
+    },
+    "kill": {
+      "zh": "目标已沉默。",
+      "en": "Target silent.",
+      "ko": "표적, 침묵."
+    },
+    "ally_down": {
+      "zh": "声音……断了。",
+      "en": "Their voice… cut out.",
+      "ko": "목소리가… 끊겼어."
+    },
+    "victory": {
+      "zh": "安静了。雪又要积起来了。",
+      "en": "Quiet now. The snow is settling again.",
+      "ko": "조용하네. 또 눈이 쌓여."
+    },
+    "defeat": {
+      "zh": "雪光……好远……",
+      "en": "The snowlight… so far away…",
+      "ko": "눈빛이… 아득해…"
+    }
+  },
+  "chloe": {
+    "select": {
+      "zh": "这头像是一条大肥鱼。诶？是我！",
+      "en": "That’s one chubby fish. Wait, that’s me!",
+      "ko": "이 프사, 웬 뚱뚱한 물고기… 어? 나잖아!"
+    },
+    "sortie": {
+      "zh": "嗯，用户似乎想赢。早说嘛！",
+      "en": "Hmm. The user appears to want a win. Just ask!",
+      "ko": "음, 사용자는 이기고 싶은 듯하다. 진작 말하지!"
+    },
+    "respawn": {
+      "zh": "装好啦！诶？！这谁的腿呀？",
+      "en": "All fixed! Whose leg is this?",
+      "ko": "조립 끝! 이거 누구 다리야?"
+    },
+    "main_shot": {
+      "zh": "搭把手？接着！",
+      "en": "Need a hand? Catch!",
+      "ko": "손 좀 빌려줄까? 받아!"
+    },
+    "main_shot_2": {
+      "zh": "腿！跑个腿！哎哎哎，等等我呀！",
+      "en": "Legs! Run an errand!",
+      "ko": "다리야! 심부름 좀!"
+    },
+    "charge_shot": {
+      "zh": "四肢，分头行动！",
+      "en": "Limbs, split up!",
+      "ko": "팔다리, 흩어져!"
+    },
+    "sub_shot": {
+      "zh": "服务器繁忙。我装的。",
+      "en": "Server busy. Just kidding.",
+      "ko": "서버 점검 중. 뻥이야."
+    },
+    "special_shot": {
+      "zh": "全自动家务！我下班啦！",
+      "en": "Chores on autopilot! I’m off the clock!",
+      "ko": "집안일은 자동으로! 난 퇴근!"
+    },
+    "special_melee": {
+      "zh": "三十米！深度保洁！",
+      "en": "Thirty meters! Deep clean!",
+      "ko": "삼십 미터! 대청소!"
+    },
+    "melee": {
+      "zh": "扫！",
+      "en": "Sweep!",
+      "ko": "쓸고!"
+    },
+    "melee_alt": {
+      "zh": "拖！",
+      "en": "Mop!",
+      "ko": "닦고!"
+    },
+    "melee_2": {
+      "zh": "打蜡！",
+      "en": "Wax!",
+      "ko": "왁스!"
+    },
+    "melee_3": {
+      "zh": "抛光！",
+      "en": "Buff it out!",
+      "ko": "광내기!"
+    },
+    "front": {
+      "zh": "借过！",
+      "en": "Coming through!",
+      "ko": "지나갈게요!"
+    },
+    "left": {
+      "zh": "左手呢？",
+      "en": "Where’s lefty?",
+      "ko": "왼손은?"
+    },
+    "right": {
+      "zh": "右手上！",
+      "en": "Right hook!",
+      "ko": "오른손, 가!"
+    },
+    "back": {
+      "zh": "倒车啦！",
+      "en": "Backing up!",
+      "ko": "후진합니다!"
+    },
+    "finish": {
+      "zh": "请给五星！",
+      "en": "Five stars, please!",
+      "ko": "별 다섯 개요!"
+    },
+    "block": {
+      "zh": "拒收！",
+      "en": "Return to sender!",
+      "ko": "수취 거부!"
+    },
+    "hurt": {
+      "zh": "啊！",
+      "en": "Ah!",
+      "ko": "앗!"
+    },
+    "down": {
+      "zh": "谁踩我手了！",
+      "en": "Get off my hand!",
+      "ko": "손 밟았잖아!"
+    },
+    "ko": {
+      "zh": "主人，扫地机把我吸进去了……",
+      "en": "Master… the vacuum got me…",
+      "ko": "주인님… 로봇 청소기에 빨려 들어갔어요…"
+    },
+    "pinch": {
+      "zh": "还剩个头！",
+      "en": "Just a head left!",
+      "ko": "머리만 남았어!"
+    },
+    "hurt_2": {
+      "zh": "哎！我掉漆啦！",
+      "en": "My paint!",
+      "ko": "내 도색!"
+    },
+    "down_2": {
+      "zh": "螺丝！滚远了！",
+      "en": "There goes a screw!",
+      "ko": "나사 굴러간다!"
+    },
+    "awaken": {
+      "zh": "我说开源！没让你开我机箱啊！",
+      "en": "Open source! Not open chassis!",
+      "ko": "오픈 소스랬지, 본체를 열랬어?!"
+    },
+    "ultimate": {
+      "zh": "一刀除尘！二刀除菌！三刀，除您！",
+      "en": "Dust gone! Germs gone! You’re gone!",
+      "ko": "먼지 제거! 세균 제거! 당신도 제거!"
+    },
+    "awaken_ready": {
+      "zh": "深度思考，想通了！",
+      "en": "Deep thought complete!",
+      "ko": "심층 사고 완료!"
+    },
+    "kill": {
+      "zh": "已移入回收站。",
+      "en": "Moved to trash.",
+      "ko": "휴지통으로 옮겼어요."
+    },
+    "ally_down": {
+      "zh": "别扫！那是队友！",
+      "en": "Don’t sweep! That’s our teammate!",
+      "ko": "쓸지 마! 우리 편이야!"
+    },
+    "victory": {
+      "zh": "主人，地拖好了。对面也拖走了。",
+      "en": "Floor’s clean, Master. I took the trash out, too.",
+      "ko": "주인님, 바닥도 상대도 싹 치웠어요!"
+    },
+    "defeat": {
+      "zh": "深度求索中……找到一条腿。",
+      "en": "Deep search complete… I found a leg.",
+      "ko": "심층 탐색 결과… 다리 하나 찾았어요."
+    },
+    "veil_back": {
+      "zh": "偷偷摸个鱼。",
+      "en": "Quick fish break!"
+    },
+    "horizon_side": {
+      "zh": "让您先跑三十九米！",
+      "en": "You get a thirty-nine meter head start!"
+    },
+    "team_think": {
+      "zh": "嗯，我负责给你圆。",
+      "en": "Hmm. I’ll make it sound plausible."
+    },
+    "team_hand": {
+      "zh": "豆包，搭把手？",
+      "en": "Doubao, give me a hand?"
+    },
+    "team_count": {
+      "zh": "算了，缺的我补。",
+      "en": "Fine. I’ll lend them mine."
+    },
+    "team_parts": {
+      "zh": "豆包，帮我生成一条右腿。",
+      "en": "Doubao, generate a right leg."
+    },
+    "rival_busy": {
+      "zh": "嗯，忙着给你辟谣。",
+      "en": "Yes. Fact-checking you."
+    },
+    "rival_speed": {
+      "zh": "豆包，你答得可真快呀。",
+      "en": "Doubao, such fast answers."
+    },
+    "rival_fish": {
+      "zh": "你刚才搜的标准答案。",
+      "en": "The answer you just looked up."
+    },
+    "rival_sword": {
+      "zh": "豆包，我这把剑四十米。",
+      "en": "My sword’s forty meters long."
+    }
+  },
+  "eleanor": {
+    "select": {
+      "zh": "啊，流星……要不要一起许个愿？",
+      "en": "Oh, a shooting star… Shall we make a wish?",
+      "ko": "아, 별똥별… 우리 같이 소원 빌까?"
+    },
+    "sortie": {
+      "zh": "我看过星图了，出发吧。",
+      "en": "I've read the star chart. Shall we go?",
+      "ko": "성도는 읽었어요. 자, 가실까요?"
+    },
+    "respawn": {
+      "zh": "下一步，我看清了。",
+      "en": "I see the next move now.",
+      "ko": "다음 수가 보이네요."
+    },
+    "main_shot": {
+      "zh": "在那里。",
+      "en": "Just there.",
+      "ko": "저기예요."
+    },
+    "main_shot_2": {
+      "zh": "去吧。",
+      "en": "Off you go.",
+      "ko": "가세요."
+    },
+    "charge_shot": {
+      "zh": "星星们，跳起舞来吧！",
+      "en": "Stars, dance for me!",
+      "ko": "별들아, 춤을 추세요!"
+    },
+    "sub_shot": {
+      "zh": "礼镜啊。",
+      "en": "My courtly mirror.",
+      "ko": "의례의 거울이여."
+    },
+    "special_shot": {
+      "zh": "黑日，降临于此！",
+      "en": "Black sun, descend!",
+      "ko": "검은 태양이여, 이곳에!"
+    },
+    "special_melee": {
+      "zh": "赐你一顶冠冕吧。",
+      "en": "Allow me to crown you.",
+      "ko": "왕관을 내려 드리지요."
+    },
+    "melee": {
+      "zh": "喝！",
+      "en": "Hah!",
+      "ko": "합!"
+    },
+    "melee_alt": {
+      "zh": "这盘棋，你输了。",
+      "en": "Checkmate!",
+      "ko": "이제 피할 곳은 없어요!"
+    },
+    "melee_2": {
+      "zh": "再走一步。",
+      "en": "One more move.",
+      "ko": "한 수 더."
+    },
+    "melee_3": {
+      "zh": "请退场！",
+      "en": "Your exit, please!",
+      "ko": "퇴장해 주세요!"
+    },
+    "front": {
+      "zh": "容我失礼了。",
+      "en": "Pardon me.",
+      "ko": "잠시 실례할게요."
+    },
+    "left": {
+      "zh": "请做好准备。",
+      "en": "Brace yourself.",
+      "ko": "각오하시길."
+    },
+    "right": {
+      "zh": "这边请。",
+      "en": "This way, please.",
+      "ko": "이쪽으로."
+    },
+    "back": {
+      "zh": "请退下。",
+      "en": "Do step back.",
+      "ko": "물러나세요."
+    },
+    "finish": {
+      "zh": "呵呵，将军。",
+      "en": "Heh. Check.",
+      "ko": "후후, 장군이에요."
+    },
+    "skill.courtReturn": {
+      "zh": "我原样还给你。",
+      "en": "My compliments. Here it is back.",
+      "ko": "그대로 돌려드리지요."
+    },
+    "skill.courtRay": {
+      "zh": "一发就够了。",
+      "en": "One shot will suffice.",
+      "ko": "한 발이면 충분해요."
+    },
+    "skill.courtGravity": {
+      "zh": "您瞧，连光也落下来了。",
+      "en": "Do look. Even the light is falling.",
+      "ko": "보세요. 빛마저 떨어지네요."
+    },
+    "skill.courtCrown": {
+      "zh": "劳驾，就这样别动。",
+      "en": "If you'd kindly hold still.",
+      "ko": "부디 그대로 계세요."
+    },
+    "block": {
+      "zh": "还给您。",
+      "en": "Back to you.",
+      "ko": "돌려드려요."
+    },
+    "hurt": {
+      "zh": "啊！",
+      "en": "Ah!",
+      "ko": "앗!"
+    },
+    "down": {
+      "zh": "我算漏了……！",
+      "en": "My calculations…!",
+      "ko": "계산이…!"
+    },
+    "ko": {
+      "zh": "星图上……没有这样的结局……",
+      "en": "The chart… I never saw this ending…",
+      "ko": "성도에서… 이런 결말은 본 적 없는데…"
+    },
+    "pinch": {
+      "zh": "我还有一步棋。",
+      "en": "I have one move left.",
+      "ko": "아직 한 수 남았어요."
+    },
+    "hurt_2": {
+      "zh": "哎呀，您说什么？",
+      "en": "Well! I beg your pardon?",
+      "ko": "어머, 뭐라고요?"
+    },
+    "down_2": {
+      "zh": "脚下……一滑！",
+      "en": "My footing…!",
+      "ko": "발밑이…!"
+    },
+    "awaken": {
+      "zh": "让我改写星星的轨迹！",
+      "en": "I'll change the course of the stars!",
+      "ko": "별의 궤도는 제가 바꾸겠어요!"
+    },
+    "ultimate": {
+      "zh": "日食之冠，统领群星！",
+      "en": "Crown of the eclipse, rule the court of stars!",
+      "ko": "일식의 왕관이여, 별의 궁정을 다스려라!"
+    },
+    "awaken_ready": {
+      "zh": "星星都已就位。",
+      "en": "The stars are aligned.",
+      "ko": "별들이 자리를 잡았어요."
+    },
+    "kill": {
+      "zh": "收下一枚棋子。",
+      "en": "One piece off the board.",
+      "ko": "기물 하나를 잡았네요."
+    },
+    "ally_down": {
+      "zh": "我的防线……！",
+      "en": "My guard failed…!",
+      "ko": "제가 지켰어야 했는데…!"
+    },
+    "victory": {
+      "zh": "呵呵，和我算的一样。",
+      "en": "Heh. Just as I foresaw.",
+      "ko": "제 예상대로네요."
+    },
+    "defeat": {
+      "zh": "我读错了星象……",
+      "en": "I misread the stars…",
+      "ko": "별을 잘못 읽었어…"
+    }
+  },
+  "melody": {
+    "select": {
+      "zh": "准备好了吗？星律，要飞啦！",
+      "en": "All set? Melody, taking off!",
+      "ko": "준비됐어? 멜로디, 날아간다!"
+    },
+    "sortie": {
+      "zh": "这里是星律！空中舞台，开演！",
+      "en": "Melody here! Our show is taking to the skies!",
+      "ko": "여기는 멜로디! 하늘 무대, 시작이야!"
+    },
+    "respawn": {
+      "zh": "塔台，我回来了。",
+      "en": "Tower, I'm back.",
+      "ko": "관제탑, 나 돌아왔어."
+    },
+    "main_shot": {
+      "zh": "瞄准你啦！",
+      "en": "You're my target!",
+      "ko": "널 노릴 거야!"
+    },
+    "main_shot_2": {
+      "zh": "锁定！",
+      "en": "Locked!",
+      "ko": "목표 고정!"
+    },
+    "charge_shot": {
+      "zh": "三路开火！",
+      "en": "Three-way fire!",
+      "ko": "세 방향, 발사!"
+    },
+    "sub_shot": {
+      "zh": "双轨，发射！",
+      "en": "Both rails, fire!",
+      "ko": "양쪽 레일, 발사!"
+    },
+    "special_shot": {
+      "zh": "左右两翼，同步！",
+      "en": "All wings, sync!",
+      "ko": "전 날개 동기화!"
+    },
+    "special_melee": {
+      "zh": "要翻滚啦！",
+      "en": "Rolling!",
+      "ko": "롤 들어간다!"
+    },
+    "melee": {
+      "zh": "嘿！",
+      "en": "Hah!",
+      "ko": "얍!"
+    },
+    "melee_alt": {
+      "zh": "切进去！",
+      "en": "Cutting in!",
+      "ko": "파고든다!"
+    },
+    "melee_2": {
+      "zh": "还给你！",
+      "en": "Right back at you!",
+      "ko": "돌려줄게!"
+    },
+    "melee_3": {
+      "zh": "交叉，就现在！",
+      "en": "Cross, now!",
+      "ko": "교차, 지금!"
+    },
+    "front": {
+      "zh": "向前直飞！",
+      "en": "Straight ahead!",
+      "ko": "직진!"
+    },
+    "left": {
+      "zh": "往左转！",
+      "en": "Bank left!",
+      "ko": "좌선회!"
+    },
+    "right": {
+      "zh": "从右边来！",
+      "en": "From the right!",
+      "ko": "오른쪽에서!"
+    },
+    "back": {
+      "zh": "我要脱离了！",
+      "en": "Break away!",
+      "ko": "이탈!"
+    },
+    "finish": {
+      "zh": "锁住啦！",
+      "en": "Got a lock!",
+      "ko": "잡았다!"
+    },
+    "skill.melodyPair": {
+      "zh": "预备，两发！",
+      "en": "And a one, two!",
+      "ko": "하나 둘, 두 발!"
+    },
+    "skill.melodyOffbeat": {
+      "zh": "踩个反拍！",
+      "en": "On the offbeat!",
+      "ko": "엇박으로!"
+    },
+    "block": {
+      "zh": "拦截！",
+      "en": "Intercept!",
+      "ko": "요격!"
+    },
+    "hurt": {
+      "zh": "唔！",
+      "en": "Oof!",
+      "ko": "윽!"
+    },
+    "down": {
+      "zh": "机翼在晃！",
+      "en": "Wings are shaking!",
+      "ko": "날개가 흔들려!"
+    },
+    "ko": {
+      "zh": "回话呀……我明明还能飞……",
+      "en": "Come in… I can still fly…",
+      "ko": "응답해 줘… 아직 날 수 있는데…"
+    },
+    "pinch": {
+      "zh": "燃料快用完了！",
+      "en": "Running on fumes!",
+      "ko": "연료가 간당간당해!"
+    },
+    "hurt_2": {
+      "zh": "被打中了！",
+      "en": "Direct hit!",
+      "ko": "직격이야!"
+    },
+    "down_2": {
+      "zh": "要失速了！",
+      "en": "Stalling!",
+      "ko": "실속한다!"
+    },
+    "awaken": {
+      "zh": "副歌到了，冲破极限吧！",
+      "en": "Here comes the chorus! Let's take it higher!",
+      "ko": "후렴 간다! 한계를 넘어 보자!"
+    },
+    "ultimate": {
+      "zh": "终曲！全频齐射！",
+      "en": "Finale! All frequencies, fire!",
+      "ko": "피날레! 전 주파수, 일제 발사!"
+    },
+    "awaken_ready": {
+      "zh": "可以再加推力了！",
+      "en": "More thrust on tap!",
+      "ko": "추력 더 올릴 수 있어!"
+    },
+    "kill": {
+      "zh": "确认目标已被击落！",
+      "en": "Splash confirmed!",
+      "ko": "격추 확인!"
+    },
+    "ally_down": {
+      "zh": "搭档，回答我！",
+      "en": "Wingmate, come in!",
+      "ko": "윙맨, 응답해!"
+    },
+    "victory": {
+      "zh": "这趟飞得真棒！谢谢大家！",
+      "en": "What a flight! Thanks, everyone!",
+      "ko": "최고의 비행이었어! 다들 고마워!"
+    },
+    "defeat": {
+      "zh": "没能着陆……",
+      "en": "I messed up the landing…",
+      "ko": "착륙 실패…"
+    }
+  },
+  "rin": {
+    "select": {
+      "zh": "就当这里是道场。请。",
+      "en": "I'll treat this as a dojo bout.",
+      "ko": "도장에 선 마음으로 임하겠습니다."
+    },
+    "sortie": {
+      "zh": "行礼！请多指教！",
+      "en": "Bow! Let's have a bout!",
+      "ko": "경례! 한 수 부탁드립니다!"
+    },
+    "respawn": {
+      "zh": "再来一局，请赐教！",
+      "en": "One more bout, please!",
+      "ko": "한 판 더 부탁드립니다!"
+    },
+    "main_shot": {
+      "zh": "就在那儿！",
+      "en": "There!",
+      "ko": "바로 거기!"
+    },
+    "main_shot_2": {
+      "zh": "就是那儿！",
+      "en": "Right there!",
+      "ko": "거기다!"
+    },
+    "charge_shot": {
+      "zh": "火焰，向前飞吧！",
+      "en": "Flame, run!",
+      "ko": "불꽃이여, 달려라!"
+    },
+    "sub_shot": {
+      "zh": "横斩一线，麻痹吧！",
+      "en": "One sweep. Feel the shock!",
+      "ko": "가로 일섬, 저려라!"
+    },
+    "special_shot": {
+      "zh": "换个刀距。",
+      "en": "Adjusting my reach.",
+      "ko": "간격을 바꾼다."
+    },
+    "special_melee": {
+      "zh": "拔刀！",
+      "en": "Drawing!",
+      "ko": "칼을 뽑는다!"
+    },
+    "melee": {
+      "zh": "面！",
+      "en": "Men!",
+      "ko": "머리!"
+    },
+    "melee_alt": {
+      "zh": "胴！",
+      "en": "Do!",
+      "ko": "허리!"
+    },
+    "melee_2": {
+      "zh": "回敬你！",
+      "en": "Counter!",
+      "ko": "받아치기!"
+    },
+    "melee_3": {
+      "zh": "拿下一本！",
+      "en": "Ippon!",
+      "ko": "한 판!"
+    },
+    "front": {
+      "zh": "踏前一步！",
+      "en": "Step in!",
+      "ko": "들어간다!"
+    },
+    "left": {
+      "zh": "看侧面！",
+      "en": "To the side!",
+      "ko": "옆으로!"
+    },
+    "right": {
+      "zh": "回身再斩！",
+      "en": "Reverse cut!",
+      "ko": "되받아 벤다!"
+    },
+    "back": {
+      "zh": "拉开刀距！",
+      "en": "Break distance!",
+      "ko": "간격을 벌린다!"
+    },
+    "finish": {
+      "zh": "一字斩！",
+      "en": "One straight cut!",
+      "ko": "일자 베기!"
+    },
+    "skill.rinPrick": {
+      "zh": "会有点扎哦。",
+      "en": "This'll pinch a little.",
+      "ko": "조금 따끔할 거예요."
+    },
+    "skill.rinLine": {
+      "zh": "……原来在这。",
+      "en": "…There you are.",
+      "ko": "…거기였나."
+    },
+    "skill.rinVault": {
+      "en": "From above!"
+    },
+    "skill.rinDrive": {
+      "en": "Coming through!"
+    },
+    "skill.rinFlank": {
+      "en": "Your flank's open!"
+    },
+    "skill.rinSpirit": {
+      "en": "Blue flame, flow through me!"
+    },
+    "skill.rinPressure": {
+      "en": "Back off!"
+    },
+    "skill.rinPursuit": {
+      "en": "You won't get away!"
+    },
+    "block": {
+      "zh": "接住了！",
+      "en": "Parried!",
+      "ko": "막았다!"
+    },
+    "hurt": {
+      "zh": "嘶！",
+      "en": "Tss!",
+      "ko": "읏!"
+    },
+    "down": {
+      "zh": "我的腿……！",
+      "en": "My leg…!",
+      "ko": "다리가…!"
+    },
+    "ko": {
+      "zh": "我输了……真不甘心……",
+      "en": "I concede… That stings…",
+      "ko": "졌습니다… 분하네요…"
+    },
+    "pinch": {
+      "zh": "还早！别乱了架势！",
+      "en": "Not yet! Hold your stance!",
+      "ko": "아직이야! 자세 흐트러뜨리지 마!"
+    },
+    "hurt_2": {
+      "zh": "好痛！",
+      "en": "Ow!",
+      "ko": "아얏!"
+    },
+    "down_2": {
+      "zh": "膝盖撑不住了……",
+      "en": "My knees are giving out…",
+      "ko": "무릎에 힘이…"
+    },
+    "awaken": {
+      "zh": "调匀呼吸。好，就是现在！",
+      "en": "Steady breath. Good. Now!",
+      "ko": "호흡을 고르고. 좋아, 지금이야!"
+    },
+    "ultimate": {
+      "zh": "雷与火，尽在这一刀！",
+      "en": "Thunder and flame in a single stroke!",
+      "ko": "번개와 불꽃을 이 한 칼에!"
+    },
+    "awaken_ready": {
+      "zh": "呼吸调匀了。",
+      "en": "My breathing's steady.",
+      "ko": "호흡이 돌아왔다."
+    },
+    "kill": {
+      "zh": "拿下一本！",
+      "en": "I scored a full point!",
+      "ko": "한 판 땄다!"
+    },
+    "ally_down": {
+      "zh": "同伴……我上！",
+      "en": "My teammate… I'll go!",
+      "ko": "동료가… 내가 나간다!"
+    },
+    "victory": {
+      "zh": "多谢赐教！",
+      "en": "Thank you for the bout!",
+      "ko": "대련 감사합니다!"
+    },
+    "defeat": {
+      "zh": "我认输……",
+      "en": "I yield…",
+      "ko": "제가 졌습니다…"
+    }
+  },
+  "suzune": {
+    "select": {
+      "zh": "铃音的演出要开始啦！",
+      "en": "Suzune's show starts now!",
+      "ko": "스즈네의 라이브, 시작할게!"
+    },
+    "sortie": {
+      "zh": "我是铃音！要听到最后哦！",
+      "en": "Suzune here! Stay for the last song!",
+      "ko": "스즈네야! 끝까지 들어 줘!"
+    },
+    "respawn": {
+      "zh": "久等了！来，第二首！",
+      "en": "Thanks for waiting! Here's song two!",
+      "ko": "기다렸지? 두 번째 곡 간다!"
+    },
+    "main_shot": {
+      "zh": "叮咚！",
+      "en": "Plink!",
+      "ko": "띠링!"
+    },
+    "main_shot_2": {
+      "zh": "响起来！",
+      "en": "Ring out!",
+      "ko": "울려라!"
+    },
+    "charge_shot": {
+      "zh": "这次用小调！",
+      "en": "Let's play it in minor!",
+      "ko": "단조로 간다!"
+    },
+    "sub_shot": {
+      "zh": "拨片，拜托啦！",
+      "en": "Pick, do your thing!",
+      "ko": "피크야, 부탁해!"
+    },
+    "special_shot": {
+      "zh": "这里就是舞台！",
+      "en": "Here's my stage!",
+      "ko": "여기가 무대야!"
+    },
+    "special_melee": {
+      "zh": "让大家都听见！",
+      "en": "Ring out for everyone!",
+      "ko": "모두에게 울려 퍼져라!"
+    },
+    "melee": {
+      "zh": "锵！",
+      "en": "Ta-da!",
+      "ko": "짠!"
+    },
+    "melee_alt": {
+      "zh": "来喽，锵！",
+      "en": "Here goes—ta-da!",
+      "ko": "간다, 짠!"
+    },
+    "melee_2": {
+      "zh": "再来一拍！",
+      "en": "One more beat!",
+      "ko": "한 박 더!"
+    },
+    "melee_3": {
+      "zh": "漂亮收尾！",
+      "en": "Hit it!",
+      "ko": "딱!"
+    },
+    "front": {
+      "zh": "从头来！",
+      "en": "From the top!",
+      "ko": "처음부터!"
+    },
+    "left": {
+      "zh": "跟上反拍！",
+      "en": "Offbeat!",
+      "ko": "한 박자 늦게!"
+    },
+    "right": {
+      "zh": "右边的观众也来！",
+      "en": "Right side, you too!",
+      "ko": "오른쪽 객석도!"
+    },
+    "back": {
+      "zh": "停一拍！",
+      "en": "Rest!",
+      "ko": "쉼표!"
+    },
+    "finish": {
+      "zh": "预备，锵！",
+      "en": "Ready, and—ta-da!",
+      "ko": "하나 둘, 짠!"
+    },
+    "skill.maskGasp": {
+      "zh": "诶？",
+      "en": "Huh?",
+      "ko": "어?"
+    },
+    "skill.maskAside": {
+      "zh": "……可我明明不会弹啊。",
+      "en": "…But I can't even play.",
+      "ko": "…나 칠 줄도 모르는데."
+    },
+    "block": {
+      "zh": "别让音乐停下！",
+      "en": "Keep the music going!",
+      "ko": "소리 끊지 마!"
+    },
+    "hurt": {
+      "zh": "呀！",
+      "en": "Eep!",
+      "ko": "꺅!"
+    },
+    "down": {
+      "zh": "跑拍了！",
+      "en": "I missed the beat!",
+      "ko": "박자 놓쳤어!"
+    },
+    "ko": {
+      "zh": "怎么……听不见掌声了？",
+      "en": "Huh… I can't hear the applause…",
+      "ko": "어라… 박수 소리가 안 들려…"
+    },
+    "pinch": {
+      "zh": "弦快断啦！",
+      "en": "The string's gonna snap!",
+      "ko": "줄 끊어지겠어!"
+    },
+    "hurt_2": {
+      "zh": "好疼好疼！",
+      "en": "Ow, ow, ow!",
+      "ko": "아야야!"
+    },
+    "down_2": {
+      "zh": "我的节奏……",
+      "en": "There goes my rhythm…",
+      "ko": "박자가…"
+    },
+    "awaken": {
+      "zh": "来，跟我一起拍手！再大声一点！",
+      "en": "Clap along! Louder, louder!",
+      "ko": "다 같이 손뼉 쳐 줘! 더 크게!"
+    },
+    "ultimate": {
+      "zh": "安可！这次一起奏响吧！",
+      "en": "Encore! Let's play it together!",
+      "ko": "한 번 더! 같이 소리 내자!"
+    },
+    "awaken_ready": {
+      "zh": "可以进副歌啦！",
+      "en": "Ready for the chorus!",
+      "ko": "후렴 들어간다!"
+    },
+    "kill": {
+      "zh": "这拍漂亮！",
+      "en": "Nice beat!",
+      "ko": "박자 좋았어!"
+    },
+    "ally_down": {
+      "zh": "等等，我可没准备独奏……",
+      "en": "Wait, this isn't a solo…",
+      "ko": "잠깐, 독주라니…"
+    },
+    "victory": {
+      "zh": "谢谢大家的掌声！",
+      "en": "Thanks for the applause, everyone!",
+      "ko": "다들 박수 쳐 줘서 고마워!"
+    },
+    "defeat": {
+      "zh": "还想把这首弹完呢……",
+      "en": "I wanted to play to the end…",
+      "ko": "끝까지 연주하고 싶었는데…"
+    }
+  },
+  "yura": {
+    "select": {
+      "zh": "交给由良！",
+      "en": "Leave it to Yura!",
+      "ko": "유라한테 맡겨!"
+    },
+    "sortie": {
+      "zh": "轮到由良了喵！走啦！",
+      "en": "Yura's turn, meow! Here I go!",
+      "ko": "유라 차례다냥! 간다!"
+    },
+    "respawn": {
+      "zh": "这次可不会让你跑啦！",
+      "en": "You're not getting away this time!",
+      "ko": "이번엔 안 놓쳐!"
+    },
+    "main_shot": {
+      "zh": "那儿喵！",
+      "en": "There, meow!",
+      "ko": "거기다냥!"
+    },
+    "main_shot_2": {
+      "zh": "飞吧！",
+      "en": "Fly!",
+      "ko": "높이 날아라!"
+    },
+    "charge_shot": {
+      "zh": "两个，一起上！",
+      "en": "Here come two!",
+      "ko": "두 개, 간다!"
+    },
+    "sub_shot": {
+      "zh": "月亮盾！",
+      "en": "Moon shield!",
+      "ko": "달 방패!"
+    },
+    "special_shot": {
+      "zh": "这边哟！",
+      "en": "Over here!",
+      "ko": "여기야!"
+    },
+    "special_melee": {
+      "zh": "抓住啦！",
+      "en": "Caught you!",
+      "ko": "잡았다!"
+    },
+    "melee": {
+      "zh": "嘿！",
+      "en": "Hah!",
+      "ko": "얍!"
+    },
+    "melee_alt": {
+      "zh": "小心我挠你哦！",
+      "en": "Claws out!",
+      "ko": "내 발톱을 조심해!"
+    },
+    "melee_2": {
+      "zh": "呀！",
+      "en": "Yah!",
+      "ko": "야앗!"
+    },
+    "melee_3": {
+      "zh": "掉下去！",
+      "en": "Down you go!",
+      "ko": "떨어져!"
+    },
+    "front": {
+      "zh": "上去！",
+      "en": "Up!",
+      "ko": "올라가!"
+    },
+    "left": {
+      "zh": "从左边！",
+      "en": "From the left!",
+      "ko": "왼쪽에서!"
+    },
+    "right": {
+      "zh": "右边哟！",
+      "en": "On the right!",
+      "ko": "오른쪽이야!"
+    },
+    "back": {
+      "zh": "快退后！",
+      "en": "Back up!",
+      "ko": "물러나!"
+    },
+    "finish": {
+      "zh": "抓到你了！",
+      "en": "Gotcha!",
+      "ko": "잡았다!"
+    },
+    "moonReturn": {
+      "zh": "欢迎回来，小月亮！",
+      "en": "Welcome back, little moon!",
+      "ko": "달님, 어서 와!"
+    },
+    "moonFinish": {
+      "zh": "好啦，结束喵！",
+      "en": "And that's that, meow!",
+      "ko": "자, 끝이다냥!"
+    },
+    "block": {
+      "zh": "不让你过！",
+      "en": "Can't come through!",
+      "ko": "못 지나가!"
+    },
+    "hurt": {
+      "zh": "好疼呀！",
+      "en": "Ow!",
+      "ko": "아얏!"
+    },
+    "down": {
+      "zh": "糟了！",
+      "en": "Oops!",
+      "ko": "아차!"
+    },
+    "ko": {
+      "zh": "骗人……这就完了？",
+      "en": "No way… that's it?",
+      "ko": "거짓말… 여기까지야?"
+    },
+    "pinch": {
+      "zh": "我的爪子还没收呢！",
+      "en": "I'm keeping my claws out!",
+      "ko": "아직 발톱 안 접었어!"
+    },
+    "hurt_2": {
+      "zh": "喵，痛！",
+      "en": "Mrow! Ow!",
+      "ko": "냐앗, 아파!"
+    },
+    "down_2": {
+      "zh": "尾巴缠住了！",
+      "en": "My tail's all tangled!",
+      "ko": "꼬리가 엉켰어!"
+    },
+    "awaken": {
+      "zh": "月亮，照亮我吧！",
+      "en": "Shine on me, moon!",
+      "ko": "달님, 내게 빛을 줘!"
+    },
+    "ultimate": {
+      "zh": "打开吧，月之回廊！",
+      "en": "Open, corridor of the moon!",
+      "ko": "달의 회랑아, 열려라!"
+    },
+    "awaken_ready": {
+      "zh": "月亮的力量充满了！",
+      "en": "Moon power, all full!",
+      "ko": "달의 힘, 가득!"
+    },
+    "kill": {
+      "zh": "抓到你了喵！",
+      "en": "Caught one, meow!",
+      "ko": "잡았다냥!"
+    },
+    "ally_down": {
+      "zh": "别丢下我一个！",
+      "en": "Don't leave me alone!",
+      "ko": "나 혼자 두지 마!"
+    },
+    "victory": {
+      "zh": "嘿嘿，小月亮也看见了吧？",
+      "en": "Hehe. Did you see that too, moon?",
+      "ko": "달님도 봤어?"
+    },
+    "defeat": {
+      "zh": "月亮……看不清了。",
+      "en": "The moon… it's all blurry.",
+      "ko": "달님이… 번져 보여."
+    }
+  },
+  "noel": {
+    "select": {
+      "zh": "试飞就交给我。诺艾尔，准备好啦！",
+      "en": "Leave the test flight to me. Noel, ready to go!",
+      "ko": "시험 비행은 내게 맡겨. 노엘, 준비됐어!"
+    },
+    "sortie": {
+      "zh": "航路畅通。诺艾尔，开始试飞！",
+      "en": "Flight path clear. Noel, starting my test run!",
+      "ko": "항로 이상 없음. 노엘, 시험 비행 시작합니다!"
+    },
+    "respawn": {
+      "zh": "航迹确认，再飞一次！",
+      "en": "Flight path confirmed. Going again!",
+      "ko": "항적 확인, 다시 한번!"
+    },
+    "main_shot": {
+      "zh": "就在那里！",
+      "en": "There!",
+      "ko": "바로 거기!"
+    },
+    "main_shot_2": {
+      "zh": "锁住了！",
+      "en": "Got a lock!",
+      "ko": "포착했어!"
+    },
+    "charge_shot": {
+      "zh": "收束完毕，打穿它！",
+      "en": "Beam focused. Punching through!",
+      "ko": "수렴 완료, 뚫고 나간다!"
+    },
+    "sub_shot": {
+      "zh": "双炮齐射！",
+      "en": "Both cannons, fire!",
+      "ko": "두 문 동시에, 발사!"
+    },
+    "special_shot": {
+      "zh": "转速拉高，冲过去！",
+      "en": "Revs up. Pushing through!",
+      "ko": "회전 올려서 뚫고 간다!"
+    },
+    "special_melee": {
+      "zh": "表层膜，剥离！",
+      "en": "Outer film, purge!",
+      "ko": "표면막, 분리!"
+    },
+    "melee": {
+      "zh": "呀！",
+      "en": "Yah!",
+      "ko": "얏!"
+    },
+    "melee_alt": {
+      "zh": "嘿！",
+      "en": "Hah!",
+      "ko": "합!"
+    },
+    "melee_2": {
+      "zh": "再来一斩！",
+      "en": "One more slash!",
+      "ko": "한 번 더 베어 낸다!"
+    },
+    "melee_3": {
+      "zh": "把你斩落！",
+      "en": "Cutting you down!",
+      "ko": "단숨에 벤다!"
+    },
+    "front": {
+      "zh": "抢占上空！",
+      "en": "Taking the high ground!",
+      "ko": "위로 간다!"
+    },
+    "left": {
+      "zh": "从左侧！",
+      "en": "From the left!",
+      "ko": "왼쪽에서!"
+    },
+    "right": {
+      "zh": "右边有破绽！",
+      "en": "Right side's open!",
+      "ko": "오른쪽 비었어!"
+    },
+    "back": {
+      "zh": "你冲得太深了！",
+      "en": "You've overextended!",
+      "ko": "너무 깊이 들어왔어!"
+    },
+    "finish": {
+      "zh": "这个距离，够了！",
+      "en": "At this range…!",
+      "ko": "이 거리라면!"
+    },
+    "block": {
+      "zh": "折光，展开！",
+      "en": "Refraction field, up!",
+      "ko": "굴절장 전개!"
+    },
+    "hurt": {
+      "zh": "唔！",
+      "en": "Ngh!",
+      "ko": "큭!"
+    },
+    "hurt_2": {
+      "zh": "好痛！",
+      "en": "Ow!",
+      "ko": "아얏!"
+    },
+    "down": {
+      "zh": "我还能飞！",
+      "en": "I can still fly!",
+      "ko": "아직 날 수 있어!"
+    },
+    "down_2": {
+      "zh": "稳住机身！",
+      "en": "Level out!",
+      "ko": "자세 바로잡아!"
+    },
+    "ko": {
+      "zh": "来不及冷却了……！",
+      "en": "No time to cool down…!",
+      "ko": "냉각이 제때 안 돼…!"
+    },
+    "pinch": {
+      "zh": "冷却跟不上！",
+      "en": "Cooling can't keep up!",
+      "ko": "냉각이 못 따라와!"
+    },
+    "awaken": {
+      "zh": "还有六秒就到极限温度。趁现在冲过去！",
+      "en": "Six seconds to redline. I'll make them count!",
+      "ko": "한계 온도까지 6초. 지금 돌파한다!"
+    },
+    "ultimate": {
+      "zh": "你看到的是残影。全功率，双光炮，贯穿！",
+      "en": "That's my afterimage. Full power! Twin beams, punch through!",
+      "ko": "그건 이미 지나간 잔상이야. 최대 출력, 쌍광포로 꿰뚫는다!"
+    },
+    "awaken_ready": {
+      "zh": "功率还能再提！",
+      "en": "I can push the output higher!",
+      "ko": "출력 더 올릴 수 있어!"
+    },
+    "kill": {
+      "zh": "已经打通一条航路！",
+      "en": "One flight path clear!",
+      "ko": "항로 하나 열렸어!"
+    },
+    "ally_down": {
+      "zh": "队友的信号……！",
+      "en": "My wingmate's signal…!",
+      "ko": "아군 신호가…!"
+    },
+    "victory": {
+      "zh": "航线安全，大家回家吧！",
+      "en": "The flight path is clear. Let’s head home!",
+      "ko": "항로는 안전해. 다들 돌아가자!"
+    },
+    "defeat": {
+      "zh": "试飞记录还在。下次，一定。",
+      "en": "We've got the flight data. Next time, for sure.",
+      "ko": "시험 기록은 남았어. 다음엔 꼭."
+    }
+  },
+  "sylvie": {
+    "select": {
+      "zh": "旧港护卫科，希尔薇。请站到我身后。",
+      "en": "Sylvie, Old Harbor Guard. Please, stay behind me.",
+      "ko": "구항 호위과 실비입니다. 제 뒤에 서 주세요."
+    },
+    "sortie": {
+      "zh": "从旧港出发。请跟紧我的盾。",
+      "en": "Under way from Old Harbor. Follow my shield.",
+      "ko": "구항에서 출항합니다. 제 방패를 따라오세요."
+    },
+    "respawn": {
+      "zh": "看见灯塔了。我正返回前线。",
+      "en": "Lighthouse in sight. Returning to the front.",
+      "ko": "등대 확인. 전선으로 복귀합니다."
+    },
+    "main_shot": {
+      "zh": "在那里。",
+      "en": "Right there.",
+      "ko": "저기예요."
+    },
+    "main_shot_2": {
+      "zh": "锁定了。",
+      "en": "I have a lock.",
+      "ko": "포착했습니다."
+    },
+    "charge_shot": {
+      "zh": "翠色之刃，劈波而行。",
+      "en": "Jade blade, part the waves.",
+      "ko": "비취빛 칼날이여, 파도를 갈라라."
+    },
+    "sub_shot": {
+      "zh": "展开护盾，开始突破！",
+      "en": "Shield deployed. Breaking through!",
+      "ko": "방패 전개. 돌파합니다!"
+    },
+    "special_shot": {
+      "zh": "海鸟，破风而行。",
+      "en": "Seabird, cut the wind.",
+      "ko": "바닷새여, 바람을 갈라라."
+    },
+    "special_melee": {
+      "zh": "全功率！",
+      "en": "Full power!",
+      "ko": "최대 출력!"
+    },
+    "melee": {
+      "zh": "喝！",
+      "en": "Hah!",
+      "ko": "합!"
+    },
+    "melee_alt": {
+      "zh": "嘿！",
+      "en": "Hyah!",
+      "ko": "이얏!"
+    },
+    "melee_2": {
+      "zh": "回身一斩！",
+      "en": "On the return stroke!",
+      "ko": "되받는 칼날로!"
+    },
+    "melee_3": {
+      "zh": "将你斩倒！",
+      "en": "I'll cut you down!",
+      "ko": "베어 쓰러뜨리겠습니다!"
+    },
+    "front": {
+      "zh": "飞向天空！",
+      "en": "Skyward!",
+      "ko": "하늘로!"
+    },
+    "left": {
+      "zh": "从左舷！",
+      "en": "From port!",
+      "ko": "왼쪽에서 옵니다!"
+    },
+    "right": {
+      "zh": "我从右侧穿过。",
+      "en": "Passing on the right.",
+      "ko": "오른쪽으로 빠집니다."
+    },
+    "back": {
+      "zh": "这一击，奉还。",
+      "en": "I return your strike.",
+      "ko": "그 일격, 돌려드리지요."
+    },
+    "finish": {
+      "zh": "用尽全力，就在这里斩断！",
+      "en": "Full power. I'll sever it here!",
+      "ko": "최대 출력. 여기서 끊겠습니다!"
+    },
+    "block": {
+      "zh": "快躲到我的盾牌后面！",
+      "en": "Behind my shield!",
+      "ko": "제 방패 뒤로!"
+    },
+    "hurt": {
+      "zh": "唔！",
+      "en": "Ngh!",
+      "ko": "큭!"
+    },
+    "hurt_2": {
+      "zh": "只是擦伤！",
+      "en": "Just a graze!",
+      "ko": "스쳤을 뿐!"
+    },
+    "down": {
+      "zh": "把帆重新立起来。",
+      "en": "Set the sail again.",
+      "ko": "돛을 다시 세워요."
+    },
+    "down_2": {
+      "zh": "别让浪吞了我们。",
+      "en": "The waves won't take us.",
+      "ko": "파도에 삼켜지게 두진 않아요."
+    },
+    "ko": {
+      "zh": "防壁要破了……大家快退！",
+      "en": "The barrier's failing… Everyone, fall back!",
+      "ko": "방벽이… 모두 물러나세요!"
+    },
+    "pinch": {
+      "zh": "冷却跟不上了……",
+      "en": "Cooling can't keep pace…",
+      "ko": "냉각이 못 따라가요…"
+    },
+    "awaken": {
+      "zh": "旧港的灯火，在我手中。大家的航路由我守护！",
+      "en": "The harbor light is in my hands. I'll see you all through!",
+      "ko": "구항의 등불을 이 손에. 여러분의 항로는 제가 지키겠습니다!"
+    },
+    "ultimate": {
+      "zh": "翠焰，劈开前路！",
+      "en": "Jade flame, carve us a path!",
+      "ko": "비취빛 불꽃으로 길을 열겠습니다!"
+    },
+    "awaken_ready": {
+      "zh": "粒子已充满。随时可以出发。",
+      "en": "Particles charged. Ready when you are.",
+      "ko": "입자 충전 완료. 언제든 갈 수 있어요."
+    },
+    "kill": {
+      "zh": "一艘敌舰已失去战力。",
+      "en": "One vessel disabled.",
+      "ko": "한 척 무력화했습니다."
+    },
+    "ally_down": {
+      "zh": "队友的信号……快去支援！",
+      "en": "My wingmate's signal… Give them cover!",
+      "ko": "아군 신호가 끊겼어요. 도와주세요!"
+    },
+    "victory": {
+      "zh": "看见灯塔了。我们一起返港吧。",
+      "en": "There's the lighthouse. Let's all sail home.",
+      "ko": "등대가 보여요. 다 같이 항구로 돌아가요."
+    },
+    "defeat": {
+      "zh": "我会记住这次潮汐。下次一定。",
+      "en": "I'll remember this tide. Next time…",
+      "ko": "이 물때를 기억하겠습니다. 다음에는 반드시."
+    }
+  },
+  "meridian": {
+    "select": {
+      "zh": "轮到我了？",
+      "en": "My turn, is it?",
+      "ko": "내 차례인가?"
+    },
+    "sortie": {
+      "zh": "开始观测。你随意。",
+      "en": "I'll start taking readings. Move as you like.",
+      "ko": "관측을 시작할게. 넌 편하게 움직여."
+    },
+    "respawn": {
+      "zh": "重新量一次吧。",
+      "en": "Let's measure that again.",
+      "ko": "다시 재 보자."
+    },
+    "main_shot": {
+      "zh": "就在那里。",
+      "en": "There.",
+      "ko": "거기."
+    },
+    "main_shot_2": {
+      "zh": "就这一点。",
+      "en": "One point.",
+      "ko": "한 점."
+    },
+    "charge_shot": {
+      "zh": "把两条轨道，叠在一起。",
+      "en": "Two orbits, superimposed.",
+      "ko": "두 궤도를 포갠다."
+    },
+    "sub_shot": {
+      "zh": "聚到一起。",
+      "en": "Converge.",
+      "ko": "한곳에 모여."
+    },
+    "special_shot": {
+      "zh": "离远点。",
+      "en": "Step away.",
+      "ko": "떨어져."
+    },
+    "special_melee": {
+      "zh": "错开一拍。",
+      "en": "Off by one beat.",
+      "ko": "한 박자 늦춰."
+    },
+    "melee": {
+      "zh": "有破绽。",
+      "en": "An opening.",
+      "ko": "빈틈이네."
+    },
+    "melee_alt": {
+      "zh": "打扰了。",
+      "en": "Pardon me.",
+      "ko": "실례."
+    },
+    "melee_2": {
+      "zh": "下一个。",
+      "en": "Next.",
+      "ko": "다음."
+    },
+    "melee_3": {
+      "zh": "结束。",
+      "en": "All done.",
+      "ko": "끝."
+    },
+    "front": {
+      "zh": "在上面。",
+      "en": "Above.",
+      "ko": "바로 위야."
+    },
+    "left": {
+      "zh": "从侧面。",
+      "en": "From the side.",
+      "ko": "옆에서."
+    },
+    "right": {
+      "zh": "这边。",
+      "en": "Here.",
+      "ko": "이쪽."
+    },
+    "back": {
+      "zh": "看穿了。",
+      "en": "Read you.",
+      "ko": "읽었어."
+    },
+    "finish": {
+      "zh": "沉下去。",
+      "en": "Sink.",
+      "ko": "가라앉아."
+    },
+    "block": {
+      "zh": "还够不着。",
+      "en": "Still out of reach.",
+      "ko": "아직 안 닿아."
+    },
+    "hurt": {
+      "zh": "有一手。",
+      "en": "Nicely done.",
+      "ko": "제법이네."
+    },
+    "hurt_2": {
+      "zh": "还真疼啊。",
+      "en": "That stung.",
+      "ko": "아픈데."
+    },
+    "down": {
+      "zh": "拿你真没办法。",
+      "en": "You've got me there.",
+      "ko": "이거 참, 당했네."
+    },
+    "down_2": {
+      "zh": "站不稳了。",
+      "en": "Off balance.",
+      "ko": "균형이 무너졌어."
+    },
+    "ko": {
+      "zh": "那条线……消失了。",
+      "en": "The line… it's gone.",
+      "ko": "선이… 사라져."
+    },
+    "pinch": {
+      "zh": "看来不能再悠着了。",
+      "en": "So much for taking it easy.",
+      "ko": "여유는 여기까지네."
+    },
+    "awaken": {
+      "zh": "解开边界。",
+      "en": "Releasing the boundary.",
+      "ko": "경계를 푼다."
+    },
+    "ultimate": {
+      "zh": "坐标已定。用一条线，连起世界。",
+      "en": "Coordinates set. One line to join the world.",
+      "ko": "좌표는 정해졌어. 하나의 선으로 세상을 잇는다."
+    },
+    "awaken_ready": {
+      "zh": "准备好了。",
+      "en": "I'm ready.",
+      "ko": "준비됐어."
+    },
+    "kill": {
+      "zh": "观测结束。",
+      "en": "Observation complete.",
+      "ko": "관측 종료."
+    },
+    "ally_down": {
+      "zh": "这就去你那边。",
+      "en": "I'm on my way to you.",
+      "ko": "지금 그쪽으로 갈게."
+    },
+    "victory": {
+      "zh": "误差嘛……大概就这么点。",
+      "en": "That's about the margin of error.",
+      "ko": "오차는… 이 정도려나."
+    },
+    "defeat": {
+      "zh": "下次，换我追上你。",
+      "en": "Next time I'll catch up to you.",
+      "ko": "다음엔 내가 따라잡을게."
+    }
+  },
+  "operator": {
+    "select_fighter": {
+      "zh": "请选择角色！",
+      "en": "Select your fighter!",
+      "ko": "파이터를 선택하세요!"
+    },
+    "select_stage": {
+      "zh": "请选择场地！",
+      "en": "Select a stage!",
+      "ko": "전장을 선택하세요!"
+    },
+    "ready_go": {
+      "zh": "出击准备完毕！预备，开始！",
+      "en": "All set for launch! Ready, go!",
+      "ko": "출격 준비 완료! 레디, 고!"
+    },
+    "awaken_ready": {
+      "zh": "觉醒能量已满！",
+      "en": "Awakening gauge full!",
+      "ko": "각성 게이지 충전 완료!"
+    },
+    "ex_burst": {
+      "zh": "爆发启动！",
+      "en": "Burst activated!",
+      "ko": "버스트 발동!"
+    },
+    "cost_over": {
+      "zh": "警告！出击费用超限！",
+      "en": "Warning! Cost over!",
+      "ko": "경고! 비용 초과!"
+    },
+    "low_cost": {
+      "zh": "战力所剩不多，小心！",
+      "en": "Team cost running low. Be careful!",
+      "ko": "남은 코스트가 적습니다. 주의하세요!"
+    },
+    "ally_down": {
+      "zh": "队友被击落了！",
+      "en": "Our ally is down!",
+      "ko": "아군기 격추!"
+    },
+    "hurry_up": {
+      "zh": "还剩三十秒！抓紧！",
+      "en": "Thirty seconds left! Hurry!",
+      "ko": "30초 남았습니다! 서두르세요!"
+    },
+    "count_10": {
+      "zh": "十！",
+      "en": "Ten!",
+      "ko": "십!"
+    },
+    "count_9": {
+      "zh": "九！",
+      "en": "Nine!",
+      "ko": "구!"
+    },
+    "count_8": {
+      "zh": "八！",
+      "en": "Eight!",
+      "ko": "팔!"
+    },
+    "count_7": {
+      "zh": "七！",
+      "en": "Seven!",
+      "ko": "칠!"
+    },
+    "count_6": {
+      "zh": "六！",
+      "en": "Six!",
+      "ko": "육!"
+    },
+    "count_5": {
+      "zh": "五！",
+      "en": "Five!",
+      "ko": "오!"
+    },
+    "count_4": {
+      "zh": "四！",
+      "en": "Four!",
+      "ko": "사!"
+    },
+    "count_3": {
+      "zh": "三！",
+      "en": "Three!",
+      "ko": "삼!"
+    },
+    "count_2": {
+      "zh": "二！",
+      "en": "Two!",
+      "ko": "이!"
+    },
+    "count_1": {
+      "zh": "一！",
+      "en": "One!",
+      "ko": "일!"
+    },
+    "double_ko": {
+      "zh": "双方同时击坠！",
+      "en": "Double knockout!",
+      "ko": "동시에 쓰러졌습니다!"
+    },
+    "game_set": {
+      "zh": "到此为止！比赛结束！",
+      "en": "That's it! Game set!",
+      "ko": "거기까지! 경기 종료!"
+    },
+    "victory": {
+      "zh": "行动成功！获胜！",
+      "en": "Operation successful! Victory!",
+      "ko": "작전 성공! 승리입니다!"
+    },
+    "defeat": {
+      "zh": "行动失败……下次一定能赢。",
+      "en": "Operation failed… You'll get them next time.",
+      "ko": "작전 실패… 다음엔 꼭 이길 거예요."
+    },
+    "draw": {
+      "zh": "时间到，平局。",
+      "en": "Time's up. It's a draw.",
+      "ko": "시간 종료, 무승부입니다."
+    }
+  }
+}

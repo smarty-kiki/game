@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "id": "ai_girls",
+  "name": "AI 娘",
+  "version": "1.0.0",
+  "fighters": [
+    "chloe",
+    "doubao"
+  ],
+  "stages": []
+}

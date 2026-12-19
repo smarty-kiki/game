@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hard Dock • Endurance</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<audio id="scene" preload="none" src="Interstellar_Docking_Scene_Matthew_McConaughey,_Matt_Damon,_A.mp3"></audio>
+<canvas aria-label="Orbital flight simulation"></canvas>
+<div id="glass" aria-hidden="true"></div>
+<header>
+  <div class="brand"><svg viewBox="0 0 46 40" width="46"><path fill="white" d="M4 35 23 3l18 32H30L23 20l-8 15Z"/><path fill="#ff753f" d="M0 37Q27 21 46 19Q30 24 0 37"/></svg>APOGEE</div>
+  <div id="stamp"><span></span><time></time></div>
+  <nav aria-label="Flight settings">
+    <button id="pilot" title="Hand control to CASE (H)" aria-pressed="false">CASE</button>
+    <button id="view" title="Cycle camera (C)"><svg viewBox="0 0 24 24"><path d="M3 6h12v12H3zm12 4 6-3v10l-6-3z"/></svg><span>Director</span></button>
+    <button id="cc" title="Subtitles (T)" aria-label="Subtitles" aria-pressed="true">CC</button>
+    <button id="audio" aria-label="Enable audio" title="Sound (M)"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="waves" d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path id="mute" d="m16 9 6 6m0-6-6 6"/></svg></button>
+    <button id="full" aria-label="Toggle fullscreen" title="Fullscreen (F)"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+    <button id="pause" aria-label="Pause flight" title="Pause (Esc)"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></svg></button>
+  </nav>
+</header>
+<main id="menu">
+  <div class="eyebrow"><i></i> ENDURANCE &nbsp; / &nbsp; ORBITAL RESCUE</div>
+  <h1>HARD DOCK</h1>
+  <p>An airlock is about to fail. Take the controls,<br>match the spin and bring the crew back.</p>
+  <div class="actions">
+    <button id="start"><svg viewBox="0 0 20 20"><path d="M5 2l12 8-12 8Z"/></svg>Play mission</button>
+    <button id="tutorial"><svg viewBox="0 0 24 24"><path d="M2 5q6-2 10 1 4-3 10-1v14q-6-2-10 1-4-3-10-1ZM12 6v14"/></svg>Tutorial</button>
+  </div>
+  <div class="links"><button id="select">Scene select</button><button id="watch">Watch with CASE</button><button id="help">Flight manual</button></div>
+</main>
+<footer>
+  <div><small>Target</small>Endurance</div><div><small>Spin</small>67–68 RPM</div><div><small>Run time</small>07:02</div>
+  <span><b></b> Systems online</span>
+</footer>
+<section id="flight" aria-label="Flight guidance" hidden>
+  <div id="aim" hidden><div id="cross"></div><div id="bracket"><span></span></div></div>
+  <div id="horizon" hidden><i></i><b></b></div>
+  <div id="phase" hidden><i></i><b></b></div>
+  <svg id="trajectory" aria-label="Projected flyby trajectory" viewBox="-200 -125 400 250" hidden>
+    <circle r="50.085"/><circle r="41.31"/><circle r="58.86"/><path id="future"/><circle id="craft" r="2.4"/>
+  </svg>
+  <div id="subtitle" hidden></div>
+  <div id="panel">
+    <div id="message" role="status"></div>
+    <div id="readout"><span></span><strong></strong></div>
+    <div id="meter"><div></div><b></b><i></i></div>
+    <div id="keys" aria-label="Controls">
+      <button data-key="KeyA" data-dir="←" aria-label="A · Left">A</button><button data-key="KeyD" data-dir="→" aria-label="D · Right">D</button>
+      <button data-key="KeyW" data-dir="↑" aria-label="W · Up">W</button><button data-key="KeyS" data-dir="↓" aria-label="S · Down">S</button>
+      <button data-key="KeyQ" data-dir="↶" aria-label="Q · Roll left">Q</button><button data-key="KeyE" data-dir="↷" aria-label="E · Roll right">E</button>
+      <button data-key="ArrowUp" data-dir="Main" aria-label="Forward thrust">↑</button><button data-key="ArrowDown" data-dir="Retro" aria-label="Reverse thrust">↓</button>
+      <button data-key="Space">Space</button>
+    </div>
+    <div id="tip"></div>
+  </div>
+  <div id="last"><small>Endurance</small><strong>HARD DOCK</strong></div>
+</section>
+<dialog aria-labelledby="modal-title">
+  <small id="kicker"></small>
+  <h2 id="modal-title"></h2>
+  <article></article>
+  <div id="choices"></div>
+  <div id="options">
+    <button id="comfort" aria-pressed="false">Steady view</button>
+    <button id="assist" aria-pressed="false">CASE pilot</button>
+    <button id="captions" aria-pressed="true">Subtitles</button>
+  </div>
+  <div class="actions"><button id="ok"></button><button id="back">Main menu</button></div>
+</dialog>
+<script src="game.js"></script>
+</body>
+</html>

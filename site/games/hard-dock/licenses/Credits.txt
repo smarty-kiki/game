@@ -1,0 +1,9 @@
+Earth clouds by Solar System Scope, https://www.solarsystemscope.com/textures/
+Used under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+The game uses a 3072 × 1536 WebP adaptation of the 8K Earth clouds texture with procedural atmospheric effects.
+
+Deep Star Maps (4K celestial coordinates), Ernie Wright, NASA/Goddard Space Flight Center Scientific Visualization Studio.
+https://svs.gsfc.nasa.gov/3895
+The game maps the star field onto the sky and bends its apparent position near the accretion disk.
+
+Three.js and the Barlow Condensed and IBM Plex Mono typefaces are distributed with their accompanying license files.
