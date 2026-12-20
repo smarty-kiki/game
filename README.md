@@ -1,6 +1,6 @@
 # PLAY/ARCHIVE · 玩者档案
 
-一个非商业的 AI 网页游戏档案馆。纯静态站点，没有构建步骤、没有后端服务、没有外部运行时依赖。
+一个非商业的 AI 网页游戏档案馆。纯静态站点，没有构建步骤、没有后端服务、没有外部运行时依赖。首页档案区按最新收录在前排列，带纯前端的关键词搜索、标签筛选与排序（最新 / 编号 / 随机）；无 JavaScript 时卡片仍完整可读。
 
 线上地址：<https://game.yao-yang.cn/>
 
@@ -420,7 +420,9 @@ chmod +x project/after_push.sh
 
 1. 在 `site/games/<slug>/` 下放入游戏，入口文件命名为 `index.html`。
    尽量保持单文件自包含；如果游戏有依赖，放在同一目录内，删除目录时不留残余。
-2. 在 `site/index.html` 的档案区新增一张游戏卡片，并同步更新：
+2. 在 `site/index.html` 的档案区新增一张游戏卡片（卡片按最新收录在前排列，新卡片放在档案区最前），并同步更新：
+   - 卡片 `<article>` 的 `data-num`（三位编号）、`data-slug`、`data-tags`（与 `.world-tags` 一致，`|` 分隔）——档案区的搜索、标签筛选与排序读取这三项
+   - 在 `.world-badge` 后加 `<span class="world-new" aria-label="新收录">NEW</span>`（仅当前批次保留，下次收录时移除旧角标）
    - 首页头部「立即游玩」的链接
    - Hero 区的 FEATURED WORLD 预览，以及 `<head>` 中随机 Featured 的世界列表
    - 当前收录数量与「下一个世界」文案
